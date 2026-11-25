@@ -941,6 +941,14 @@ tr.sr.st-pend td:first-child{box-shadow:inset 5px 0 0 #8A94A6}
 #dTbl tr.sr.st-pend td:first-child{box-shadow:inset 6px 0 0 #8A94A6}
 .stc.st-sdir i{background:#8E5FD9}
 </style>
+<style id="detEditar">
+.dacts{display:inline-flex;gap:6px;margin-left:10px;vertical-align:middle;flex-wrap:wrap}
+.dact{font:inherit;font-size:12px;font-weight:700;border-radius:8px;padding:3px 10px;cursor:pointer;border:1px solid #D9CCF5;background:#FFFFFF;color:#4B2E83}
+.dact:hover{background:#F3EEFC}
+.dact.del{border-color:#F5C6C2;color:#C0392B}.dact.del:hover{background:#FDECEA}
+body.solo-consulta .dacts{display:none !important}
+@media (pointer:coarse){.dact{padding:8px 14px;font-size:14px}}
+</style>
 </head>
 <body>
 <header class="top"><div class="in">
@@ -2030,7 +2038,7 @@ function detRender(){
   // comentario de Comercialización + dirigido (para todos los equipos con TC)
   var cur=act.map(lastC).filter(Boolean)[0], dcur=act.map(function(r){return r.dirAct||r.dirigido}).filter(Boolean)[0]||'';
   $('detC').innerHTML=act.length?'<div class="dbox"><div class="dlb">Comentario de Comercialización y Dirigido <span>· se aplica a los '+act.length+' equipo(s) con TC de este punto de venta</span></div>'+
-    (cur?'<div class="dft">Último comentario: <b>'+esc(cur.t)+'</b> · '+isoToStr(cur.d)+'</div>':'')+
+    (cur?'<div class="dft">Último comentario: <b>'+esc(cur.t)+'</b> · '+isoToStr(cur.d)+'<span class="dacts"><button type="button" class="dact" id="detEd" title="Copia el comentario al cuadro para corregirlo">✎ Editar</button><button type="button" class="dact del" id="detDel" title="Quita el comentario y el Dirigido de este punto de venta">🗑 Borrar comentario y Dirigido</button></span></div>':'')+
     '<div class="dform"><div class="dpre">'+esc(prefix(r0))+'</div><textarea id="detCom" rows="2" placeholder="Escribe el comentario de Comercialización…">'+esc(detDraft.c||'')+'</textarea>'+
     '<label class="dsel"><span>Dirigido a</span><select id="detDir">'+dOpts(detDraft.d!==undefined?detDraft.d:dcur)+'</select></label><button class="btn save sm" id="detComG">Guardar comentario y dirigido</button></div><div class="ctc-ok hidden" id="detComOk">✓ Guardado para todos los equipos</div></div>'
     :'<div class="dbox ro"><div class="dlb">Todos los equipos de este punto de venta ya están resueltos <span>· solo lectura</span></div></div>';
@@ -2050,6 +2058,16 @@ $('detM').addEventListener('input',function(e){var t=e.target;
   if(t.id==='detTc')detRows().forEach(function(r){r.ctcd=t.value});});
 $('detM').addEventListener('change',function(e){if(e.target.id==='detDir')detDraft.d=e.target.value;});
 $('detM').addEventListener('click',function(e){
+  if(e.target.closest('#detEd')){var ac=detRows().filter(function(r){return r.mode!=='resuelto'}),lc=ac.map(function(r){return r.actual?r.actual:r.coment}).filter(Boolean)[0]||'',ld=ac.map(function(r){return r.dirAct||r.dirigido}).filter(Boolean)[0]||'';
+    detDraft={c:lc,d:ld};detRender();var ta=$('detCom');if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);}
+    toast('<b>Corrige el comentario</b><span>Edita el texto o el Dirigido y presiona <b>Guardar comentario y dirigido</b>.</span>');return;}
+  if(e.target.closest('#detDel')){var nA=detRows().filter(function(r){return r.mode!=='resuelto'}).length;
+    if(!window.confirm('¿Borrar el último comentario de Comercialización y el Dirigido de este punto de venta ('+nA+' equipo(s))?\n\nÚsalo cuando el comentario se capturó en el punto de venta equivocado. Los Comentarios TC no se tocan.'))return;
+    detDraft={};
+    persistOp(function(){detRows().forEach(function(r){if(r.mode==='resuelto')return;
+      if(r.actual||r.dirAct){r.actual=null;r.fact=null;r.dirAct=null;}            // comentario nuevo (fase dos): se quita solo ese
+      else{r.coment=null;r.fcom=null;r.dirigido=null;if(r.mode==='igual'){r.mode='sinprev';r.seg=SEG.sinprev;}}});},
+      '<b>✓ Comentario borrado</b><span>Se quitó el comentario y el Dirigido de '+nA+' equipo(s) de este punto de venta.</span>');return;}
   if(e.target.closest('#detComG')){var v=($('detCom').value||'').replace(/\s+/g,' ').trim(), d=$('detDir').value||null, hoy=todayIso();
     if(!v&&!d){$('detCom').focus();return;}
     var opCom=function(){detRows().forEach(function(r){if(r.mode==='resuelto')return;
