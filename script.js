@@ -307,7 +307,8 @@ const PORTAL_EMAILS = [
   "santiago.mondragon@alvaco.com.mx",
   "jose.guzman@alvaco.com.mx",
   "jonathan.fabela@alvaco.com.mx",
-  "ximena.perez@alvaco.com.mx"
+  "ximena.perez@alvaco.com.mx",
+  "irvin.garcia@alvaco.com.mx"
   /* ← agrega aquí a los demás de Comercialización */
 ];
 
