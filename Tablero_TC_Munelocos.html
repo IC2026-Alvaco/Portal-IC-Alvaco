@@ -904,6 +904,17 @@ html.zm.mq21 .tipw .tipos{grid-auto-flow:row;grid-template-columns:repeat(3,minm
 #tline{display:none !important}
 .tlslot{display:contents}
 .filters .tlfd{flex:0 0 auto;min-width:0 !important}
+.filters .codfd{flex:0 0 auto;min-width:0 !important}.filters .codfd input{width:140px;border:1px solid #D5DEF0;border-radius:8px;padding:6px 8px;line-height:1.3;font:inherit;font-size:13.5px;color:#333;background:#FFFFFF}.filters .codfd input:focus{outline:2px solid #B9A6E8;border-color:#7B5CC4}.filters .codfd.on input{border-color:#7B5CC4;background:#F7F3FE}
+.chipF.cod{background:#EEF4FF;border-color:#BFD3F5;color:#1F3B73}
+/* barra de filtros: todo cabe en una fila, campos del mismo alto */
+#filters .fld{min-width:0 !important;flex:1 1 0}
+#filters .codfd{flex:1.25 1 0 !important;min-width:0 !important}
+#filters .codfd input{width:100% !important;min-width:0;height:32px;box-sizing:border-box;padding:4px 8px;text-overflow:ellipsis}
+#filters .codfd input::-webkit-search-cancel-button{cursor:pointer}
+#filters .tlfd{flex:0 0 auto !important}
+#filters .tlfd input{width:118px !important;height:32px;box-sizing:border-box}
+#filters .clear{flex:0 0 auto;white-space:nowrap}
+#filters .ssw,#filters select{max-width:100%}
 .tlio{display:flex;align-items:center;gap:5px}.tlio i{font-style:normal;color:#595959;font-weight:700}
 .filters .tlfd input{width:132px !important}
 .filters .tlfd input{border:1px solid #D5DEF0;border-radius:8px;padding:4px 8px;line-height:1.3;font:inherit;font-size:13.5px;color:#333;background:#FFFFFF;cursor:pointer;width:100%}
@@ -1009,6 +1020,7 @@ body.solo-consulta .dacts{display:none !important}
       <label class="fld"><span>Seguimiento</span><select id="fSeg"><option value="">Todo</option><option value="pend">Pendientes de comentario</option><option value="regreso">Regresaron con TC (comentario anterior)</option><option value="cambio">Comentario nuevo habilitado</option><option value="igual">Sin cambios (solo visualizar)</option><option value="nuevo">Nuevos / sin comentario previo</option><option value="resuelto">Resueltos</option><option value="activos">Todos menos resueltos</option><option value="d15">Más de 15 días parado</option><option value="dir">Respuesta enviada a Operaciones</option><option value="comp">Puntos de venta con comentario</option></select></label>
       <label class="fld"><span>Ejecutivo(s)</span><select id="fEje"><option value="">Todos</option></select></label>
       <label class="fld"><span>Tipo de producto</span><select id="fTipo"><option value="">Todos</option></select></label>
+      <label class="fld codfd" title="Escribe o pega uno o varios códigos y presiona Enter; se van acumulando"><span>Código</span><input id="fCod" type="search" placeholder="&#128269; Buscar" autocomplete="off" spellcheck="false"></label>
       <span class="tlslot" id="tlSlot"></span><button class="clear" id="clearF">Limpiar filtros</button>
     </div>
     <div class="chipsF" id="chipsF"></div>
@@ -1602,6 +1614,7 @@ function passF(r,skip){
   if(fp&&(r.producto||'(sin producto)')!==fp)return false;
   var fm=g('fMod'); if(fm&&(r.modelo||'(sin modelo)')!==fm)return false;
   var ft=g('fTipo'); if(ft&&(r.hoja||'(sin tipo)')!==ft)return false;
+  if(skip!=='fCod'&&!codOk(r))return false;
   var fe=g('fEje'); if(fe&&(fe==='(sin ejecutivo)'?!!r.ejec:(r.ejec||'').split(' / ').indexOf(fe)<0))return false;
   if((TL.a||TL.b)&&skip!=='tl'){var ym=tlYm(r);if(!ym||(TL.a&&ym<TL.a)||(TL.b&&ym>TL.b))return false;}
   if(fa){if(fa.indexOf('p:')===0){if(prioR(r)!==fa.slice(2))return false;}else if(antOf(r.dias)!==fa)return false;}
@@ -1620,6 +1633,23 @@ function segPass(r,fs){
   if(fs==='nuevo'&&!(r.mode==='nuevo'||r.mode==='sinprev'||!r.mode))return false;
   return true;
 }
+/* ---- filtro de código (varios códigos acumulados) ---- */
+var COD=[];
+function codKey(v){return String(v==null?'':v).trim().toUpperCase()}
+function codOk(r){return !COD.length||COD.indexOf(codKey(r.codigo))>=0}
+function codAdd(txt){
+  var parts=String(txt||'').split(/[\s,;]+/).map(codKey).filter(Boolean); if(!parts.length)return;
+  var idx={}; base().forEach(function(r){var k=codKey(r.codigo);if(k)idx[k]=1});
+  var no=[],add=0; parts.forEach(function(k){if(!idx[k]){no.push(k);return;}if(COD.indexOf(k)<0){COD.push(k);add++;}});
+  if(no.length)toast('<b>Código no encontrado</b><span>'+esc(no.join(', '))+'</span>');
+  if(add)views();
+}
+function codDel(k){var i=COD.indexOf(k);if(i>=0){COD.splice(i,1);views();}}
+function codList(){return;var dl=null;if(!dl)return;var seen={},o=[];base().forEach(function(r){var k=codKey(r.codigo);if(k&&!seen[k]&&COD.indexOf(k)<0){seen[k]=1;o.push(k);}});o.sort();dl.innerHTML=o.map(function(k){return '<option value="'+esc(k)+'">'}).join('');}
+(function(){var inp=$('fCod');if(!inp)return;
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var v=inp.value;inp.value='';codAdd(v);}});
+  inp.addEventListener('paste',function(e){var t=(e.clipboardData||window.clipboardData);t=t&&t.getData('text');if(t&&/[\s,;]/.test(t.trim())){e.preventDefault();inp.value='';codAdd(t);}});
+})();
 function dashRows(){return base().filter(function(r){return passF(r)})}
 function filtered(){
   var q=$('q').value.toLowerCase().trim(), fd=$('fDir').value, sr=$('sReg').value, sc=$('sCad').value, sp=$('sProd').value, ss=$('sSeg').value;
@@ -1630,6 +1660,7 @@ function filtered(){
     if(!segPass(r,ss))return false;
     if(fd&&(r.dirAct||'(vacío)')!==fd)return false;
     if(segHoja&&(r.hoja||'')!==segHoja)return false;
+    if(!codOk(r))return false;
     if(q){var s=(r.region+' '+r.ciudad+' '+(r.cadena||'')+' '+r.plaza+' '+r.producto+' '+r.codigo+' '+r.clave+' '+r.info+' '+(r.coment||'')+' '+(r.actual||'')).toLowerCase();if(s.indexOf(q)<0)return false;}
     return true;});
 }
@@ -1655,15 +1686,16 @@ function refresh(){
   views();
 }
 function views(){
-  var any=FIDS.some(function(id){return $(id).value})||!!(TL.a||TL.b);
+  var any=FIDS.some(function(id){return $(id).value})||!!(TL.a||TL.b)||COD.length>0;
+  codList(); var cf=$('fCod'); if(cf){cf.parentNode.classList.toggle('on',COD.length>0);cf.placeholder=COD.length?'\u2795 Otro ('+COD.length+')':'\uD83D\uDD0D Buscar';}
   $('clearF').classList.toggle('act',any);
   var names={fReg:'Región',fCity:'Ciudad',fCad:'Cadena',fEje:'Ejecutivo(s)',fProd:'Producto',fMod:'Modelo',fAnt:'Antigüedad',fSeg:'Seguimiento',fTipo:'Tipo de producto'};
-  $('chipsF').innerHTML=FIDS.filter(function(id){return $(id).value}).map(function(id){var s=$(id);return '<span class="chipF" data-f="'+id+'" title="Quitar filtro">'+names[id]+': '+esc(s.options[s.selectedIndex].text)+' ✕</span>'}).join('')+((TL.a||TL.b)?'<span class="chipF" data-f="tl" title="Quitar filtro">Fecha asignado a TC: '+tlTxt()+' ✕</span>':'');
+  $('chipsF').innerHTML=FIDS.filter(function(id){return $(id).value}).map(function(id){var s=$(id);return '<span class="chipF" data-f="'+id+'" title="Quitar filtro">'+names[id]+': '+esc(s.options[s.selectedIndex].text)+' ✕</span>'}).join('')+((TL.a||TL.b)?'<span class="chipF" data-f="tl" title="Quitar filtro">Fecha asignado a TC: '+tlTxt()+' ✕</span>':'')+COD.map(function(k){return '<span class="chipF cod" data-cod="'+esc(k)+'" title="Quitar este código">Código: '+esc(k)+' ✕</span>'}).join('')+(COD.length>1?'<span class="chipF cod" data-cod="*" title="Quitar todos los códigos">Quitar códigos ✕</span>':'');
   tline(); kpis(); kcards(); segSummary(); charts(); prio(); detalle(); table();
 }
 FIDS.forEach(function(id){$(id).addEventListener('change',views)});
-$('clearF').onclick=function(){FIDS.forEach(function(id){$(id).value=''});TL.a=TL.b='';views()};
-$('chipsF').addEventListener('click',function(e){var f=e.target.getAttribute('data-f');if(f==='tl'){TL.a=TL.b='';views();}else if(f){$(f).value='';views();}});
+$('clearF').onclick=function(){FIDS.forEach(function(id){$(id).value=''});TL.a=TL.b='';COD=[];if($('fCod'))$('fCod').value='';views()};
+$('chipsF').addEventListener('click',function(e){var ck=e.target.getAttribute('data-cod');if(ck){if(ck==='*'){COD=[];views();}else codDel(ck);return;}var f=e.target.getAttribute('data-f');if(f==='tl'){TL.a=TL.b='';views();}else if(f){$(f).value='';views();}});
 /* ---- filtro de fecha tipo línea de tiempo (años · trimestres · meses) ---- */
 var TL={f:'ftc',a:'',b:''}, TLdrag=null;   // filtro de fechas: columna "Fecha que se asignó a TC"
 function tlYm(r){if(TL.f==='ftc')return r.ftc?r.ftc.slice(0,10):'';if(typeof r.ult!=='number')return '';var d=new Date(Math.round((r.ult-25569)*864e5));return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2);}
