@@ -681,14 +681,64 @@ body.ro #panel .ph::after{content:"Solo lectura";position:absolute;right:72px;to
 .pwc label{display:grid;gap:5px;font:600 12.5px var(--fh);color:var(--sub)}
 .pwc input{height:46px;border:1.5px solid #DFE4F0;border-radius:12px;padding:0 12px;font:400 15px var(--fb);outline:none}.pwc input:focus{border-color:#6B5BD2;box-shadow:0 0 0 4px rgba(107,91,210,.14)}
 .pwc .frow{display:flex;gap:8px;justify-content:flex-end}
+
+/* ===== Dashboard v2: KAE, instalaciones/retiros e histórico por cronograma ===== */
+.dash{grid-template-columns:1.45fr 1fr!important;grid-template-rows:auto minmax(0,1.3fr) minmax(0,1fr)!important;grid-template-areas:"sel sel" "kae mix" "his reg"!important}
+.dsel{grid-area:sel}.c-kae{grid-area:kae}.c-mix{grid-area:mix}.c-his{grid-area:his}.c-reg{grid-area:reg}
+.dsel{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;justify-content:space-between}
+.dcrs{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:2px;max-width:100%}
+.dlbl{font:700 11px var(--fh);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-right:4px}
+.dcr{flex:none;display:grid;text-align:left;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--azul);cursor:pointer}
+.dcr b{font:700 13.5px var(--fh)}.dcr small{font:500 11px var(--fb);color:var(--mute)}
+.dcr:hover{border-color:#B9C6E6}.dcr.on{background:var(--azul);border-color:var(--azul);color:#fff}.dcr.on small{color:#C9D7EA}
+.dks{display:flex;flex-wrap:wrap;gap:8px}
+.dk{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:14px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--c)}
+.dk .d{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}
+.dk>b{font:700 20px var(--fn);color:var(--azul)}.dk>span{display:grid;line-height:1.15}.dk em{font:700 12.5px var(--fh);font-style:normal;color:var(--head)}.dk small{font:500 11px var(--fb);color:var(--mute)}
+.kt{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}
+.kh,.kr{display:grid;grid-template-columns:minmax(150px,1.5fr) repeat(2,minmax(90px,1fr)) 70px 70px;gap:10px;align-items:center}
+.kr.c6,.kt:has(.c6) .kh{grid-template-columns:minmax(150px,1.5fr) repeat(3,minmax(80px,1fr)) 66px 66px}
+.kh{padding:0 8px 6px;border-bottom:1px solid var(--line);font:700 11px var(--fh);color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.kh small{display:block;text-transform:none;letter-spacing:0;font:500 10.5px var(--fb)}
+.kr{padding:5px 8px;border-radius:12px;border-bottom:1px solid #F1F4FB;flex:none}
+.kr[data-ej]{cursor:pointer}.kr[data-ej]:hover{background:#F6F8FD}.kr.on{background:#F1ECFC}
+.kr .nm{display:flex;align-items:center;gap:8px;min-width:0}.kr .nm>span:last-child{display:grid;min-width:0}
+.kr .nm b{font:700 14px var(--fh);color:var(--head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kr .nm small{font:500 11.5px var(--fb);color:var(--mute)}.kr .nm em.r{font-style:normal;color:#C81E1E;font-weight:700}
+.kr .av{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 11px var(--fn);color:#fff;background:linear-gradient(135deg,#3F60A8,#7B61C4)}
+.kc{display:grid;gap:4px}.kc b,.kp2 b{font:700 16px var(--fn);color:var(--azul)}.kc em,.kp2 em,.ht2 em{font-style:normal;font-weight:500;color:var(--mute);font-size:.8em}
+.kb{display:block;height:7px;border-radius:9px;background:#EEF1F8;overflow:hidden}.kb i{display:block;height:100%;border-radius:9px;background:var(--c)}
+.kp2{display:grid;text-align:right}.kp2 small{font:500 11px var(--fb);color:var(--mute)}
+.dleg.mix .ln small{display:block;font:500 11px var(--fb);color:var(--mute)}
+.htw{flex:1;min-height:0;overflow:auto}
+.ht2{width:100%;border-collapse:collapse;font-size:13px}
+.ht2 th{position:sticky;top:0;background:#fff;text-align:left;font:700 11px var(--fh);color:var(--mute);text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;border-bottom:1px solid var(--line)}
+.ht2 td{padding:8px;border-bottom:1px solid #F1F4FB;font:600 13.5px var(--fn);color:var(--azul);white-space:nowrap}
+.ht2 td small{display:block;font:500 11px var(--fb);color:var(--mute)}.ht2 td b{font-family:var(--fh)}
+.ht2 tr[data-dcr]{cursor:pointer}.ht2 tr[data-dcr]:hover td{background:#F6F8FD}.ht2 tr.on td{background:#EEF2FB}
+.ht2 .mini{display:inline-block;width:46px;height:6px;border-radius:9px;background:#EEF1F8;margin-right:6px;vertical-align:middle;overflow:hidden}.ht2 .mini i{display:block;height:100%;background:#009B45}
+.c-reg .eleg{margin-top:6px}
+@media(max-width:1200px){.dash{grid-template-columns:1fr!important;grid-template-rows:none!important;grid-template-areas:"sel" "kae" "mix" "his" "reg"!important;height:auto!important}}
+@media(max-width:700px){.kh{display:none}.kr,.kr.c6{grid-template-columns:1fr 1fr;max-height:none}.kr .nm{grid-column:1/-1}}
+/* ===== Panel: apartado de permisos ===== */
+.psteps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.pst{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:10px;background:#F4F6FA;color:var(--mute);font:600 12px var(--fh);line-height:1.15}
+.pst b{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#E3E8F4;color:var(--sub);font:700 11px var(--fn)}
+.pst.done{color:var(--c)}.pst.done b{background:var(--c);color:#fff}
+.pst.on{background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}.pst.on b{background:var(--c);color:#fff}
+.pwarn{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;font:600 13px var(--fh);margin-bottom:10px}
+.pwarn.r{background:#FDECEC;color:#B42318}.pwarn.o{background:#FFF1E6;color:#9A3412}
+.plog{display:grid;gap:10px;margin:10px 0}
+.pform textarea{min-height:70px}
+.prow{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.pok2{display:flex;gap:6px;align-items:center}.pok2 input{border:1px solid var(--line);border-radius:10px;background:#F7F9FD;padding:8px 10px;font-size:13.5px}
+.prow .sbtn{display:inline-flex;align-items:center;gap:6px}
 </style>
 </head>
 <body>
 <aside class="rail" aria-label="Menú">
   <div class="rlogo" data-ic="calendar" title="Cronograma de instalaciones MUÑELOCOS"></div>
   <nav class="rnav">
-    <button type="button" data-view="perm" class="on" title="Permisos por cronograma"><span data-ic="key"></span><em>Permisos</em><b class="badge" id="pmN" hidden></b></button>
-    <button type="button" data-view="dash" title="Dashboard"><span data-ic="chart"></span><em>Dashboard</em></button>
+    <button type="button" data-view="dash" class="on" title="Dashboard"><span data-ic="chart"></span><em>Dashboard</em></button>
     <button type="button" data-view="cal" title="Calendario"><span data-ic="calendar"></span><em>Calendario</em></button>
     <button type="button" id="alBtn" title="Movimientos vencidos sin cerrar"><span data-ic="bell"></span><em>Vencidos</em><b class="badge" id="alN" hidden></b></button>
     <span class="rsep"></span>
@@ -895,6 +945,15 @@ const teamKey=t=>t?t.kam+' | '+t.kae:'Sin asignar';
 function TEAMS(){const m={};Object.values((S.asig||ASIG0).map).forEach(a=>{const t=teamFix(a),k=teamKey(t);(m[k]=m[k]||{key:k,kam:t.kam,kae:t.kae,regs:new Set(),cad:0,ej:t.ej}).regs.add(t.reg);m[k].cad++});
   const order=['Maya','Ximena','Pendiente','Jorge','Cristian'];return Object.values(m).sort((a,b)=>{const ia=order.findIndex(o=>a.kam.startsWith(o)),ib=order.findIndex(o=>b.kam.startsWith(o));return (ia<0?99:ia)-(ib<0?99:ib)})}
 const ejTxt=i=>{const a=ejOf(i);return a?(a.ej.join(' · ')||'Vacante'):'Sin asignar'};
+/* Solo KAE en el dashboard (sin KAM) */
+const kaeOf=i=>{const a=ejOf(i);return a&&a.kae&&!/^(pendiente|vacante)$/i.test(a.kae)?a.kae:'Sin asignar'};
+const KAES=()=>uniq(TEAMS().map(t=>t.kae).filter(k=>k&&!/^(pendiente|vacante)$/i.test(k))).sort((a,b)=>a.localeCompare(b,'es'));
+/* Tipo: Instalación · Retiro · Cambio (instala y retira) */
+const tipoK=i=>/retiro/i.test(i.tipo)?'ret':/cambio/i.test(i.tipo)?'cam':'ins';
+const TK={ins:['Instalaciones','#7B61C4'],ret:['Retiros','#E8505B'],cam:['Cambios','#00A3D7']};
+/* Cronogramas ordenados por semana (el más reciente primero) */
+const cronoKey=f=>{const m=String(f||'').match(/semana[_\s-]*(\d+)[_\s-]*(\d{4})?/i);return m?(m[2]||String(today().getFullYear()))+'-'+pad(+m[1]):'0000-'+f};
+const CRONOS=a=>uniq(a.map(i=>i.crono)).sort((x,y)=>cronoKey(y).localeCompare(cronoKey(x)));
 const PEOPLE=()=>{const s=new Set();Object.values((S.asig||ASIG0).map).forEach(a=>teamFix(a).ej.forEach(x=>s.add(x)));return [...s].sort()};
 
 /* ---------- Estado ---------- */
@@ -970,7 +1029,7 @@ async function dbStart(){const cfg=supaCfg();if(!cfg.url||!cfg.key||cfg.off||!wi
 async function dbEnter(){const r=await DB.cli.rpc('usuario_actual');
   if(r.error||!r.data||!r.data.id){await DB.cli.auth.signOut();showLogin('Tu correo no está dado de alta en el Cronograma. Pide acceso a un administrador.');return true}
   DB.me=r.data;$('#login').hidden=true;try{await dbLoad()}catch(e){toast('No se pudieron leer los datos: '+e.message)}
-  setView('perm');renderFilters();renderAll();toast(`Bienvenido(a), ${DB.me.nombre.split(' ')[0]}`);
+  setView('dash');renderFilters();renderAll();toast(`Bienvenido(a), ${DB.me.nombre.split(' ')[0]}`);
   try{const {data:{user}}=await DB.cli.auth.getUser();if(user&&user.user_metadata&&user.user_metadata.debe_cambiar)openPw(true)}catch(e){}return true}
 function openPw(first){$('#pwT').textContent=first?'Crea tu contraseña personal':'Cambiar mi contraseña';$('#pwS').textContent=first?'Entraste con la contraseña inicial. Cámbiala por una que solo tú conozcas.':'Escribe tu nueva contraseña.';$('#pwLater').textContent=first?'Más tarde':'Cancelar';$('#pw1').value=$('#pw2').value='';$('#pwMsg').textContent='';$('#pwm').hidden=false;setTimeout(()=>$('#pw1').focus(),50)}
 function showLogin(msg){$('#login').hidden=false;$('#lgMsg').textContent=msg||'';const c=supaCfg();$('#cfgUrl').value=c.url;$('#cfgKey').value=c.key;if(!c.url)$('.lg-cfg').open=true;setTimeout(()=>$('#lgEmail').focus(),50)}
@@ -1001,14 +1060,14 @@ const isAdm=()=>isAdmin()||isDir(); /* ve todas las cuentas */
 const ROLTXT={admin:'Administrador · ve y edita todo',director:'Dirección · ve todo (solo lectura)',kam:'KAM · ve las cuentas de su equipo',kae:'KAE · ve las cuentas de su equipo',ej:'Ve solo sus cadenas'};
 const mine=i=>{if(isAdm()||DB.on)return true;const a=ejOf(i);return !!a&&a.ej.some(x=>nrm(x)===nrm(S.me))};
 const pass=i=>{if(!mine(i))return false;if(!inPer(i))return false;if(fSt&&st(i)!==fSt)return false;if(!fOk(i))return false;
-  if(fEj){const a=ejOf(i);if(fEj==='__sin'?a&&a.ej.length:!(a&&a.ej.includes(fEj)))return false}
+  if(fEj&&kaeOf(i)!==(fEj==='__sin'?'Sin asignar':fEj))return false;
   return true};
 function renderLists(){FK.forEach(k=>{$('#dl-'+k).innerHTML=uniq(S.inst.filter(i=>mine(i)&&fOk(i,k)).map(i=>i[k])).sort((a,b)=>a.localeCompare(b,'es')).map(v=>`<option value="${esc(v)}">`).join('')})}
 function renderFilters(){
   renderLists();
-  $('#fEj').innerHTML='<option value="">Todos los ejecutivos</option>'+PEOPLE().map(p=>`<option${p===fEj?' selected':''}>${esc(p)}</option>`).join('')+`<option value="__sin"${fEj==='__sin'?' selected':''}>Sin asignar</option>`;
+  $('#fEj').innerHTML='<option value="">Todos los KAE</option>'+KAES().map(p=>`<option${p===fEj?' selected':''}>${esc(p)}</option>`).join('')+`<option value="__sin"${fEj==='__sin'?' selected':''}>Sin asignar</option>`;
   $('#fEj').hidden=!isAdm();$('#repBtn').hidden=!isAdm();if(!isAdm())fEj='';
-  document.body.classList.toggle('ro',isDir());$('[data-upload]').hidden=!isAdmin()&&(DB.on||isDir());$('#accBtn').hidden=!isAdmin();if(view==='acc'&&!isAdmin())setView('perm');
+  document.body.classList.toggle('ro',isDir());$('[data-upload]').hidden=!isAdmin()&&(DB.on||isDir());$('#accBtn').hidden=!isAdmin();if(view==='acc'&&!isAdmin())setView('dash');
   const iniN=n=>String(n).split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
   $('#uAv').textContent=iniN(S.me);$('#uName').textContent=S.me.split(' ')[0];
   if(DB.on&&DB.me){$('#upop').innerHTML=`<div class="uh"><span class="av lg">${esc(iniN(S.me))}</span><div><b>${esc(S.me)}</b><small>${ROLTXT[rolMe()]||''}</small></div></div><form class="ucp" id="ucp"><small>Cambiar mi contraseña</small><div><input type="password" id="ucpPw" minlength="6" required placeholder="Nueva contraseña" autocomplete="new-password"><button type="submit" class="sbtn pri">Guardar</button></div></form><div class="ul"><button type="button" class="uo" data-chpw><span class="av">${ic('key',14)}</span><span>Cambiar contraseña</span></button><button type="button" class="uo" data-logout><span class="av">${ic('x',14)}</span><span>Cerrar sesión</span></button></div>`;return}
@@ -1020,7 +1079,7 @@ function renderTop(){
   const n={pend:0,pret:0,late:0,ruta:0,ok:0,no:0};
   S.inst.filter(i=>{const k=fSt;fSt='';const r=pass(i);fSt=k;return r}).forEach(i=>n[st(i)]++);
   const w7=S.inst.filter(i=>{const k=fSt;fSt='';const r=pass(i);fSt=k;return r&&st(i)==='pend'&&i.realiza<=addD(7)}).length;
-  $('#lead').innerHTML=`<span class="per">${esc(ref===refEnd?mName(ref):mName(ref,{month:'long'})+' a '+mName(refEnd))}:</span> <b>${n.pend}</b> por instalar, <b>${n.pret}</b> por retirar, <b>${n.ok}</b> instaladas y <b>${n.no}</b> no instaladas.`;
+  $('#lead').innerHTML=`<span class="per">${esc(ref===refEnd?mName(ref):mName(ref,{month:'long'})+' a '+mName(refEnd))}:</span> da clic en un movimiento para ver y registrar su permiso.`;
   const ret=S.inst.filter(i=>{const k=fSt;fSt='';const r=pass(i);fSt=k;return r&&isRet(i)}).length;
   const T=[['pend','Por instalar',n.pend,'pend','calendar'],['pret','Por retirar',n.pret,'pret','truck'],['ok','Instaladas',n.ok,'ok','ok'],['no','No instaladas',n.no,'no','no']];
   $('#kpis').innerHTML=T.map(([k,t,v,cl,icn])=>`<button type="button" class="kp s-${cl}${fSt===k?' on':''}" data-st="${k}"><span class="d">${ic(icn,18)}</span><b>${v}</b><span>${t}</span></button>`).join('');
@@ -1032,7 +1091,7 @@ function renderTop(){
 const weekStart=ds=>{const d=parse(ds);d.setDate(d.getDate()-(d.getDay()+6)%7);return ymd(d)};
 const RK={late:0,ruta:1,pret:2,pend:3,no:4,ok:5};
 const isLate=i=>!['ok','no'].includes(st(i))&&finOf(i)<ymd(today());
-const ejKey=i=>{const e=ejOf(i);return e&&e.ej.length?e.ej.join(' · '):'Sin asignar'};
+const ejKey=i=>kaeOf(i);
 const lateList=()=>S.inst.filter(i=>mine(i)&&isLate(i)).sort((a,b)=>a.realiza.localeCompare(b.realiza));
 const evBtn=i=>{const k=st(i);return `<button type="button" class="ev s-${k}${k==='no'?' no':''}" data-id="${esc(i.folio)}" title="${esc(i.plaza)} · ${esc(i.cadena)} · ${esc(ST[k][0])}">${k==='ok'?ic('check',13):k==='no'?ic('x',13):isLate(i)?ic('late',13):''}<span>${esc(i.plaza)}</span></button>`};
 function dayMap(){const vis=S.inst.filter(pass),m={};
@@ -1126,10 +1185,26 @@ function renderPanel(){const i=byId(openF);if(!i){closePanel();return}
     <div class="form" style="margin-top:10px"><label>Comentarios de la instalación<textarea id="iCom" rows="3" placeholder="Ej. La cuadrilla entra a las 7:00 am por el andén; llevar escalera y extensión.">${esc(i.instCom||'')}</textarea></label></div>
     <div class="isave">${i.instPor?`<small>Última vez guardado por ${esc(i.instPor)} · ${esc(fmtT(i.instFecha))}</small>`:'<small>Aún no se ha guardado información de la instalación.</small>'}<button type="button" class="sbtn pri" data-act="saveInst">${ic('check',16)} ¿Deseas guardar tu información?</button></div>
     </div>`;
+  /* resumen corto + apartado de permisos */
+  const pk=pStage(i),pdl=dLeft(i),segs=i.permSeg||[],PO=['reg','seg','ok'];
+  const kTxt=tipoK(i)==='ret'?'retiro':tipoK(i)==='cam'?'cambio':'instalación';
+  const resumen=`<div class="box"><h3>${ic('clip',18)}Movimiento<span class="cap">${esc(cronoLbl(i.crono))}</span></h3><div class="dl">
+      <div class="w"><small>Tipo de movimiento</small><b>${esc(i.tipo)} ${mv(i)}</b>${eq(i.eqIn)}${eq(i.eqOut)}</div>
+      <div><small>Día del ${esc(kTxt)}</small><b>${esc(fmtR(i))}</b></div>
+      <div><small>KAE de la cuenta</small><b>${esc(kaeOf(i))}</b></div>
+    </div></div>`;
+  const pWarn=pk==='ok'?'':pdl<0?`<p class="pwarn r">${ic('late',15)} Ya pasó la fecha del movimiento y no hay permiso</p>`:pdl<=URG?`<p class="pwarn o">${ic('late',15)} ${pdl===0?'Se realiza hoy':'Faltan '+pdl+' días'} y aún no hay permiso</p>`:'';
+  const permBox=`<div class="box permb"><h3>${ic('key',18)}Permiso<span class="cap">${esc(PST[pk][0])}</span></h3>
+    <div class="psteps">${PO.map((s2,n)=>`<span class="pst${pk===s2?' on':''}${PO.indexOf(pk)>n?' done':''}" style="--c:${PST[s2][1]}"><b>${PO.indexOf(pk)>n?ic('check',12):n+1}</b>${esc(PST[s2][0])}</span>`).join('')}</div>${pWarn}
+    ${i.permiso?`<div class="rec s-ok"><b>Permiso listo · ${esc(fmt(i.permiso.fecha))}</b>${i.permiso.txt?`<p>${esc(i.permiso.txt)}</p>`:''}<small>${esc(i.permiso.por)}${i.permiso.reg?' · '+esc(fmtT(i.permiso.reg)):''}</small></div><button type="button" class="undo" data-act="pUndo">Deshacer permiso</button>`:''}
+    <div class="plog"><small class="ug" style="padding-left:0">Seguimiento del permiso (${segs.length})</small>${segs.length?segs.map(x=>`<div class="cm"><span class="av">${esc(String(x.por).split(' ').map(w=>w[0]).slice(0,2).join(''))}</span><div><b>${esc(x.por)}</b> <small>${esc(fmtT(x.fecha))}</small><p>${esc(x.txt)}</p></div></div>`).join(''):'<p class="maxa">Aún no hay seguimiento del permiso.</p>'}</div>
+    ${i.permiso?'':`<div class="form pform"><label>Seguimiento o detalle del permiso<textarea id="pTxt" rows="2" placeholder="Ej. Se envió la solicitud al gerente regional · o · El gerente autorizó por correo."></textarea></label>
+      <div class="prow"><button type="button" class="sbtn pri" data-act="pSeg">${ic('msg',15)} Agregar seguimiento</button><span class="pok2"><input type="date" id="pFec" value="${ymd(today())}" aria-label="Fecha del permiso"><button type="button" class="sbtn ok" data-act="pOk">${ic('key',15)} Permiso listo</button></span></div></div>`}
+  </div>`;
   const dd=diff(ymd(today()),i.realiza),cuando=k==='ok'||k==='no'||k==='ruta'?`Fecha de instalación: ${fmtR(i)}`:dd<0?`Debía realizarse el ${fmtR(i)} · hace ${-dd} días`:dd===0?'Se realiza hoy':`Se realiza el ${fmtR(i)} · faltan ${dd} días`;
   $('#panel').innerHTML=`<div class="ph"><img class="bg" src="${$('.top .bg').src}" alt="" aria-hidden="true"><div class="k">Folio ${esc(i.folio)} · ${esc(i.cadena)} · ${esc(i.ciudad)}</div><h2>${esc(i.plaza)}</h2><button type="button" class="x" data-act="close" aria-label="Cerrar">${ic('x',18)}</button></div>
   <div class="pb">
-    <div class="box chk s-${k}"><div class="state"><span class="d">${ic(ST[k][1],22)}</span><div><b>${esc(ST[k][0])}</b><span>${esc(cuando)}</span></div></div>${chk}${hist}</div>${datos}${acer}${coms}
+    <div class="box chk s-${k}"><div class="state"><span class="d">${ic(ST[k][1],22)}</span><div><b>${esc(ST[k][0])}</b><span>${esc(cuando)}</span></div></div>${chk}${hist}</div>${permBox}${resumen}
   </div>`;
 }
 function openPanel(f){openF=f;mode='';solEdit=false;solYes=false;$('#dpop').hidden=true;$('#scrim').hidden=false;$('#panel').hidden=false;renderPanel()}
@@ -1160,6 +1235,11 @@ $('#panel').addEventListener('click',e=>{const b=e.target.closest('[data-act]');
     if(DB.on)return dbDo(async()=>chk(await DB.cli.from('comentarios').insert({movimiento_id:i.dbid,texto:t,usuario_id:DB.me.id})),'Comentario agregado');
     i.coms.push({txt:t,por:S.me,fecha:stamp()});save();renderPanel();return toast('Comentario agregado')}
   if(a==='cancel'){mode='';return renderPanel()}
+  if(a==='pSeg'||a==='pOk'){const t=$('#pTxt').value.trim(),ok=a==='pOk',f=ok?$('#pFec').value:'';
+    if(!t){$('#pTxt').focus();return toast(ok?'Escribe quién autorizó y qué se recibió':'Escribe qué se hizo para el permiso')}
+    if(ok&&!f){$('#pFec').focus();return toast('Indica la fecha del permiso')}
+    return savePerm(i,ok,t,f)}
+  if(a==='pUndo')return undoPerm(i);
   if(a==='saveNo'){const p=$('#nProc').value.trim(),c=$('#nCom').value.trim();
     if(!p){$('#nProc').focus();return toast('Escribe el proceso donde se detuvo')}
     if(!c){$('#nCom').focus();return toast('Escribe un comentario de lo que pasó')}
@@ -1254,11 +1334,11 @@ $('#vSeg').addEventListener('click',e=>{const w=e.target.closest('[data-w]');if(
   const sp=e.target.closest('[data-sp]');if(sp){segSel=segSel===sp.dataset.sp?'':sp.dataset.sp;return renderSeg()}
   const it=e.target.closest('[data-id]');if(it)openPanel(it.dataset.id)});
 /* ---------- Equipos en el encabezado ---------- */
-function renderTeams(){const T=TEAMS().filter(t=>isAdm()||t.ej.some(x=>nrm(x)===nrm(S.me)));
-  $('#hpills').innerHTML=`<span class="tlbl">${isAdm()?'Equipos':'Tu equipo'}</span>`+T.map(t=>{const a=S.inst.filter(i=>teamKey(ejOf(i))===t.key),ok=a.filter(i=>i.permiso).length,p=a.length?Math.round(ok/a.length*100):0,sel=fEj&&t.ej.includes(fEj);
+function renderTeams(){const T=TEAMS().filter(t=>!/^(pendiente|vacante)$/i.test(t.kae)&&(isAdm()||t.ej.some(x=>nrm(x)===nrm(S.me))||(DB.on&&S.inst.some(i=>kaeOf(i)===t.kae))));
+  $('#hpills').innerHTML=`<span class="tlbl">${isAdm()?'Equipos':'Tu equipo'}</span>`+T.map(t=>{const a=S.inst.filter(i=>mine(i)&&kaeOf(i)===t.kae),ok=a.filter(i=>i.permiso).length,p=a.length?Math.round(ok/a.length*100):0,sel=fEj&&t.ej.includes(fEj);
     const same=t.kam===t.kae;
-    return `<button type="button" class="tm${sel?' on':''}" data-tm="${esc(t.ej[0]||'')}" title="${esc([...t.regs].join(', '))}">
-      <span class="tn">${same?`<span><em>KAM y KAE</em><b>${esc(t.kam)}</b></span>`:`<span><em>KAM</em><b class="${t.kam==='Pendiente'?'pend':''}">${esc(t.kam)}</b></span><span><em>KAE</em><b>${esc(t.kae)}</b></span>`}</span>
+    return `<button type="button" class="tm${fEj===t.kae?' on':''}" data-tm="${esc(t.kae)}" title="${esc([...t.regs].join(', '))}">
+      <span class="tn"><span><em>KAE</em><b>${esc(t.kae)}</b></span></span>
       <span class="ts"><span><b>${t.cad}</b>${t.cad===1?'cuenta':'cuentas'}</span><span><b>${a.length}</b>${a.length===1?'solicitud':'solicitudes'}</span><span><b>${p}%</b>permisos</span></span></button>`}).join('')}
 $('#repBtn').addEventListener('click',descargarReporte);
 $('#hpills').addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(!b||!isAdm())return;fEj=fEj===b.dataset.tm?'':b.dataset.tm;renderFilters();renderAll()});
@@ -1347,7 +1427,7 @@ async function descargarReporte(){if(!isAdm())return toast('Solo los administrad
 /* ---------- Dashboard ---------- */
 let view='dash',dW=weekStart(ymd(today()));
 function setView(v){view=v;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
-  $('.top').classList.toggle('compact',v!=='cal');$('#vDash').hidden=v!=='dash';$('#vCal').hidden=v!=='cal';$('#vSeg').hidden=v!=='seg';$('#vPerm').hidden=v!=='perm';$('#vAcc').hidden=v!=='acc';$('.bar').classList.toggle('accmode',v==='acc');$('#kpis').hidden=v!=='cal';
+  $('.top').classList.toggle('compact',v!=='cal');$('#vDash').hidden=v!=='dash';$('#vCal').hidden=v!=='cal';$('#vSeg').hidden=v!=='seg';$('#vPerm').hidden=v!=='perm';$('#vAcc').hidden=v!=='acc';$('.bar').classList.toggle('accmode',v==='acc');$('#kpis').hidden=true;
   $('.bar').classList.toggle('segmode',v==='seg');$('.bar').classList.toggle('permmode',v==='perm');$('#alerta').classList.toggle('hidep',v==='perm'||v==='acc');
   $('#h1').textContent=v==='dash'?'Dashboard de instalaciones':v==='seg'?'Seguimiento a ejecutivos':v==='perm'?'Permisos por cronograma':v==='acc'?'Accesos de usuarios':'Cronograma de instalaciones';closeMP();$('#dpop').hidden=true}
 const pct=(a,b)=>b?Math.round(a/b*100):0;
@@ -1396,7 +1476,7 @@ function renderPerm(){const v=$('#vPerm');if(v.hidden){updPermBadge();return}
    <div class="pk">${col('reg')}${col('seg')}${col('ok')}</div>`;
   updPermBadge();
 }
-function updPermBadge(){const n=S.inst.filter(i=>mine(i)&&(pUrg(i)||pLate(i))).length;$('#pmN').hidden=!n;$('#pmN').textContent=n}
+function updPermBadge(){if(!$('#pmN'))return;const n=S.inst.filter(i=>mine(i)&&(pUrg(i)||pLate(i))).length;$('#pmN').hidden=!n;$('#pmN').textContent=n}
 function pForm(i,kind){const m=$('#pmod .cfm');const ok=kind==='ok';
   m.className='cfm pm '+(ok?'g':'y');
   m.innerHTML=`<div class="cfm-h"><span class="cfm-i">${ic(ok?'key':'user',22)}</span><div><b>${ok?'Registrar permiso listo':'Seguimiento del permiso'}</b><small>${esc(i.plaza)} · se instala ${esc(fmtR(i))}</small></div></div>
@@ -1410,10 +1490,12 @@ $('#pmod').addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if
   const i=byId(b.dataset.f),ok=b.dataset.k==='ok',t=$('#pmT').value.trim(),f=ok?$('#pmF').value:'';
   if(!t){$('#pmT').focus();return toast(ok?'Escribe quién lo autorizó y qué se recibió':'Escribe qué se hizo para el permiso')}
   if(ok&&!f){$('#pmF').focus();return toast('Indica la fecha del permiso')}
-  $('#pmod').hidden=true;
+  $('#pmod').hidden=true;savePerm(i,ok,t,f)});
+function savePerm(i,ok,t,f){
   confirmSave(ok?`Permiso listo · ${i.plaza}`:`Seguimiento del permiso · ${i.plaza}`,[['Cronograma',cronoLbl(i.crono)],['Movimiento',`${i.tipo} · Folio ${i.folio}`],['Se instala',fmtR(i)],...(ok?[['Permiso obtenido',fmt(f)]]:[]),[ok?'Detalle del permiso':'Seguimiento',t]],()=>{
     if(DB.on)return dbDo(async()=>chk(ok?await DB.cli.from('permisos').insert({movimiento_id:i.dbid,fecha_permiso:f,detalle:t,registrado_por:DB.me.id}):await DB.cli.from('permiso_seguimientos').insert({movimiento_id:i.dbid,texto:t,usuario_id:DB.me.id})),ok?'Permiso registrado':'Seguimiento registrado');
-    if(ok)i.permiso={txt:t,fecha:f,por:S.me,reg:stamp()};else(i.permSeg=i.permSeg||[]).push({txt:t,por:S.me,fecha:stamp()});save();renderAll();toast(ok?'Permiso registrado':'Seguimiento registrado')},ok?'g':'')});
+    if(ok)i.permiso={txt:t,fecha:f,por:S.me,reg:stamp()};else(i.permSeg=i.permSeg||[]).push({txt:t,por:S.me,fecha:stamp()});save();renderAll();if(openF)renderPanel();toast(ok?'Permiso registrado':'Seguimiento registrado')},ok?'g':'')}
+function undoPerm(i){return confirmSave(`Deshacer permiso · ${i.plaza}`,[['Acción','Regresar a “En seguimiento”'],['Permiso anterior',i.permiso.txt]],()=>{if(DB.on)return dbDo(async()=>{chk(await DB.cli.from('permisos').delete().eq('movimiento_id',i.dbid).select('movimiento_id'),'Solo un administrador puede deshacer un permiso');chk(await DB.cli.from('permiso_seguimientos').insert({movimiento_id:i.dbid,texto:'Se deshizo el permiso: '+i.permiso.txt,usuario_id:DB.me.id}))},'Permiso deshecho');(i.permSeg=i.permSeg||[]).push({txt:'Se deshizo el permiso: '+i.permiso.txt,por:S.me,fecha:stamp()});delete i.permiso;save();renderAll();if(openF)renderPanel();toast('Permiso deshecho')},'o')}
 $('#vPerm').addEventListener('click',e=>{
   const po=e.target.closest('[data-po]');if(po){pOnly=pOnly===po.dataset.po||po.dataset.po===''?'':po.dataset.po;if(['reg','seg','ok'].includes(pOnly)){const k=pOnly;pOnly='';setTimeout(()=>document.querySelector(`.pcol[style*="${PST[k][1]}"]`)?.scrollIntoView({behavior:'smooth',block:'start'}),50);return}return renderPerm()}
   const pg=e.target.closest('[data-pg]');if(pg){pGroup=pg.dataset.pg;return renderPerm()}
@@ -1423,55 +1505,57 @@ $('#vPerm').addEventListener('click',e=>{
     return pForm(i,pa.dataset.pa)}
   const it=e.target.closest('[data-id]');if(it)openPanel(it.dataset.id)});
 $('#vPerm').addEventListener('change',e=>{if(e.target.id==='pCr'){pCrono=e.target.value;renderPerm()}});
+let dCr=null; /* null = último cronograma · '' = todos (periodo del calendario) */
 function renderDash(){
-  const keep=fSt;fSt='';const L=S.inst.filter(pass);fSt=keep;
-  const K=['pend','pret','ok','no'],SN={pend:'Por instalar',pret:'Por retirar',ok:'Instaladas',no:'No instaladas'},CV={pend:'#A08CE6',pret:'#F27C86',ok:'#4CC38A',no:'#F7A35C'};
-  const cnt=a=>{const q={pend:0,pret:0,ok:0,no:0};a.forEach(i=>q[st(i)]++);return q};
-  const c=cnt(L),tot=L.length,cerr=c.ok+c.no,cum=pct(c.ok,cerr),av=pct(cerr,tot);
-  /* donut */
-  let off=0;const R=46,CIR=2*Math.PI*R;
-  const donut=`<svg viewBox="0 0 120 120" class="donut" role="img" aria-label="Estatus del periodo">${tot?K.filter(k=>c[k]).map(k=>{const l=c[k]/tot*CIR,o=off;off+=l;return `<circle cx="60" cy="60" r="${R}" fill="none" stroke="${CV[k]}" stroke-width="18" stroke-linecap="butt" stroke-dasharray="${Math.max(0,l-(K.filter(x=>c[x]).length>1?1.6:0))} ${CIR-l+(K.filter(x=>c[x]).length>1?1.6:0)}" stroke-dashoffset="${-o}" transform="rotate(-90 60 60)"><title>${SN[k]}: ${c[k]}</title></circle>`}).join(''):`<circle cx="60" cy="60" r="${R}" fill="none" stroke="#E2E8F0" stroke-width="16"/>`}<text x="60" y="58" text-anchor="middle" class="dn">${tot}</text><text x="60" y="74" text-anchor="middle" class="dl2">movimientos</text></svg>`;
-  const leg=`<div class="dleg">${K.map(k=>`<button type="button" data-go="${k}" style="--c:${CV[k]}"><i></i><span class="ln">${SN[k]}<span class="lb"><span style="width:${pct(c[k],tot)}%"></span></span></span><b>${c[k]}</b><small>${pct(c[k],tot)}%</small></button>`).join('')}</div>`;
-  /* barras horizontales apiladas */
-  const hbars=(rows,lim)=>{const top=rows.slice(0,lim),mx=Math.max(1,...top.map(r=>r[1].length));return top.length?top.map(([n,a,key])=>{const q=cnt(a);return `<div class="hb"${key?` data-ej="${esc(key)}"`:''}><span class="hn" title="${esc(n)}">${esc(n)}</span><span class="ht" style="--w:${a.length/mx*100}%"><span>${K.map(k=>q[k]?`<i style="flex:${q[k]};background:${CV[k]}" title="${SN[k]}: ${q[k]}"></i>`:'').join('')}</span></span><b>${a.length}</b></div>`}).join(''):'<p class="em">Sin datos</p>'};
-  const grp=f=>{const m={};L.forEach(i=>{const k=f(i)||'Sin dato';(m[k]=m[k]||[]).push(i)});return Object.entries(m).sort((a,b)=>b[1].length-a[1].length)};
-  let byWho,whoT;
-  if(isAdm()&&!fEj){whoT='Por ejecutivo';const m={};L.forEach(i=>{const e=ejOf(i),ns=e&&e.ej.length?e.ej:['Sin asignar'];ns.forEach(n=>(m[n]=m[n]||[]).push(i))});byWho=Object.entries(m).sort((a,b)=>b[1].length-a[1].length).map(([n,a])=>[n,a,n==='Sin asignar'?'__sin':n])}
-  else{whoT='Por cadena';byWho=grp(i=>i.cadena)}
-  /* movimientos por semana · por ejecutivo (horizontal, con filtro de semana) */
-  const wE=addD(6,dW),baseW=S.inst.filter(i=>mine(i)&&fOk(i)&&(!fEj||(()=>{const a=ejOf(i);return fEj==='__sin'?!a||!a.ej.length:!!a&&a.ej.includes(fEj)})())&&i.realiza<=wE&&finOf(i)>=dW);
-  const PP=isAdm()?(fEj&&fEj!=='__sin'?[fEj]:PEOPLE()):[S.me];
-  const wr=PP.map(p=>{const a=baseW.filter(i=>{const e=ejOf(i);return !!e&&e.ej.some(x=>nrm(x)===nrm(p))});const q={ok:0,no:0,pend:0,late:0};a.forEach(i=>q[sgK(i)]++);return [p,a,q]});
-  if(isAdm()&&(!fEj||fEj==='__sin')){const sa=baseW.filter(i=>{const e=ejOf(i);return !e||!e.ej.length});if(sa.length){const q={ok:0,no:0,pend:0,late:0};sa.forEach(i=>q[sgK(i)]++);wr.push(['Sin asignar',sa,q])}}
-  wr.sort((x,y)=>y[1].length-x[1].length);const wmx=Math.max(1,...wr.map(r=>r[1].length));
-  const wl=`${parse(dW).getDate()} ${parse(dW).toLocaleDateString('es-MX',{month:'short'}).replace('.','')} – ${parse(wE).getDate()} ${parse(wE).toLocaleDateString('es-MX',{month:'short'}).replace('.','')}`;
-  const wnav=`<span class="wmini"><button type="button" data-dw="-1" aria-label="Semana anterior">${ic('chevL',14)}</button><b>${esc(wl)}</b><button type="button" data-dw="1" aria-label="Semana siguiente">${ic('chevR',14)}</button><button type="button" data-dw="0" class="hoyw">Esta semana</button></span>`;
-  const ini2=n=>n==='Sin asignar'?'?':n.split(' ').map(w=>w[0]).slice(0,2).join('');
-  const cols=`<div class="wbars">${wr.map(([p,a,q])=>`<div class="wb"><span class="nm"><span class="av">${esc(ini2(p))}</span>${esc(p)}</span><span class="tr">${a.length?`<span style="width:${a.length/wmx*100}%">${['ok','no','pend','late'].map(k=>q[k]?`<i style="flex:${q[k]};background:${SGC[k]}" title="${SGN[k]}: ${q[k]}">${q[k]}</i>`:'').join('')}</span>`:''}</span><b>${a.length}</b></div>`).join('')}</div><div class="eleg">${['ok','no','pend','late'].map(k=>`<span><i style="background:${SGC[k]}"></i>${SGN[k]}</span>`).join('')}</div>`;
-  /* acercamientos */
-  const ac=[0,0,0,0];L.forEach(i=>ac[Math.min(3,(i.acerc||[]).length)]++);const amx=Math.max(1,...ac);
-  const acc=`<div class="cols ac">${['0','1','2','3'].map((t,k)=>`<div class="col"><b>${ac[k]}</b><span class="cb" style="height:${ac[k]/amx*100}%"><i style="flex:1;background:${['linear-gradient(180deg,#8EDCF2,#5CCBEB)','linear-gradient(180deg,#FFE79A,#FFD66B)','linear-gradient(180deg,#C6B9F3,#A08CE6)','linear-gradient(180deg,#FBC08E,#F7A35C)'][k]}"></i></span><small>${t==='0'?'Ninguno':t+(k===3?' (máx.)':'')}</small></div>`).join('')}</div>`;
-  /* medidor de cumplimiento */
-  const g=(v,col,lbl,sub)=>{const A=Math.PI*40,id='g'+lbl.length;return `<div class="gauge"><svg viewBox="0 0 100 58"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${col}" stop-opacity=".55"/><stop offset="1" stop-color="${col}"/></linearGradient></defs><path d="M10 50 A40 40 0 0 1 90 50" fill="none" stroke="#E8ECF5" stroke-width="10" stroke-linecap="round"/><path d="M10 50 A40 40 0 0 1 90 50" fill="none" stroke="url(#${id})" stroke-width="10" stroke-linecap="round" stroke-dasharray="${A*v/100} ${A}"${v?'':' opacity="0"'}/><text x="50" y="47" text-anchor="middle">${v}%</text></svg><b>${lbl}</b><small>${sub}</small></div>`};
-  const hi=(n,col)=>`<span class="hic" style="--c:${col}">${ic(n,16)}</span>`;
-  const sLeg=`<span class="sleg">${K.map(k=>`<i style="background:${CV[k]}" title="${SN[k]}"></i>`).join('')}</span>`;
+  let base=S.inst.filter(i=>mine(i)&&fOk(i)&&(!fEj||kaeOf(i)===(fEj==='__sin'?'Sin asignar':fEj)));
+  /* un KAE solo ve lo suyo */
+  if(DB.on&&rolMe()==='kae'){const yo=base.filter(i=>nrm(kaeOf(i))===nrm(S.me));if(yo.length)base=yo}
+  const cronos=CRONOS(base);if(dCr&&!cronos.includes(dCr))dCr=null;
+  const cur=dCr===null?(cronos[0]||''):dCr,L=cur?base.filter(i=>i.crono===cur):base.filter(inPer);
+  const Q=a=>{const q={t:a.length,ok:0,no:0,perm:0,late:0};['ins','ret','cam'].forEach(k=>{q[k]=0;q[k+'Ok']=0});
+    a.forEach(i=>{const k=tipoK(i),s2=st(i);q[k]++;if(s2==='ok'){q.ok++;q[k+'Ok']++}if(s2==='no')q.no++;if(i.permiso)q.perm++;if(isLate(i))q.late++});return q};
+  const T=Q(L),hi=(n,col)=>`<span class="hic" style="--c:${col}">${ic(n,16)}</span>`,ini2=n=>n==='Sin asignar'?'?':n.split(' ').map(w=>w[0]).slice(0,2).join('');
+  const perLbl=ref===refEnd?mName(ref):mName(ref,{month:'short'})+' – '+mName(refEnd,{month:'short',year:'numeric'});
+  const dRange=a=>{const d=a.map(i=>i.realiza).filter(Boolean).sort();return d.length?`${parse(d[0]).getDate()} ${parse(d[0]).toLocaleDateString('es-MX',{month:'short'}).replace('.','')} – ${fmt(finOf(a.reduce((m,i)=>finOf(i)>finOf(m)?i:m,a[0])))}`:''};
+  /* selector de cronograma + indicadores */
+  const chips=cronos.map((f,k)=>`<button type="button" class="dcr${cur===f?' on':''}" data-dcr="${esc(f)}"><b>${esc(cronoLbl(f))}</b><small>${k===0?'más reciente':base.filter(i=>i.crono===f).length+' movs.'}</small></button>`).join('')+`<button type="button" class="dcr${!cur?' on':''}" data-dcr=""><b>Todos</b><small>${esc(perLbl)}</small></button>`;
+  const kt=(n,t,sub,col,icn)=>`<div class="dk" style="--c:${col}"><span class="d">${ic(icn,16)}</span><b>${n}</b><span><em>${t}</em><small>${sub}</small></span></div>`;
+  const kpis=kt(T.t,'Movimientos',cur?cronoLbl(cur):perLbl,'#1E2A5A','list')+['ins','ret','cam'].filter(k=>k!=='cam'||T.cam).map(k=>kt(T[k],TK[k][0],`${T[k+'Ok']} hechas`,TK[k][1],k==='ret'?'truck':k==='cam'?'refresh':'calendar')).join('')
+    +kt(pct(T.ok,T.t)+'%','Hechas',`${T.ok} de ${T.t}`,'#009B45','ok')+kt(pct(T.perm,T.t)+'%','Con permiso',`${T.perm} de ${T.t}`,'#F5A800','key');
+  /* por ejecutivo (solo KAE) */
+  let P=isAdm()?KAES():uniq(L.map(kaeOf));if(isAdm()&&fEj)P=[fEj==='__sin'?'Sin asignar':fEj];
+  if(isAdm()&&!fEj&&L.some(i=>kaeOf(i)==='Sin asignar'))P.push('Sin asignar');if(!P.length)P=[S.me];
+  const KR=P.map(p=>[p,Q(L.filter(i=>kaeOf(i)===p))]).sort((x,y)=>y[1].t-x[1].t||x[0].localeCompare(y[0],'es'));
+  const cell=(q,k)=>`<span class="kc"><b>${q[k+'Ok']}<em>/${q[k]}</em></b><span class="kb" style="--c:${TK[k][1]}"><i style="width:${pct(q[k+'Ok'],q[k])}%"></i></span></span>`;
+  const showCam=T.cam>0;
+  const kae=`<div class="kt"><div class="kh"><span>KAE</span><span>Instalaciones<small>hechas / total</small></span><span>Retiros<small>hechas / total</small></span>${showCam?'<span>Cambios<small>hechas / total</small></span>':''}<span>Hechas</span><span>Permisos</span></div>
+    ${KR.map(([p,q])=>`<div class="kr${showCam?' c6':''}${isAdm()&&fEj&&fEj!=='__sin'?' on':''}"${isAdm()?` data-ej="${esc(p==='Sin asignar'?'__sin':p)}" title="Ver solo a ${esc(p)}"`:''}><span class="nm"><span class="av">${esc(ini2(p))}</span><span><b>${esc(p)}</b><small>${q.t} movimiento${q.t===1?'':'s'}${q.late?` · <em class="r">${q.late} vencido${q.late===1?'':'s'}</em>`:''}</small></span></span>${cell(q,'ins')}${cell(q,'ret')}${showCam?cell(q,'cam'):''}<span class="kp2"><b>${pct(q.ok,q.t)}%</b><small>${q.ok} de ${q.t}</small></span><span class="kp2"><b>${q.perm}<em>/${q.t}</em></b><small>${pct(q.perm,q.t)}%</small></span></div>`).join('')}</div>`;
+  /* instalaciones vs retiros */
+  let off=0;const R2=46,CIR=2*Math.PI*R2,KS=['ins','ret','cam'].filter(k=>T[k]);
+  const donut=`<svg viewBox="0 0 120 120" class="donut" role="img" aria-label="Instalaciones y retiros">${T.t?KS.map(k=>{const l=T[k]/T.t*CIR,o=off;off+=l;const gap=KS.length>1?1.6:0;return `<circle cx="60" cy="60" r="${R2}" fill="none" stroke="${TK[k][1]}" stroke-width="18" stroke-dasharray="${Math.max(0,l-gap)} ${CIR-l+gap}" stroke-dashoffset="${-o}" transform="rotate(-90 60 60)"><title>${TK[k][0]}: ${T[k]}</title></circle>`}).join(''):`<circle cx="60" cy="60" r="${R2}" fill="none" stroke="#E2E8F0" stroke-width="16"/>`}<text x="60" y="58" text-anchor="middle" class="dn">${T.t}</text><text x="60" y="74" text-anchor="middle" class="dl2">movimientos</text></svg>`;
+  const leg=`<div class="dleg mix">${['ins','ret','cam'].filter(k=>k!=='cam'||T.cam).map(k=>`<button type="button" data-go="${k==='ret'?'pret':'pend'}" style="--c:${TK[k][1]}" title="Ver pendientes en el calendario"><i></i><span class="ln">${TK[k][0]}<small>${T[k+'Ok']} hechas · ${T[k]-T[k+'Ok']} por hacer</small><span class="lb"><span style="width:${pct(T[k+'Ok'],T[k])}%"></span></span></span><b>${T[k]}</b><small>${pct(T[k],T.t)}%</small></button>`).join('')}</div>`;
+  /* histórico por cronograma */
+  const his=cronos.length?`<div class="htw"><table class="ht2"><thead><tr><th>Cronograma</th><th>Movs.</th><th>Instalaciones</th><th>Retiros</th>${base.some(i=>tipoK(i)==='cam')?'<th>Cambios</th>':''}<th>Hechas</th><th>Permisos</th></tr></thead><tbody>${cronos.map(f=>{const a=base.filter(i=>i.crono===f),q=Q(a),c=base.some(i=>tipoK(i)==='cam');
+    return `<tr data-dcr="${esc(f)}" class="${cur===f?'on':''}"><td><b>${esc(cronoLbl(f))}</b><small>${esc(dRange(a))}</small></td><td><b>${q.t}</b></td><td>${q.insOk}<em>/${q.ins}</em></td><td>${q.retOk}<em>/${q.ret}</em></td>${c?`<td>${q.camOk}<em>/${q.cam}</em></td>`:''}<td><span class="mini"><i style="width:${pct(q.ok,q.t)}%"></i></span>${pct(q.ok,q.t)}%</td><td>${pct(q.perm,q.t)}%</td></tr>`}).join('')}</tbody></table></div>`:'<p class="em">Aún no hay cronogramas cargados.</p>';
+  /* por región: instalaciones / retiros / cambios */
+  const rg={};L.forEach(i=>{const k=i.region||'Sin dato';(rg[k]=rg[k]||[]).push(i)});const RG=Object.entries(rg).sort((x,y)=>y[1].length-x[1].length),rmx=Math.max(1,...RG.map(r=>r[1].length));
+  const reg=RG.length?RG.map(([n,a])=>{const q=Q(a);return `<div class="hb"><span class="hn" title="${esc(n)}">${esc(n)}</span><span class="ht" style="--w:${a.length/rmx*100}%"><span>${['ins','ret','cam'].map(k=>q[k]?`<i style="flex:${q[k]};background:${TK[k][1]}" title="${TK[k][0]}: ${q[k]}"></i>`:'').join('')}</span></span><b>${a.length}</b></div>`}).join(''):'<p class="em">Sin datos</p>';
   renderTeams();
-  const sinS=L.filter(i=>!i.solEj&&!['ok','no'].includes(st(i))).length;
-  const t0=ymd(today()),atr=L.filter(i=>!['ok','no'].includes(st(i))&&finOf(i)<t0).length;
+  const quien=isAdm()?(fEj?(fEj==='__sin'?'Sin asignar':fEj):'Todos los KAE'):(P.length===1?P[0]:'Tus cuentas');
   $('#vDash').innerHTML=`
-   <div class="card c-don"><h3>${hi('chart','#7B61C4')}Estatus del periodo<small>clic para ver en calendario</small></h3><div class="dwrap">${donut}${leg}</div></div>
-   <div class="card c-wk"><h3>${hi('user','#3F60A8')}Movimientos por semana · por ejecutivo${wnav}</h3>${cols}</div>
-   <div class="card c-av"><h3>${hi('ok','#009B45')}Avance</h3><div class="gs">${g(av,'#5CCBEB','Cerrados',`${cerr} de ${tot}`)}${g(cum,'#4CC38A','Cumplimiento','instaladas / cerrados')}</div><div class="atrs"><button type="button" class="atr${atr?' on':''}" data-al><b>${atr}</b> vencidos sin cerrar</button></div></div>
-   <div class="card c-reg"><h3>${hi('pin','#E30613')}Por región</h3><div class="hbs">${hbars(grp(i=>i.region),12)}</div></div>
-   <div class="card c-ac"><h3>${hi('hand','#F5A800')}Acercamientos por movimiento<small>máx. 3</small></h3>${acc}</div>`;
+   <div class="dsel"><div class="dcrs"><span class="dlbl">Cronograma</span>${chips}</div><div class="dks">${kpis}</div></div>
+   <div class="card c-kae"><h3>${hi('user','#3F60A8')}Por ejecutivo (KAE)<small>${esc(quien)} · ${esc(cur?cronoLbl(cur):perLbl)}</small></h3>${kae}</div>
+   <div class="card c-mix"><h3>${hi('chart','#7B61C4')}Instalaciones y retiros<small>${T.late?`<button type="button" class="atr on" data-al><b>${T.late}</b> vencidos</button>`:'clic para ver en calendario'}</small></h3><div class="dwrap">${donut}${leg}</div></div>
+   <div class="card c-his"><h3>${hi('list','#009B45')}Histórico por cronograma<small>clic en uno para verlo</small></h3>${his}</div>
+   <div class="card c-reg"><h3>${hi('pin','#E30613')}Por región</h3><div class="hbs">${reg}</div><div class="eleg">${['ins','ret','cam'].filter(k=>k!=='cam'||T.cam).map(k=>`<span><i style="background:${TK[k][1]}"></i>${TK[k][0]}</span>`).join('')}</div></div>`;
   fitDash();
 }
 function fitDash(){const d=$('#vDash');if(d.hidden)return;if(innerWidth<=900){d.style.height='';return}const top=d.getBoundingClientRect().top+scrollY;d.style.height=Math.max(420,innerHeight-top-14)+'px';
   d.querySelectorAll('.hbs').forEach(h=>{h.querySelectorAll('.more2').forEach(x=>x.remove());const rows=[...h.querySelectorAll('.hb')];rows.forEach(r=>r.hidden=false);if(innerWidth<=1200)return;const H=h.clientHeight,bot=r=>r.offsetTop+r.offsetHeight;if(!rows.some(r=>bot(r)>H))return;let hid=0;rows.forEach(r=>{if(bot(r)>H-30){r.hidden=true;hid++}});h.insertAdjacentHTML('beforeend',`<span class="more2">+${hid} más</span>`)})}
 addEventListener('resize',fitDash);
 if(document.fonts)document.fonts.ready.then(()=>setTimeout(fitDash,50));addEventListener('load',()=>setTimeout(fitDash,50));
-$('#vDash').addEventListener('click',e=>{const dw=e.target.closest('[data-dw]');if(dw){e.stopPropagation();dW=dw.dataset.dw==='0'?weekStart(ymd(today())):addD(7*+dw.dataset.dw,dW);return renderDash()}if(e.target.closest('[data-al]')){e.stopPropagation();return openAP()}const g=e.target.closest('[data-go]');if(g){fSt=g.dataset.go;setView('cal');return renderAll()}
-  const r=e.target.closest('[data-ej]');if(r){fEj=r.dataset.ej;renderFilters();return renderAll()}
+$('#vDash').addEventListener('click',e=>{const dc=e.target.closest('[data-dcr]');if(dc){e.stopPropagation();dCr=dc.dataset.dcr;return renderDash()}if(e.target.closest('[data-al]')){e.stopPropagation();return openAP()}const g=e.target.closest('[data-go]');if(g){fSt=g.dataset.go;setView('cal');return renderAll()}
+  const r=e.target.closest('[data-ej]');if(r&&isAdm()){fEj=fEj===r.dataset.ej?'':r.dataset.ej;renderFilters();return renderAll()}
   const it=e.target.closest('.li[data-id]');if(it)openPanel(it.dataset.id)});
 $('#hpills').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){fSt=g.dataset.go;setView('cal');renderAll()}});
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.view==='seg'&&!isAdm())segSel=S.me;setView(b.dataset.view);renderAll()}));
@@ -1549,7 +1633,7 @@ addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('Files')){
 addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drop')});
 addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drop');loadFile(e.dataTransfer.files[0])});
 
-setView('perm');renderFilters();renderAll();
+setView('dash');renderFilters();renderAll();
 /* Login */
 $('#lgEye').addEventListener('click',()=>{const p=$('#lgPass'),v=p.type==='password';p.type=v?'text':'password';$('#lgEye').textContent=v?'Ocultar':'Ver'});
 $('#lgForm').addEventListener('submit',async e=>{e.preventDefault();if(!DB.cli){$('.lg-cfg').open=true;return $('#lgMsg').textContent='Primero guarda la conexión (Project URL y anon key) en “Configurar conexión”.'}
