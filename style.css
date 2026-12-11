@@ -1459,6 +1459,27 @@ body{
   font-size:9.5px;
 }
 
+/* Acceso del sidebar · Cronograma de Instalaciones (teal) */
+.side-item-crono{
+  border:1px solid rgba(23,162,166,.50);
+  margin-top:6px;
+}
+.side-item-crono svg{
+  color:#7FE3E6;
+  background:rgba(23,162,166,.16);
+  border-color:rgba(23,162,166,.34);
+}
+.side-item-crono:hover{
+  background:rgba(23,162,166,.16);
+  box-shadow:0 0 0 1px rgba(23,162,166,.38), 0 4px 14px rgba(23,162,166,.20);
+}
+.side-item-crono:hover svg{background:rgba(23,162,166,.26)}
+.side-item-crono .count{
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  font-size:9.5px;
+}
+
 /* Banner de la sección IC */
 .ic-banner{
   position:relative;

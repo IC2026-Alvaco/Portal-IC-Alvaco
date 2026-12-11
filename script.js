@@ -1,8 +1,11 @@
 /* ============================================================
    PORTAL DE DASHBOARDS — ALVACO · INTELIGENCIA COMERCIAL
    script.js · Lógica y configuración
-   v3.5 · oct 2026
+   v3.8 · nov 2026
    ------------------------------------------------------------
+   Novedades v3.8
+   · "Tickets IC" ahora es la app web de GitHub + Supabase,
+     dentro del área IC · atajo ?abrir=tickets
    Novedades v3.7
    · "Tablero TC" para todos: botón en el menú lateral, debajo
      de Portal KPI's (ya no es exclusivo IC)
@@ -41,7 +44,7 @@
    está en pantalla y el error se muestra a la vista en lugar de
    dejar la página en blanco. No toca nada de la lógica.
    ============================================================ */
-const PORTAL_VERSION = 'v3.7';
+const PORTAL_VERSION = 'v3.9';
 (function arranqueSeguro(){
   console.log('%cPortal IC ALVACO ' + PORTAL_VERSION, 'color:#17A2A6;font-weight:bold');
 
@@ -187,6 +190,24 @@ const DASHBOARDS = [
     url: "Tablero_TC_Munelocos.html"
   },
   {
+    /* ══════════ ACCESO DEL SIDEBAR + TARJETA · Cronograma ══════════
+       Cronograma de instalaciones MUÑELOCOS (tiene su propio login).
+       Para TODOS: tarjeta en "Instalaciones", botón en el menú
+       lateral (debajo de Tablero TC) o con ?abrir=cronograma.
+       Cronograma_Instalaciones_MUNELOCOS.html debe estar en la
+       MISMA carpeta del portal (junto a index.html).
+       Para dejarlo solo a IC, agrega "soloIC: true".            */
+    nombre: "Cronograma de Instalaciones",
+    descripcion: "Calendario semanal de instalaciones Muñelocos y seguimiento de permisos por punto de venta.",
+    categoria: "Instalaciones",
+    color: "teal",
+    tipo: "web",
+    pestana: true,   /* ← se abre en pestaña nueva, a pantalla completa */
+    imagen: "img/oso_constructor_transparente.png",
+    embed: "Cronograma_Instalaciones_MUNELOCOS.html",
+    url:   "Cronograma_Instalaciones_MUNELOCOS.html"
+  },
+  {
     /* ══════════ EXCLUSIVO IC · Power BI ══════════ */
     nombre: "Ingresos Mensuales Pelucheras",
     descripcion: "Ingreso promedio mensual de pelucheras — formato grande.",
@@ -198,17 +219,21 @@ const DASHBOARDS = [
     url: "https://app.powerbi.com/groups/9329f718-3abb-4325-8cfc-f5564b8e6fd2/reports/fdec9637-aba1-4a84-a376-53b905a636f9/3d2c6234636490a08731?language=es-MX&experience=power-bi"
   },
   {
-  nombre: "Tickets IC",
-  descripcion: "Solicita apoyo al equipo de Inteligencia Comercial y da seguimiento a tus tickets.",
-  categoria: "Herramientas IC",
-  color: "purple",
-  tipo: "web",
-  soloIC: true,
-  pestana: true,
-  imagen: "img/oso_constructor_transparente.png",
-  embed: "https://ic2026-alvaco.github.io/Solicitud-de-Tickets-Comercializaci-n-/",
-  url:   "https://ic2026-alvaco.github.io/Solicitud-de-Tickets-Comercializaci-n-/"
-},
+    /* ══════════ EXCLUSIVO IC · App web de tickets ══════════
+       Solicitud de Tickets de Comercialización (GitHub Pages +
+       Supabase). Tiene su propio login. Para abrirla a todos,
+       quita "soloIC: true".                                   */
+    nombre: "Tickets IC",
+    descripcion: "Solicita apoyo al equipo de Inteligencia Comercial y da seguimiento a tus tickets.",
+    categoria: "Herramientas IC",
+    color: "purple",
+    tipo: "app",     /* ← app web: el visor no agrega parámetros de Power BI */
+    soloIC: true,    /* ← EXCLUSIVO EQUIPO IC: solo dentro del área IC */
+    pestana: true,   /* ← se abre en pestaña nueva, a pantalla completa */
+    imagen: "img/oso_constructor_transparente.png",
+    embed: "https://ic2026-alvaco.github.io/Solicitud-de-Tickets-Comercializaci-n-/",
+    url:   "https://ic2026-alvaco.github.io/Solicitud-de-Tickets-Comercializaci-n-/"
+  },
   {
     nombre: "Tiendas Neto",
     descripcion: "Ingreso, renta y equipos por estado, plaza y precio de juego.",
@@ -230,7 +255,6 @@ const DASHBOARDS = [
     color: "green",
     tipo: "web",     /* ← se abre en el visor sin parámetros de Power BI */
     oculto: true,    /* ← sin tarjeta: solo desde el sidebar o por URL */
-    pestana: true,
     embed: "https://ic2026-alvaco.github.io/KPI-s-Comercializaci-n/",
     url:   "https://ic2026-alvaco.github.io/KPI-s-Comercializaci-n/"
   }
@@ -275,6 +299,11 @@ const ACCESO_KPIS_PESTANA = false;
 const ACCESO_TC_NOMBRE = "Tablero TC";
 const ACCESO_TC_LABEL  = "Tablero TC";
 
+/* Acceso al Cronograma de Instalaciones: va debajo de Tablero TC.
+   Deja ACCESO_CRONO_NOMBRE en "" para ocultar el botón.        */
+const ACCESO_CRONO_NOMBRE = "Cronograma de Instalaciones";
+const ACCESO_CRONO_LABEL  = "Cronograma";
+
 /* true = las herramientas web externas (tipo "web" con https://)
    se cargan siempre frescas en el visor, sin usar la caché.     */
 const VISOR_SIN_CACHE = true;
@@ -307,8 +336,7 @@ const PORTAL_EMAILS = [
   "santiago.mondragon@alvaco.com.mx",
   "jose.guzman@alvaco.com.mx",
   "jonathan.fabela@alvaco.com.mx",
-  "ximena.perez@alvaco.com.mx",
-  "irvin.garcia@alvaco.com.mx"
+  "ximena.perez@alvaco.com.mx"
   /* ← agrega aquí a los demás de Comercialización */
 ];
 
@@ -399,6 +427,7 @@ const ICONS = {
   lock:  '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
   lockMini:'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
   tc:    '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 14h3M8 17h6"/><circle cx="16.5" cy="15" r="1.6"/></svg>',
+  crono: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8.5 15.5l2 2 4-4"/></svg>',
   kpi:   '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><polyline points="7 14 11 10 14 13 20 7"/><polyline points="16 7 20 7 20 11"/></svg>'
 };
 
@@ -1276,6 +1305,18 @@ function construirSidebar(){
     btnTC.addEventListener('click', () => abrirVisor(tableroTC));
     sideNav.appendChild(btnTC);
   }
+
+  /* Cronograma de Instalaciones: debajo de Tablero TC, visible para todos */
+  const cronograma = ACCESO_CRONO_NOMBRE
+    ? DASHBOARDS.find(d => d.nombre === ACCESO_CRONO_NOMBRE && (d.embed || d.url))
+    : null;
+  if (cronograma){
+    const btnCrono = document.createElement('button');
+    btnCrono.className = 'side-item side-item-crono';
+    btnCrono.innerHTML = ICONS.crono + `<span>${ACCESO_CRONO_LABEL}</span><span class="count">app</span>`;
+    btnCrono.addEventListener('click', () => abrirVisor(cronograma));
+    sideNav.appendChild(btnCrono);
+  }
 }
 
 /* ==================== HERO: FECHA Y CHIPS ==================== */
@@ -1498,7 +1539,7 @@ function abrirVisor(d){
   /* Herramientas web en internet (p. ej. Portal KPI's): se pide SIEMPRE
      la versión más reciente para que ningún equipo se quede con una
      copia vieja guardada en caché. No aplica a archivos locales.  */
-  if (esWeb && VISOR_SIN_CACHE && /^https?:\/\//i.test(urlVisor)){
+  if ((esWeb || (esApp && /github\.io/i.test(urlVisor))) && VISOR_SIN_CACHE && /^https?:\/\//i.test(urlVisor)){
     const [base, hash] = urlVisor.split('#');
     urlVisor = base + (base.includes('?') ? '&' : '?') + '_v=' + Date.now() + (hash ? '#' + hash : '');
   }
@@ -1572,12 +1613,14 @@ if (esUsuarioPortal()){
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/\s+/g, '-');
   const ALIAS = {
-    'tickets':    ACCESO_DIRECTO_NOMBRE,
+    'tickets':    'Tickets IC',
     'kpis':       ACCESO_KPIS_NOMBRE,
     'renta':      'Análisis de Renta',
     'inventario': 'Reporte Inventario',
     'promedio':   'Promedio Master Final',
     'tc':         'Tablero TC',
+    'cronograma': 'Cronograma de Instalaciones',
+    'instalaciones': 'Cronograma de Instalaciones',
     'pelucheras': 'Ingresos Mensuales Pelucheras'
   };
   const objetivo = ALIAS[p.toLowerCase()];
