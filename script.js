@@ -44,7 +44,7 @@
    está en pantalla y el error se muestra a la vista en lugar de
    dejar la página en blanco. No toca nada de la lógica.
    ============================================================ */
-const PORTAL_VERSION = 'v3.9';
+const PORTAL_VERSION = 'v3.9.1';
 (function arranqueSeguro(){
   console.log('%cPortal IC ALVACO ' + PORTAL_VERSION, 'color:#17A2A6;font-weight:bold');
 
@@ -194,7 +194,7 @@ const DASHBOARDS = [
        Cronograma de instalaciones MUÑELOCOS (tiene su propio login).
        Para TODOS: tarjeta en "Instalaciones", botón en el menú
        lateral (debajo de Tablero TC) o con ?abrir=cronograma.
-       Cronograma_Instalaciones_MUNELOCOS.html debe estar en la
+       "Cronograma de instalaciones MUNELOCOS.html" debe estar en la
        MISMA carpeta del portal (junto a index.html).
        Para dejarlo solo a IC, agrega "soloIC: true".            */
     nombre: "Cronograma de Instalaciones",
@@ -204,8 +204,8 @@ const DASHBOARDS = [
     tipo: "web",
     pestana: true,   /* ← se abre en pestaña nueva, a pantalla completa */
     imagen: "img/oso_constructor_transparente.png",
-    embed: "Cronograma_Instalaciones_MUNELOCOS.html",
-    url:   "Cronograma_Instalaciones_MUNELOCOS.html"
+    embed: "Cronograma%20de%20instalaciones%20MUNELOCOS.html",
+    url:   "Cronograma%20de%20instalaciones%20MUNELOCOS.html"
   },
   {
     /* ══════════ EXCLUSIVO IC · Power BI ══════════ */
