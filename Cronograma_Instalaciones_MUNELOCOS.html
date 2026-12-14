@@ -817,6 +817,12 @@ body{background:radial-gradient(1200px 600px at 100% 0,#E2DCF8 0,transparent 60%
 .hbs.tight{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;row-gap:8px;align-content:start}
 .hbs.tight .hb{grid-template-columns:minmax(70px,120px) 1fr 28px;gap:8px;min-height:24px}
 @media(max-width:700px){.hbs.tight{grid-template-columns:1fr}}
+
+.alerta .alw{font-style:normal;font-weight:400;color:#B4545A;margin-left:4px}
+.alk{display:flex;gap:8px;margin-left:auto;margin-right:12px;flex-wrap:wrap}
+.alk>span{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:#fff;border:1px solid #F3D3D5;font:600 12.5px var(--fh);color:var(--head)}
+.alk i{width:8px;height:8px;border-radius:50%;background:var(--c)}.alk b{font:700 14px var(--fn);color:var(--c)}
+@media(max-width:900px){.alk{margin-left:0;width:100%}}
 </style>
 </head>
 <body>
@@ -1380,11 +1386,13 @@ $('#cfm').addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(
   $('#cfm').hidden=true;if(b.dataset.cf==='si'&&cfmFn){const f=cfmFn;cfmFn=null;f()}else toast('No se guardó. Puedes seguir editando.')});
 /* ---------- Avisos de vencidos ---------- */
 function renderAlerts(){const L=lateList(),n=L.length;$('#alN').hidden=!n;$('#alN').textContent=n;
-  const b=$('#alerta');b.hidden=!n;if(n){const sinDoc=L.filter(i=>!i.solEj).length;b.innerHTML=`${ic('late',18)}<span><b>${n}</b> ${n===1?'movimiento ya pasó su fecha':'movimientos ya pasaron su fecha'} de instalación o retiro y no se han cerrado${isAdm()?'':' en tus cadenas'}.</span><u>Ver cuáles</u>`}
+  const b=$('#alerta');b.hidden=!n;if(n){const sc=view==='dash'&&dashCur?dashCur:'',A=sc?L.filter(i=>i.crono===sc):L,W=k=>A.filter(i=>!k||tipoK(i)===k).reduce((m,i)=>m+wgt(i),0),tot=W('');
+    b.innerHTML=`${ic('late',18)}<span><b>${tot}</b> ${tot===1?'movimiento vencido':'movimientos vencidos'} sin cerrar <em class="alw">${sc?esc(cronoLbl(sc)):'todos los cronogramas'}${isAdm()?'':' · tus cadenas'}</em></span>
+    <span class="alk">${['ins','ret','cam'].map(k=>`<span style="--c:${TK[k][1]}"><i></i><b>${W(k)}</b>${k==='ins'?'Instalación':k==='ret'?'Retiro':'Cambio'}</span>`).join('')}</span><u>Ver cuáles</u>`;b.dataset.cr=sc}
   const g={};L.forEach(i=>{(g[ejKey(i)]=g[ejKey(i)]||[]).push(i)});const t=ymd(today());
   $('#apop').innerHTML=`<div class="uh al"><span class="av lg">${ic('late',20)}</span><div><b>${n} vencidos sin cerrar</b><small>${isAdm()?'Todas las cadenas, por ejecutivo':'Tus cadenas'}</small></div><button type="button" class="x2" data-x aria-label="Cerrar">${ic('x',16)}</button></div><div class="ul">${n?Object.entries(g).sort((a,b)=>b[1].length-a[1].length).map(([k,a])=>`<small class="ug">${esc(k)} · ${a.length}</small>${a.map(i=>`<button type="button" class="ao s-${st(i)}" data-id="${esc(i.folio)}"><span class="dot"></span><span class="t"><b>${esc(i.plaza)}</b><small>${esc(ST[st(i)][0])} · ${esc(i.cadena)}</small></span><span class="dd">hace ${diff(finOf(i),t)} d</span></button>`).join('')}`).join(''):'<p class="em" style="padding:14px">No hay movimientos vencidos. ¡Todo al día!</p>'}</div>`}
 function openAP(){const p=$('#apop');p.hidden=false;const r=$('#alBtn').getBoundingClientRect();if(innerWidth<=900){p.style.left='8px';p.style.right='8px';p.style.top='auto';p.style.bottom='84px'}else{p.style.left=(r.right+10)+'px';p.style.right='auto';p.style.bottom='auto';p.style.top=Math.max(8,Math.min(r.top,innerHeight-p.offsetHeight-8))+'px'}}
-$('#alerta').addEventListener('click',e=>{e.stopPropagation();setView('late');renderAll()});
+$('#alerta').addEventListener('click',e=>{e.stopPropagation();LF.crono=$('#alerta').dataset.cr||'';setView('late');renderAll()});
 $('#apop').addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('[data-x]'))return $('#apop').hidden=true;const b=e.target.closest('[data-id]');if(b){$('#apop').hidden=true;openPanel(b.dataset.id)}});
 document.addEventListener('click',()=>{if(!$('#apop').hidden)$('#apop').hidden=true});
 /* ---------- Seguimiento a ejecutivos (por semana) ---------- */
@@ -1592,13 +1600,13 @@ $('#vPerm').addEventListener('click',e=>{
     return pForm(i,pa.dataset.pa)}
   const it=e.target.closest('[data-id]');if(it)openPanel(it.dataset.id)});
 $('#vPerm').addEventListener('change',e=>{if(e.target.id==='pCr'){pCrono=e.target.value;renderPerm()}});
-let dCr=null; /* null = último cronograma · '' = todos (periodo del calendario) */
+let dCr=null,dashCur=''; /* null = último cronograma · '' = todos (periodo del calendario) */
 function renderDash(){
   let base=S.inst.filter(i=>mine(i)&&fOk(i)&&(!fEj||kaeOf(i)===(fEj==='__sin'?'Sin asignar':fEj)));
   /* un KAE solo ve lo suyo */
   if(DB.on&&rolMe()==='kae'){const yo=base.filter(i=>nrm(kaeOf(i))===nrm(S.me));if(yo.length)base=yo}
   const cronos=CRONOS(base);if(dCr&&!cronos.includes(dCr))dCr=null;
-  const cur=dCr===null?(cronos[0]||''):dCr,L=cur?base.filter(i=>i.crono===cur):base.filter(inPer);
+  const cur=dCr===null?(cronos[0]||''):dCr,L=cur?base.filter(i=>i.crono===cur):base.filter(inPer);if(dashCur!==cur){dashCur=cur;setTimeout(renderAlerts,0)}
   const Q=a=>{const q={t:0,f:a.length,ok:0,no:0,perm:0,late:0};['ins','ret','cam'].forEach(k=>{q[k]=0;q[k+'Ok']=0});
     a.forEach(i=>{const k=tipoK(i),s2=st(i),w=wgt(i);q.t+=w;q[k]+=w;if(s2==='ok'){q.ok+=w;q[k+'Ok']+=w}if(s2==='no')q.no+=w;if(i.permiso)q.perm+=w;if(isLate(i))q.late+=w});return q};
   const T=Q(L),hi=(n,col)=>`<span class="hic" style="--c:${col}">${ic(n,16)}</span>`,ini2=n=>n==='Sin asignar'?'?':n.split(' ').map(w=>w[0]).slice(0,2).join('');
@@ -1655,18 +1663,19 @@ const EDAD={a:['1 a 3 días',1,3],b:['4 a 7 días',4,7],c:['8 a 15 días',8,15],
 function renderLate(){const v=$('#vLate');if(!v||v.hidden)return;
   const base=S.inst.filter(i=>mine(i)&&isLate(i)&&fOk(i)&&(!fEj||kaeOf(i)===(fEj==='__sin'?'Sin asignar':fEj)));
   const q=nrm(LF.q);
-  const L=base.filter(i=>(!LF.tipo||tipoK(i)===LF.tipo)&&(!LF.perm||pStage(i)===LF.perm)&&(!LF.crono||i.crono===LF.crono)
-    &&(!LF.edad||(daysLate(i)>=EDAD[LF.edad][1]&&daysLate(i)<=EDAD[LF.edad][2]))
-    &&(!q||nrm([i.folio,i.plaza,i.cadena,i.ciudad,i.region,kaeOf(i)].join(' ')).includes(q)));
+  /* cada filtro por separado, para que las tarjetas cuenten con todos los demás filtros aplicados */
+  const okT=i=>!LF.tipo||tipoK(i)===LF.tipo,okE=i=>!LF.edad||(daysLate(i)>=EDAD[LF.edad][1]&&daysLate(i)<=EDAD[LF.edad][2]),
+    okR=i=>(!LF.perm||pStage(i)===LF.perm)&&(!LF.crono||i.crono===LF.crono)&&(!q||nrm([i.folio,i.plaza,i.cadena,i.ciudad,i.region,kaeOf(i)].join(' ')).includes(q));
+  const L=base.filter(i=>okT(i)&&okE(i)&&okR(i)),noT=base.filter(i=>okE(i)&&okR(i)),noE=base.filter(i=>okT(i)&&okR(i));
   const SO={dias:(a,b)=>daysLate(b)-daysLate(a),fecha:(a,b)=>finOf(a).localeCompare(finOf(b)),kae:(a,b)=>kaeOf(a).localeCompare(kaeOf(b),'es')||daysLate(b)-daysLate(a),pdv:(a,b)=>a.plaza.localeCompare(b.plaza,'es')};
   L.sort(SO[LF.sort]||SO.dias);
-  const cnt=f=>base.filter(f).length,cronos=uniq(base.map(i=>i.crono)).sort((a,b)=>cronoKey(b).localeCompare(cronoKey(a)));
+  const ws=a=>a.reduce((n,i)=>n+wgt(i),0),cnt=f=>ws(base.filter(f)),cronos=uniq(base.map(i=>i.crono)).sort((a,b)=>cronoKey(b).localeCompare(cronoKey(a)));
   const tile=(key,val,n,t,col,icn)=>`<button type="button" class="lt${LF[key]===val?' on':''}" data-lf="${key}" data-lv="${val}" style="--c:${col}"><span class="d">${ic(icn,18)}</span><b>${n}</b><span>${t}</span></button>`;
   const chip=(key,val,t)=>`<button type="button" class="lchip${LF[key]===val?' on':''}" data-lf="${key}" data-lv="${val}">${t}</button>`;
   const ini=n=>String(n).split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
   const th=(k,t)=>`<th${k?` data-ls="${k}" class="srt${LF.sort===k?' on':''}"`:''}>${t}${k&&LF.sort===k?' ▾':''}</th>`;
   const any=LF.q||LF.tipo||LF.perm||LF.edad||LF.crono;
-  v.innerHTML=`<div class="ltiles">${tile('tipo','',base.length,'Vencidos','#E8505B','late')}${['ins','ret','cam'].map(k=>tile('tipo',k,cnt(i=>tipoK(i)===k),TK[k][0],TK[k][1],k==='ret'?'truck':k==='cam'?'refresh':'calendar')).join('')}${tile('edad','d',cnt(i=>daysLate(i)>15),'Más de 15 días','#B42318','clock')}</div>
+  v.innerHTML=`<div class="ltiles">${tile('tipo','',ws(noT),'Vencidos','#E8505B','late')}${['ins','ret','cam'].map(k=>tile('tipo',k,ws(noT.filter(i=>tipoK(i)===k)),TK[k][0],TK[k][1],k==='ret'?'truck':k==='cam'?'refresh':'calendar')).join('')}${tile('edad','d',ws(noE.filter(i=>daysLate(i)>15)),'Más de 15 días','#B42318','clock')}</div>
   <div class="lcard"><div class="lbar">
     <label class="lsearch">${ic('search',16)}<input type="search" id="lQ" placeholder="Buscar folio, punto de venta, cadena, ciudad o KAE…" value="${esc(LF.q)}"></label>
     <div class="lgrp"><span>Tipo</span>${chip('tipo','','Todos')}${chip('tipo','ins','Instalación')}${chip('tipo','ret','Retiro')}${chip('tipo','cam','Cambio')}</div>
@@ -1674,7 +1683,7 @@ function renderLate(){const v=$('#vLate');if(!v||v.hidden)return;
     <label class="lsel"><span>Cronograma</span><select id="lCr"><option value="">Todos</option>${cronos.map(f=>`<option value="${esc(f)}"${LF.crono===f?' selected':''}>${esc(cronoLbl(f))}</option>`).join('')}</select></label>
     ${any?'<button type="button" class="sbtn" id="lClr">Limpiar filtros</button>':''}
   </div>
-  <div class="lmeta"><b>${L.length}</b> de ${base.length} vencidos${fEj?` · ${esc(fEj==='__sin'?'Sin asignar':fEj)}`:''} · da clic en uno para abrirlo</div>
+  <div class="lmeta"><b>${ws(L)}</b> de ${ws(base)} movimientos vencidos · ${L.length} ${L.length===1?'folio':'folios'}${fEj?` · ${esc(fEj==='__sin'?'Sin asignar':fEj)}`:''} · da clic en uno para abrirlo</div>
   <div class="ltbl"><table><thead><tr>${th('pdv','Punto de venta')}<th>Tipo</th>${th('fecha','Fecha programada')}${th('dias','Vencido')}${th('kae','KAE')}<th>Cronograma</th></tr></thead><tbody>
   ${L.map(i=>{const k=tipoK(i),ps=pStage(i),sg=(i.permSeg||[]).slice(-1)[0],d=daysLate(i);
     return `<tr data-id="${esc(i.folio)}"><td><b>${esc(i.plaza)}</b><small>Folio ${esc(i.folio)} · ${esc(i.cadena)} · ${esc(i.ciudad||'—')}</small></td>
