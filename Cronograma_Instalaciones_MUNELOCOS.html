@@ -17,7 +17,7 @@
 
 :root{--azul:#1E2A5A;--b1:#3F60A8;--mor:#7B61C4;--head:#0F172A;--sub:#475569;--mute:#64748B;--line:#E3E8F4;--bg:#F3F5FB;
   --fh:'Roboto Condensed','Roboto',system-ui,sans-serif;--fb:'Roboto',system-ui,sans-serif;--fn:'Poppins','Roboto',system-ui,sans-serif;--fd:'Luckiest Guy','Poppins',system-ui,sans-serif;
-  --c-pend:#7B61C4;--c-pret:#E30613;--m-am:#FFD400;--m-ci:#00B4E5;--m-az:#3F60A8;--c-late:#E30613;--c-ok:#009B45;--c-no:#F45100;--c-ruta:#2F7FD8}
+  --c-pend:#7B61C4;--c-pret:#E30613;--c-pcam:#F5A000;--m-am:#FFD400;--m-ci:#00B4E5;--m-az:#3F60A8;--c-late:#E30613;--c-ok:#009B45;--c-no:#F45100;--c-ruta:#2F7FD8}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
 html,body{background:var(--bg);color:var(--head);font:400 14px/1.45 var(--fb)}
@@ -89,6 +89,7 @@ button{cursor:pointer}
 .more:hover{background:#EEF2FB}
 .s-pend{--c:var(--c-pend);--t:#F1ECFC;--k:#4B2E83}
 .s-pret{--c:var(--c-pret);--t:#FDECEC;--k:#9B1C1C}
+.s-pcam{--c:var(--c-pcam);--t:#FFF4D9;--k:#8A5A00}
 .s-late{--c:var(--c-late);--t:#FEECEC;--k:#8A1C14}
 .s-ok{--c:var(--c-ok);--t:#E9F7EF;--k:#14532D}
 .s-no{--c:var(--c-no);--t:#FFF1E6;--k:#8A3A0C}
@@ -816,7 +817,7 @@ body.ro .okchk{pointer-events:none}
   <section class="cal" id="vCal" hidden aria-label="Calendario de instalaciones">
     <div class="scroll"><div class="grid" id="grid"></div></div>
     <div class="agenda" id="agenda"></div>
-    <div class="legend"><span style="--c:var(--c-pend)"><i></i>Por instalar</span><span style="--c:var(--c-pret)"><i></i>Por retirar</span><span style="--c:var(--c-ok)"><i></i>Completada (instalada)</span><span style="--c:var(--c-no)"><i></i>No concretada</span><span id="finfo" style="margin-left:auto"></span></div>
+    <div class="legend"><span style="--c:var(--c-pend)"><i></i>Por instalar</span><span style="--c:var(--c-pret)"><i></i>Por retirar</span><span style="--c:var(--c-pcam)"><i></i>Por cambiar</span><span style="--c:var(--c-ok)"><i></i>Completada (instalada)</span><span style="--c:var(--c-no)"><i></i>No concretada</span><span id="finfo" style="margin-left:auto"></span></div>
   </section>
 </div>
 
@@ -989,7 +990,7 @@ const kaeOf=i=>{const a=ejOf(i);return a&&a.kae&&!/^(pendiente|vacante)$/i.test(
 const KAES=()=>uniq(TEAMS().map(t=>t.kae).filter(k=>k&&!/^(pendiente|vacante)$/i.test(k))).sort((a,b)=>a.localeCompare(b,'es'));
 /* Tipo: Instalación · Retiro · Cambio (instala y retira) */
 const tipoK=i=>/retiro/i.test(i.tipo)?'ret':/cambio/i.test(i.tipo)?'cam':'ins';
-const TK={ins:['Instalaciones','#7B61C4'],ret:['Retiros','#E8505B'],cam:['Cambios','#00A3D7']};
+const TK={ins:['Instalaciones','#7B61C4'],ret:['Retiros','#E8505B'],cam:['Cambios','#F5A000']};
 /* Cronogramas ordenados por semana (el más reciente primero) */
 const cronoKey=f=>{const m=String(f||'').match(/semana[_\s-]*(\d+)[_\s-]*(\d{4})?/i);return m?(m[2]||String(today().getFullYear()))+'-'+pad(+m[1]):'0000-'+f};
 const CRONOS=a=>uniq(a.map(i=>i.crono)).sort((x,y)=>cronoKey(y).localeCompare(cronoKey(x)));
@@ -1077,8 +1078,8 @@ const byId=f=>S.inst.find(i=>i.folio===f);
 
 /* estado de cada instalación: solo 4 posibilidades */
 const finOf=i=>i.realizaFin&&i.realizaFin>i.realiza?i.realizaFin:i.realiza;
-const st=i=>{const e=i.cierre?.estado;return e==='ok'||e==='no'?e:isRet(i)?'pret':'pend'};
-const ST={pend:['Por instalar','calendar'],pret:['Por retirar','truck'],late:['Por instalar','calendar'],ruta:['En ruta','truck'],ok:['Completada','ok'],no:['No concretada','no']};
+const st=i=>{const e=i.cierre?.estado;return e==='ok'||e==='no'?e:isRet(i)?'pret':tipoK(i)==='cam'?'pcam':'pend'};
+const ST={pend:['Por instalar','calendar'],pret:['Por retirar','truck'],pcam:['Por cambiar','refresh'],late:['Por instalar','calendar'],ruta:['En ruta','truck'],ok:['Completada','ok'],no:['No concretada','no']};
 const MAXA=3;
 const fmtR=i=>i.realizaFin&&i.realizaFin!==i.realiza?`${parse(i.realiza).getDate()} a ${fmt(i.realizaFin)}`:fmt(i.realiza);
 const mv=i=>`<span class="mv">${i.eqIn.length?`<span class="in">+${i.eqIn.length} instala</span>`:''}${i.eqOut.length?`<span class="out">−${i.eqOut.length} retira</span>`:''}</span>`;
@@ -1092,11 +1093,11 @@ const nrm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLow
 const fOk=(i,skip)=>FK.every(k=>k===skip||!F[k]||nrm(i[k]).includes(nrm(F[k])));
 const isRet=i=>/retiro/i.test(i.tipo);
 const inPer=i=>i.realiza<=mLast(refEnd)&&finOf(i)>=ref;
-const ADMINS=['David Castillo','Julio Chávez'],DIRS=['Liliana Rincón','Jesús Campos'];
+const ADMINS=['David Castillo','Julio Chávez'],DIRS=['Liliana Rincón','Jesús Campos','Aldo Gonzalez','Jonathan Fabela'];
 const rolMe=()=>DB.on&&DB.me?DB.me.rol:ADMINS.some(a=>nrm(a)===nrm(S.me))?'admin':DIRS.some(a=>nrm(a)===nrm(S.me))?'director':'ej';
 const isAdmin=()=>rolMe()==='admin',isDir=()=>rolMe()==='director';
 const isAdm=()=>isAdmin()||isDir(); /* ve todas las cuentas */
-const ROLTXT={admin:'Administrador · ve y edita todo',director:'Dirección · ve todo (solo lectura)',kam:'KAM · ve las cuentas de su equipo',kae:'KAE · ve las cuentas de su equipo',ej:'Ve solo sus cadenas'};
+const ROLTXT={admin:'Administrador · ve y edita todo',director:'Consulta · ve todo (solo lectura)',kam:'KAM · ve las cuentas de su equipo',kae:'KAE · ve las cuentas de su equipo',ej:'Ve solo sus cadenas'};
 const mine=i=>{if(isAdm()||DB.on)return true;const a=ejOf(i);return !!a&&a.ej.some(x=>nrm(x)===nrm(S.me))};
 const pass=i=>{if(!mine(i))return false;if(!inPer(i))return false;if(fSt&&st(i)!==fSt)return false;if(!fOk(i))return false;
   if(fEj&&kaeOf(i)!==(fEj==='__sin'?'Sin asignar':fEj))return false;
@@ -1115,12 +1116,12 @@ function renderFilters(){
 
 /* ---------- Encabezado ---------- */
 function renderTop(){
-  const n={pend:0,pret:0,late:0,ruta:0,ok:0,no:0};
+  const n={pend:0,pret:0,pcam:0,late:0,ruta:0,ok:0,no:0};
   S.inst.filter(i=>{const k=fSt;fSt='';const r=pass(i);fSt=k;return r}).forEach(i=>n[st(i)]++);
   const w7=S.inst.filter(i=>{const k=fSt;fSt='';const r=pass(i);fSt=k;return r&&st(i)==='pend'&&i.realiza<=addD(7)}).length;
   $('#lead').innerHTML=`<span class="per">${esc(ref===refEnd?mName(ref):mName(ref,{month:'long'})+' a '+mName(refEnd))}:</span> da clic en un movimiento para ver y registrar su permiso.`;
   const ret=S.inst.filter(i=>{const k=fSt;fSt='';const r=pass(i);fSt=k;return r&&isRet(i)}).length;
-  const T=[['pend','Por instalar',n.pend,'pend','calendar'],['pret','Por retirar',n.pret,'pret','truck'],['ok','Instaladas',n.ok,'ok','ok'],['no','No instaladas',n.no,'no','no']];
+  const T=[['pend','Por instalar',n.pend,'pend','calendar'],['pret','Por retirar',n.pret,'pret','truck'],...(n.pcam||fSt==='pcam'?[['pcam','Por cambiar',n.pcam,'pcam','refresh']]:[]),['ok','Instaladas',n.ok,'ok','ok'],['no','No instaladas',n.no,'no','no']];
   $('#kpis').innerHTML=T.map(([k,t,v,cl,icn])=>`<button type="button" class="kp s-${cl}${fSt===k?' on':''}" data-st="${k}"><span class="d">${ic(icn,18)}</span><b>${v}</b><span>${t}</span></button>`).join('');
   $('#fchip').innerHTML=fSt?`<button type="button" class="chipf" data-clr>${esc(fSt==='ok'?'Instaladas':fSt==='no'?'No instaladas':ST[fSt][0])} ✕</button>`:'';
   $('#finfo').textContent=S.file?`Archivo: ${S.file.name} · ${S.file.n} folios`:'';
@@ -1144,22 +1145,22 @@ function renderCal(){
     const weeks=[];let w=weekStart(m);while(w<=mE){weeks.push(w);w=addD(7,w)}
     const dows=[...Array(7)].map((_,k)=>`<div>${parse(addD(k,weeks[0])).toLocaleDateString('es-MX',{weekday:'long'})}</div>`).join('');
     const nm=new Set(Object.keys(M).filter(d=>d>=m&&d<=mE).flatMap(d=>M[d].map(x=>x.folio))).size;
-    html+=(one?'':`<div class="mhead">${esc(mName(m))}<small>${nm} inst.</small></div>`)+`<div class="dows">${dows}</div>`+weeks.map(w0=>`<div class="wk">${[...Array(7)].map((_,c)=>{const ds=addD(c,w0),d=parse(ds),a=d.getMonth()===mo?(M[ds]||[]):[];
-      return `<div class="cell${d.getMonth()!==mo?' out':''}${ds===t?' today':''}"><div class="ch"><span class="n">${d.getDate()}</span>${a.length?`<span class="cnt">${a.length} inst.</span>`:''}</div>${a.slice(0,4).map(evBtn).join('')}${a.length>4?`<button type="button" class="more" data-day="${ds}">+${a.length-4} más</button>`:''}</div>`}).join('')}</div>`).join('');
+    html+=(one?'':`<div class="mhead">${esc(mName(m))}<small>${nm} ${nm===1?'movimiento':'movimientos'}</small></div>`)+`<div class="dows">${dows}</div>`+weeks.map(w0=>`<div class="wk">${[...Array(7)].map((_,c)=>{const ds=addD(c,w0),d=parse(ds),a=d.getMonth()===mo?(M[ds]||[]):[];
+      return `<div class="cell${d.getMonth()!==mo?' out':''}${ds===t?' today':''}"><div class="ch"><span class="n">${d.getDate()}</span>${a.length?`<span class="cnt">${a.length} ${a.length===1?'mov.':'movs.'}</span>`:''}</div>${a.slice(0,4).map(evBtn).join('')}${a.length>4?`<button type="button" class="more" data-day="${ds}">+${a.length-4} más</button>`:''}</div>`}).join('')}</div>`).join('');
     m=mAdd(m,1);g++}
   $('#grid').innerHTML=html;
   const days=Object.keys(M).filter(d=>d>=ref&&d<=mLast(refEnd)).sort();
-  $('#agenda').innerHTML=days.length?days.map(d=>`<div class="aday"><h3>${esc(parse(d).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'}))}<small>${M[d].length} inst.</small></h3>${M[d].map(evBtn).join('')}</div>`).join(''):'<div class="empty">No hay instalaciones en este periodo con estos filtros.</div>';
+  $('#agenda').innerHTML=days.length?days.map(d=>`<div class="aday"><h3>${esc(parse(d).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'}))}<small>${M[d].length} ${M[d].length===1?'movimiento':'movimientos'}</small></h3>${M[d].map(evBtn).join('')}</div>`).join(''):'<div class="empty">No hay instalaciones en este periodo con estos filtros.</div>';
 }
 /* ---------- Selector de mes o periodo ---------- */
 let mpMode='one',mpYear=parse(ref).getFullYear(),mpA=null;
 function renderMP(){const p=$('#mpop'),MN=[...Array(12)].map((_,k)=>cap1(new Date(2026,k,1).toLocaleDateString('es-MX',{month:'short'}).replace('.','')));
-  const cnt={};S.inst.forEach(i=>{const k=(i.realiza||'').slice(0,7);cnt[k]=(cnt[k]||0)+1});
+  const cnt={},brk={};S.inst.filter(i=>mine(i)).forEach(i=>{const k=(i.realiza||'').slice(0,7),t=tipoK(i);cnt[k]=(cnt[k]||0)+1;(brk[k]=brk[k]||{ins:0,ret:0,cam:0})[t]=(brk[k][t]||0)+1});
   const lo=mpMode==='range'?(mpA||ref):ref,hi=mpMode==='range'?(mpA||refEnd):refEnd;
   p.innerHTML=`<div class="mp-mode"><button type="button" data-mm="one" class="${mpMode==='one'?'on':''}">Un mes</button><button type="button" data-mm="range" class="${mpMode==='range'?'on':''}">Entre meses</button></div>
     <div class="mp-y"><button type="button" data-y="-1" aria-label="Año anterior">${ic('chevL',16)}</button><b>${mpYear}</b><button type="button" data-y="1" aria-label="Año siguiente">${ic('chevR',16)}</button></div>
     <div class="mp-g">${MN.map((n,k)=>{const ds=mFirst(mpYear,k),c=cnt[ds.slice(0,7)]||0,sel=ds>=lo&&ds<=hi,edge=ds===lo||ds===hi;
-      return `<button type="button" data-m="${ds}" class="${sel?'in':''}${edge?' edge':''}${ds===mFirst(today().getFullYear(),today().getMonth())?' now':''}">${n}<small>${c?c+' inst.':'—'}</small></button>`}).join('')}</div>
+      const bk=brk[ds.slice(0,7)];return `<button type="button" data-m="${ds}" class="${sel?'in':''}${edge?' edge':''}${ds===mFirst(today().getFullYear(),today().getMonth())?' now':''}"${bk?` title="${bk.ins||0} instalaciones · ${bk.ret||0} retiros · ${bk.cam||0} cambios"`:''}>${n}<small>${c?c+(c===1?' mov.':' movs.'):'—'}</small></button>`}).join('')}</div>
     <div class="mp-f"><span>${mpMode==='range'?(mpA?`Desde ${esc(mName(mpA))}: elige el mes final`:'Elige el mes inicial y luego el final'):'Elige un mes'}</span><button type="button" data-mt>Este mes</button></div>`}
 function openMP(){mpYear=parse(ref).getFullYear();mpMode=ref===refEnd?'one':'range';mpA=null;renderMP();const p=$('#mpop'),r=$('#mes').getBoundingClientRect();
   p.hidden=false;$('#mes').setAttribute('aria-expanded','true');p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,r.left))+'px';p.style.top=(r.bottom+8)+'px'}
@@ -1556,7 +1557,7 @@ function renderDash(){
   const chips=cronos.map((f,k)=>`<button type="button" class="dcr${cur===f?' on':''}" data-dcr="${esc(f)}"><b>${esc(cronoLbl(f))}</b><small>${k===0?'más reciente':base.filter(i=>i.crono===f).length+' movs.'}</small></button>`).join('')+`<button type="button" class="dcr${!cur?' on':''}" data-dcr=""><b>Todos</b><small>${esc(perLbl)}</small></button>`;
   const kt=(n,t,sub,col,icn)=>`<div class="dk" style="--c:${col}"><span class="d">${ic(icn,16)}</span><b>${n}</b><span><em>${t}</em><small>${sub}</small></span></div>`;
   const kpis=kt(T.t,'Movimientos',cur?cronoLbl(cur):perLbl,'#1E2A5A','list')+['ins','ret','cam'].filter(k=>k!=='cam'||T.cam).map(k=>kt(T[k],TK[k][0],`${T[k+'Ok']} hechas`,TK[k][1],k==='ret'?'truck':k==='cam'?'refresh':'calendar')).join('')
-    +kt(pct(T.ok,T.t)+'%','Hechas',`${T.ok} de ${T.t}`,'#009B45','ok')+kt(pct(T.perm,T.t)+'%','Con permiso',`${T.perm} de ${T.t}`,'#F5A800','key');
+    +kt(T.t-T.ok-T.no,'Por gestionar',`de ${T.t} · ${pct(T.t-T.ok-T.no,T.t)}%`,'#3F60A8','clock');
   /* por ejecutivo (solo KAE) */
   let P=isAdm()?KAES():uniq(L.map(kaeOf));if(isAdm()&&fEj)P=[fEj==='__sin'?'Sin asignar':fEj];
   if(isAdm()&&!fEj&&L.some(i=>kaeOf(i)==='Sin asignar'))P.push('Sin asignar');if(!P.length)P=[S.me];
@@ -1597,7 +1598,7 @@ document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',(
 function renderAll(){renderTeams();renderTop();renderCal();renderAlerts();renderDash();renderSeg();renderPerm();renderAcc()}
 /* ---------- Accesos (solo administradores) ---------- */
 let ACC=null,accBusy=false,accQ='';
-const ROLN={admin:'Administrador',director:'Dirección',kam:'KAM',kae:'KAE'};
+const ROLN={admin:'Administrador',director:'Consulta (solo lectura)',kam:'KAM',kae:'KAE'};
 async function loadAcc(){accBusy=true;try{const r=await DB.cli.rpc('accesos_usuarios');ACC=r.error?{err:r.error.message}:r.data}finally{accBusy=false}renderAcc()}
 function renderAcc(){const v=$('#vAcc');if(!v||v.hidden)return;
   const card=t=>`<div class="acard"><p class="em">${t}</p></div>`;
