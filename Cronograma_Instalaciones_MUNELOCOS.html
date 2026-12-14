@@ -801,6 +801,15 @@ body.ro .okchk{pointer-events:none}
 .lempty{padding:30px;text-align:center;color:var(--mute);font:600 14px var(--fh)}
 @media(max-width:1100px){.ltiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.ltiles{grid-template-columns:1fr 1fr}.ltbl{max-height:none}}
+
+/* tarjetas más definidas, "flotando" sobre el fondo */
+body{background:radial-gradient(1200px 600px at 100% 0,#E2DCF8 0,transparent 60%),radial-gradient(900px 500px at 0 100%,#DCE7F8 0,transparent 60%),#E9EDF6}
+.card,.bar,.box,.lcard,.acard{border:1px solid #D3DAE8;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(20,30,80,.06),0 10px 24px -12px rgba(20,30,80,.28)}
+.card:hover{box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 2px 4px rgba(20,30,80,.08),0 16px 30px -14px rgba(20,30,80,.36)}
+.dk,.dcr,.lt,.pt{border-color:#D3DAE8;box-shadow:0 1px 2px rgba(20,30,80,.06),0 6px 14px -8px rgba(20,30,80,.25)}
+.dcr.on{box-shadow:0 8px 18px -8px rgba(30,42,90,.6)}
+.alerta{box-shadow:0 1px 2px rgba(155,28,28,.08),0 8px 18px -10px rgba(155,28,28,.35)}
+.fs input,.bar select{border-color:#D3DAE8;background:#F5F7FC}
 </style>
 </head>
 <body>
@@ -1164,6 +1173,8 @@ function renderTop(){
 /* ---------- Calendario ---------- */
 const weekStart=ds=>{const d=parse(ds);d.setDate(d.getDate()-(d.getDay()+6)%7);return ymd(d)};
 const RK={late:0,ruta:1,pret:2,pend:3,no:4,ok:5};
+/* un movimiento por renglón del Excel: un folio con varios equipos cuenta varias veces */
+const wgt=i=>Math.max((i.eqIn||[]).length,(i.eqOut||[]).length)||1;
 const isLate=i=>!['ok','no'].includes(st(i))&&finOf(i)<ymd(today());
 const ejKey=i=>kaeOf(i);
 const lateList=()=>S.inst.filter(i=>mine(i)&&isLate(i)).sort((a,b)=>a.realiza.localeCompare(b.realiza));
@@ -1189,7 +1200,7 @@ function renderCal(){
 /* ---------- Selector de mes o periodo ---------- */
 let mpMode='one',mpYear=parse(ref).getFullYear(),mpA=null;
 function renderMP(){const p=$('#mpop'),MN=[...Array(12)].map((_,k)=>cap1(new Date(2026,k,1).toLocaleDateString('es-MX',{month:'short'}).replace('.','')));
-  const cnt={},brk={};S.inst.filter(i=>mine(i)).forEach(i=>{const k=(i.realiza||'').slice(0,7),t=tipoK(i);cnt[k]=(cnt[k]||0)+1;(brk[k]=brk[k]||{ins:0,ret:0,cam:0})[t]=(brk[k][t]||0)+1});
+  const cnt={},brk={};S.inst.filter(i=>mine(i)).forEach(i=>{const k=(i.realiza||'').slice(0,7),t=tipoK(i),w=wgt(i);cnt[k]=(cnt[k]||0)+w;(brk[k]=brk[k]||{ins:0,ret:0,cam:0})[t]=(brk[k][t]||0)+w});
   const lo=mpMode==='range'?(mpA||ref):ref,hi=mpMode==='range'?(mpA||refEnd):refEnd;
   p.innerHTML=`<div class="mp-mode"><button type="button" data-mm="one" class="${mpMode==='one'?'on':''}">Un mes</button><button type="button" data-mm="range" class="${mpMode==='range'?'on':''}">Entre meses</button></div>
     <div class="mp-y"><button type="button" data-y="-1" aria-label="Año anterior">${ic('chevL',16)}</button><b>${mpYear}</b><button type="button" data-y="1" aria-label="Año siguiente">${ic('chevR',16)}</button></div>
@@ -1581,15 +1592,15 @@ function renderDash(){
   if(DB.on&&rolMe()==='kae'){const yo=base.filter(i=>nrm(kaeOf(i))===nrm(S.me));if(yo.length)base=yo}
   const cronos=CRONOS(base);if(dCr&&!cronos.includes(dCr))dCr=null;
   const cur=dCr===null?(cronos[0]||''):dCr,L=cur?base.filter(i=>i.crono===cur):base.filter(inPer);
-  const Q=a=>{const q={t:a.length,ok:0,no:0,perm:0,late:0};['ins','ret','cam'].forEach(k=>{q[k]=0;q[k+'Ok']=0});
-    a.forEach(i=>{const k=tipoK(i),s2=st(i);q[k]++;if(s2==='ok'){q.ok++;q[k+'Ok']++}if(s2==='no')q.no++;if(i.permiso)q.perm++;if(isLate(i))q.late++});return q};
+  const Q=a=>{const q={t:0,f:a.length,ok:0,no:0,perm:0,late:0};['ins','ret','cam'].forEach(k=>{q[k]=0;q[k+'Ok']=0});
+    a.forEach(i=>{const k=tipoK(i),s2=st(i),w=wgt(i);q.t+=w;q[k]+=w;if(s2==='ok'){q.ok+=w;q[k+'Ok']+=w}if(s2==='no')q.no+=w;if(i.permiso)q.perm+=w;if(isLate(i))q.late+=w});return q};
   const T=Q(L),hi=(n,col)=>`<span class="hic" style="--c:${col}">${ic(n,16)}</span>`,ini2=n=>n==='Sin asignar'?'?':n.split(' ').map(w=>w[0]).slice(0,2).join('');
   const perLbl=ref===refEnd?mName(ref):mName(ref,{month:'short'})+' – '+mName(refEnd,{month:'short',year:'numeric'});
   const dRange=a=>{const d=a.map(i=>i.realiza).filter(Boolean).sort();return d.length?`${parse(d[0]).getDate()} ${parse(d[0]).toLocaleDateString('es-MX',{month:'short'}).replace('.','')} – ${fmt(finOf(a.reduce((m,i)=>finOf(i)>finOf(m)?i:m,a[0])))}`:''};
   /* selector de cronograma + indicadores */
-  const chips=cronos.map((f,k)=>`<button type="button" class="dcr${cur===f?' on':''}" data-dcr="${esc(f)}"><b>${esc(cronoLbl(f))}</b><small>${k===0?'más reciente':base.filter(i=>i.crono===f).length+' movs.'}</small></button>`).join('')+`<button type="button" class="dcr${!cur?' on':''}" data-dcr=""><b>Todos</b><small>${esc(perLbl)}</small></button>`;
+  const chips=cronos.map((f,k)=>`<button type="button" class="dcr${cur===f?' on':''}" data-dcr="${esc(f)}"><b>${esc(cronoLbl(f))}</b><small>${k===0?'más reciente':base.filter(i=>i.crono===f).reduce((n,i)=>n+wgt(i),0)+' movs.'}</small></button>`).join('')+`<button type="button" class="dcr${!cur?' on':''}" data-dcr=""><b>Todos</b><small>${esc(perLbl)}</small></button>`;
   const kt=(n,t,sub,col,icn)=>`<div class="dk" style="--c:${col}"><span class="d">${ic(icn,16)}</span><b>${n}</b><span><em>${t}</em><small>${sub}</small></span></div>`;
-  const kpis=kt(T.t,'Movimientos',cur?cronoLbl(cur):perLbl,'#1E2A5A','list')+['ins','ret','cam'].filter(k=>k!=='cam'||T.cam).map(k=>kt(T[k],TK[k][0],`${T[k+'Ok']} hechas`,TK[k][1],k==='ret'?'truck':k==='cam'?'refresh':'calendar')).join('')
+  const kpis=kt(T.t,'Movimientos',`${T.f} folios · ${cur?cronoLbl(cur):perLbl}`,'#1E2A5A','list')+['ins','ret','cam'].filter(k=>k!=='cam'||T.cam).map(k=>kt(T[k],TK[k][0],`${T[k+'Ok']} hechas`,TK[k][1],k==='ret'?'truck':k==='cam'?'refresh':'calendar')).join('')
     +kt(T.t-T.ok-T.no,'Por gestionar',`de ${T.t} · ${pct(T.t-T.ok-T.no,T.t)}%`,'#3F60A8','clock');
   /* por ejecutivo (solo KAE) */
   let P=isAdm()?KAES():uniq(L.map(kaeOf));if(isAdm()&&fEj)P=[fEj==='__sin'?'Sin asignar':fEj];
@@ -1607,8 +1618,8 @@ function renderDash(){
   const his=cronos.length?`<div class="htw"><table class="ht2"><thead><tr><th>Cronograma</th><th>Movs.</th><th>Instalaciones</th><th>Retiros</th>${base.some(i=>tipoK(i)==='cam')?'<th>Cambios</th>':''}<th>Hechas</th><th>Permisos</th></tr></thead><tbody>${cronos.map(f=>{const a=base.filter(i=>i.crono===f),q=Q(a),c=base.some(i=>tipoK(i)==='cam');
     return `<tr data-dcr="${esc(f)}" class="${cur===f?'on':''}"><td><b>${esc(cronoLbl(f))}</b><small>${esc(dRange(a))}</small></td><td><b>${q.t}</b></td><td>${q.insOk}<em>/${q.ins}</em></td><td>${q.retOk}<em>/${q.ret}</em></td>${c?`<td>${q.camOk}<em>/${q.cam}</em></td>`:''}<td><span class="mini"><i style="width:${pct(q.ok,q.t)}%"></i></span>${pct(q.ok,q.t)}%</td><td>${pct(q.perm,q.t)}%</td></tr>`}).join('')}</tbody></table></div>`:'<p class="em">Aún no hay cronogramas cargados.</p>';
   /* por región: instalaciones / retiros / cambios */
-  const rg={};L.forEach(i=>{const k=i.region||'Sin dato';(rg[k]=rg[k]||[]).push(i)});const RG=Object.entries(rg).sort((x,y)=>y[1].length-x[1].length),rmx=Math.max(1,...RG.map(r=>r[1].length));
-  const reg=RG.length?RG.map(([n,a])=>{const q=Q(a);return `<div class="hb"><span class="hn" title="${esc(n)}">${esc(n)}</span><span class="ht" style="--w:${a.length/rmx*100}%"><span>${['ins','ret','cam'].map(k=>q[k]?`<i style="flex:${q[k]};background:${TK[k][1]}" title="${TK[k][0]}: ${q[k]}"></i>`:'').join('')}</span></span><b>${a.length}</b></div>`}).join(''):'<p class="em">Sin datos</p>';
+  const rg={};L.forEach(i=>{const k=i.region||'Sin dato';(rg[k]=rg[k]||[]).push(i)});const wsum=a=>a.reduce((n,i)=>n+wgt(i),0),RG=Object.entries(rg).sort((x,y)=>wsum(y[1])-wsum(x[1])),rmx=Math.max(1,...RG.map(r=>wsum(r[1])));
+  const reg=RG.length?RG.map(([n,a])=>{const q=Q(a);return `<div class="hb"><span class="hn" title="${esc(n)}">${esc(n)}</span><span class="ht" style="--w:${wsum(a)/rmx*100}%"><span>${['ins','ret','cam'].map(k=>q[k]?`<i style="flex:${q[k]};background:${TK[k][1]}" title="${TK[k][0]}: ${q[k]}"></i>`:'').join('')}</span></span><b>${wsum(a)}</b></div>`}).join(''):'<p class="em">Sin datos</p>';
   renderTeams();
   const quien=isAdm()?(fEj?(fEj==='__sin'?'Sin asignar':fEj):'Todos los KAE'):(P.length===1?P[0]:'Tus cuentas');
   $('#vDash').innerHTML=`
