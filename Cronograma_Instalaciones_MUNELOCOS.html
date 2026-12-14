@@ -732,6 +732,41 @@ body.ro #panel .ph::after{content:"Solo lectura";position:absolute;right:72px;to
 .prow{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
 .pok2{display:flex;gap:6px;align-items:center}.pok2 input{border:1px solid var(--line);border-radius:10px;background:#F7F9FD;padding:8px 10px;font-size:13.5px}
 .prow .sbtn{display:inline-flex;align-items:center;gap:6px}
+
+/* check de control del estatus */
+.cks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ck{display:flex;align-items:flex-start;gap:10px;text-align:left;padding:12px;border-radius:14px;border:2px solid #E1E6F0;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+.ck:hover{border-color:var(--c)}
+.ck .bx{flex:none;width:24px;height:24px;margin-top:1px;border-radius:7px;border:2px solid #B8C2D6;display:grid;place-items:center;color:#fff;background:#fff;transition:all .15s}
+.ck.on{border-color:var(--c);background:var(--t)}
+.ck.on .bx{border-color:var(--c);background:var(--c)}
+.ck.s-ok{--c:#00A651;--t:#E8F7EE}.ck.s-no{--c:#F05A22;--t:#FEF0E9}
+.ckt{display:grid;gap:2px;min-width:0}.ckt b{font:700 14.5px var(--fh);color:var(--head)}.ck.on .ckt b{color:var(--c)}
+.ckt small{font-size:12px;color:var(--mute)}.ckt em{font-style:normal;font-size:12.5px;color:var(--sub);margin-top:2px}
+.ckh{margin-top:8px;font-size:12px;color:var(--mute)}
+body.ro .ck{pointer-events:none}body.ro .ckh{display:none}
+@media(max-width:520px){.cks{grid-template-columns:1fr}}
+
+.box.chk .hist{margin-top:8px}
+
+.box.chk .state{display:flex;align-items:center;gap:12px}
+.okchk{margin-left:auto;flex:none;display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:14px;border:2px solid #CFD6E4;background:#fff;cursor:pointer;text-align:left;transition:all .15s}
+.okchk:hover{border-color:#00A651}
+.okchk .bx{width:26px;height:26px;border-radius:8px;border:2px solid #B8C2D6;display:grid;place-items:center;color:#fff;transition:all .15s}
+.okchk b{display:block;font:700 13.5px var(--fh);color:var(--head);white-space:nowrap}.okchk small{font-size:11.5px;color:var(--mute);white-space:nowrap}
+.okchk.on{border-color:#00A651;background:#E8F7EE}.okchk.on .bx{border-color:#00A651;background:#00A651}.okchk.on b{color:#0B7A3B}
+body.ro .okchk{pointer-events:none}
+@media(max-width:420px){.box.chk .state{flex-wrap:wrap}.okchk{margin-left:0;width:100%}}
+
+/* títulos de filtros más visibles */
+.bar{align-items:flex-end}
+.fs{gap:6px}
+.fs span{position:static;display:flex;align-items:center;gap:7px;padding:0 2px;background:none;font:700 13px var(--fh);color:#26315E;letter-spacing:.02em}
+.fs span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dc,#3F60A8);box-shadow:0 0 0 3px color-mix(in srgb,var(--dc,#3F60A8) 18%,transparent)}
+.fs:nth-of-type(1){--dc:#E52421}.fs:nth-of-type(2){--dc:#F5A800}.fs:nth-of-type(3){--dc:#22A447}.fs:nth-of-type(4){--dc:#8E44AD}
+.fs input{height:44px;font-size:14.5px}
+.box.chk .state .stp{display:block;font:700 11.5px var(--fh);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:1px 0}
+.eqs .emk{display:inline-block;margin-right:7px;padding:1px 8px;border-radius:99px;background:#EEE9FB;color:#5B3FB0;font:700 11.5px var(--fh);vertical-align:1px}
 </style>
 </head>
 <body>
@@ -767,7 +802,7 @@ body.ro #panel .ph::after{content:"Solo lectura";position:absolute;right:72px;to
     <label class="fs"><span>Región</span><input type="search" data-f="region" list="dl-region" placeholder="Buscar región…"></label>
     <label class="fs"><span>Ciudad</span><input type="search" data-f="ciudad" list="dl-ciudad" placeholder="Buscar ciudad…"></label>
     <label class="fs"><span>Cadena</span><input type="search" data-f="cadena" list="dl-cadena" placeholder="Buscar cadena…"></label>
-    <label class="fs"><span>Punto de venta</span><input type="search" data-f="plaza" list="dl-plaza" placeholder="Buscar punto de venta…"></label>
+    <label class="fs"><span>Punto de venta</span><input type="search" data-f="plaza" list="dl-plaza" placeholder="Buscar PDV…"></label>
     <datalist id="dl-region"></datalist><datalist id="dl-ciudad"></datalist><datalist id="dl-cadena"></datalist><datalist id="dl-plaza"></datalist>
     <select id="fEj" aria-label="Ejecutivo"></select>
     <span id="fchip"></span>
@@ -903,12 +938,16 @@ function importRows(st,aoa,fname){
   const hi=aoa.findIndex((r,k)=>k<15&&Array.isArray(r)&&r.map(nh).includes('folio')&&r.map(nh).includes('fechasolicitud'));
   if(hi<0)throw new Error('no encontré las columnas FechaSolicitud y Folio');
   const H=aoa[hi].map(nh),I={};Object.entries(COLS).forEach(([k,c])=>{I[k]=c.map(x=>H.indexOf(x)).find(j=>j>=0)??-1});
+  /* Marca: puede venir dos veces (una para el equipo que entra y otra para el que sale) */
+  const mk=H.map((x,j)=>/^marca/.test(x)?j:-1).filter(j=>j>=0),after=(c,lim)=>mk.find(j=>j>c&&(lim<0||lim<c||j<lim))??-1;
+  if(I.ein>=0)I.min=H.indexOf('marcaentra')>=0?H.indexOf('marcaentra'):after(I.ein,I.eout);
+  if(I.eout>=0)I.mout=H.indexOf('marcasale')>=0?H.indexOf('marcasale'):after(I.eout,-1);
   const g=new Map();
   aoa.slice(hi+1).forEach(r=>{if(!Array.isArray(r)||!r.some(x=>x!=null&&String(x).trim()))return;
     const v=k=>I[k]<0?'':String(r[I[k]]??'').replace(/\s+/g,' ').trim(),f=v('folio');if(!f)return;
     if(!g.has(f))g.set(f,{r,v,ein:[],eout:[]});const o=g.get(f);
-    if(v('ein'))o.ein.push({eco:v('ein'),modelo:v('modin'),serie:v('sin')});
-    if(v('eout'))o.eout.push({eco:v('eout'),modelo:v('modout'),serie:v('sout')})});
+    if(v('ein'))o.ein.push({eco:v('ein'),marca:v('min'),modelo:v('modin'),serie:v('sin')});
+    if(v('eout'))o.eout.push({eco:v('eout'),marca:v('mout'),modelo:v('modout'),serie:v('sout')})});
   let nu=0,up=0;const seen=new Set();
   g.forEach((o,f)=>{const v=o.v,raw=k=>I[k]<0?null:o.r[I[k]];seen.add(f);
     const[alta]=pdate(raw('fsol')),[asig]=pdate(raw('asig')),[rea,reaFin]=pdate(raw('finst'));
@@ -993,7 +1032,7 @@ async function dbLoad(){const c=DB.cli;
   S.inst=mv.map(m=>{const cs=(CI[m.id]||[]).map(x=>({estado:x.estado==='completada'?'ok':'no',fechaReal:x.fecha_real,proceso:x.proceso,comentario:x.comentario,por:nm(x.usuario_id),fecha:tsL(x.creado_en),vigente:x.vigente}));
     const eqs=m.movimiento_equipos||[];
     return {dbid:m.id,folio:m.folio,crono:CR[m.cronograma_id]||'Cronograma',alta:m.fecha_solicitud||'',solicitante:m.solicita||'',tipo:m.tipo_movimiento,
-      eqIn:eqs.filter(x=>x.sentido==='entra').map(x=>({eco:x.economico,modelo:x.modelo,serie:x.serie})),eqOut:eqs.filter(x=>x.sentido==='sale').map(x=>({eco:x.economico,modelo:x.modelo,serie:x.serie})),
+      eqIn:eqs.filter(x=>x.sentido==='entra').map(x=>({eco:x.economico,marca:x.marca||'',modelo:x.modelo,serie:x.serie})),eqOut:eqs.filter(x=>x.sentido==='sale').map(x=>({eco:x.economico,marca:x.marca||'',modelo:x.modelo,serie:x.serie})),
       region:m.region||'',ciudad:m.ciudad||'',cadena:m.cadena||'',plaza:m.punto_venta||'',personas:m.personas_instalan||'',asignacion:m.fecha_asignacion||'',
       realiza:m.fecha_instalacion||m.fecha_asignacion||m.fecha_solicitud||ymd(today()),realizaFin:m.fecha_instalacion_fin||'',placas:m.placas||'',enArchivo:m.en_ultimo_archivo,
       entran:m.que_dia_entran||'',instCom:m.comentarios_instalacion||'',instPor:m.info_instalacion_por?nm(m.info_instalacion_por):'',instFecha:tsL(m.info_instalacion_en),
@@ -1013,7 +1052,7 @@ async function dbUploadCrono(aoa,fname){const tmp={inst:[],file:null},res=import
   let saved=[];for(let k=0;k<rows.length;k+=400)saved=saved.concat(chk(await c.from('movimientos').upsert(rows.slice(k,k+400),{onConflict:'folio'}).select('id,folio')));
   const id={};saved.forEach(x=>id[x.folio]=x.id);const ids=saved.map(x=>x.id);
   for(let k=0;k<ids.length;k+=200)chk(await c.from('movimiento_equipos').delete().in('movimiento_id',ids.slice(k,k+200)));
-  const eqs=[];tmp.inst.forEach(i=>{i.eqIn.forEach(e=>eqs.push({movimiento_id:id[i.folio],sentido:'entra',economico:e.eco,modelo:e.modelo,serie:e.serie}));i.eqOut.forEach(e=>eqs.push({movimiento_id:id[i.folio],sentido:'sale',economico:e.eco,modelo:e.modelo,serie:e.serie}))});
+  const eqs=[];tmp.inst.forEach(i=>{i.eqIn.forEach(e=>eqs.push({movimiento_id:id[i.folio],sentido:'entra',economico:e.eco,marca:e.marca||null,modelo:e.modelo,serie:e.serie}));i.eqOut.forEach(e=>eqs.push({movimiento_id:id[i.folio],sentido:'sale',economico:e.eco,marca:e.marca||null,modelo:e.modelo,serie:e.serie}))});
   for(let k=0;k<eqs.length;k+=500)chk(await c.from('movimiento_equipos').insert(eqs.slice(k,k+500)));
   const fol=tmp.inst.map(i=>i.folio);if(fol.length)chk(await c.from('movimientos').update({en_ultimo_archivo:false}).not('folio','in',`(${fol.map(f=>'"'+String(f).replace(/"/g,'')+'"').join(',')})`));
   return {n:res.n,nu:rows.filter(r=>!ex[r.folio]).length,up:rows.filter(r=>ex[r.folio]).length}}
@@ -1030,7 +1069,7 @@ async function dbEnter(){const r=await DB.cli.rpc('usuario_actual');
   if(r.error||!r.data||!r.data.id){await DB.cli.auth.signOut();showLogin('Tu correo no está dado de alta en el Cronograma. Pide acceso a un administrador.');return true}
   DB.me=r.data;$('#login').hidden=true;try{await dbLoad()}catch(e){toast('No se pudieron leer los datos: '+e.message)}
   setView('dash');renderFilters();renderAll();toast(`Bienvenido(a), ${DB.me.nombre.split(' ')[0]}`);
-  try{const {data:{user}}=await DB.cli.auth.getUser();if(user&&user.user_metadata&&user.user_metadata.debe_cambiar)openPw(true)}catch(e){}return true}
+  return true}
 function openPw(first){$('#pwT').textContent=first?'Crea tu contraseña personal':'Cambiar mi contraseña';$('#pwS').textContent=first?'Entraste con la contraseña inicial. Cámbiala por una que solo tú conozcas.':'Escribe tu nueva contraseña.';$('#pwLater').textContent=first?'Más tarde':'Cancelar';$('#pw1').value=$('#pw2').value='';$('#pwMsg').textContent='';$('#pwm').hidden=false;setTimeout(()=>$('#pw1').focus(),50)}
 function showLogin(msg){$('#login').hidden=false;$('#lgMsg').textContent=msg||'';const c=supaCfg();$('#cfgUrl').value=c.url;$('#cfgKey').value=c.key;if(!c.url)$('.lg-cfg').open=true;setTimeout(()=>$('#lgEmail').focus(),50)}
 const toast=m=>{const t=$('#toast');t.innerHTML=ic('ok',18)+esc(m);t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2800)};
@@ -1144,20 +1183,13 @@ function dayPop(ds,btn){const a=dayMap()[ds]||[],p=$('#dpop');
 let openF=null,mode='';
 function renderPanel(){const i=byId(openF);if(!i){closePanel();return}
   const k=st(i),a=ejOf(i),c=['ok','no'].includes(i.cierre?.estado)?i.cierre:null;
-  const eq=l=>l.length?`<div class="eqs">${l.map(e=>esc([e.eco,e.modelo,e.serie&&'Serie '+e.serie].filter(Boolean).join(' · '))).join('<br>')}</div>`:'';
+  const eq=l=>l.length?`<div class="eqs">${l.map(e=>`${e.marca?`<span class="emk">${esc(e.marca)}</span>`:''}${esc([e.eco,e.modelo,e.serie&&'Serie '+e.serie].filter(Boolean).join(' · '))}`).join('<br>')}</div>`:'';
   i.acerc=i.acerc||[];i.coms=i.coms||[];
   const by=x=>`<small>${esc(x.por)} · ${esc(fmtT(x.fecha))}</small>`;
-  const opt=(v,t,icn)=>`<button type="button" class="sopt s-${v}${k===v?' on':''}" data-act="set" data-v="${v}">${ic(icn,18)}${t}</button>`;
-  let chk=`<div class="sopts">${opt('ok','Completada','check')}${opt('no','No concretada','x')}</div>`;
-  if(mode==='ok')chk+=`<div class="form okf">
-      <label>Fecha real en que se realizó<input id="oFec" type="date" value="${esc(c?.estado==='ok'&&c.fechaReal?c.fechaReal:ymd(today()))}"></label>
-      <label>Comentarios del cierre (obligatorio)<textarea id="oCom" placeholder="Ej. Se instalaron los 3 equipos, quedaron funcionando y el gerente firmó de recibido.">${esc(c?.estado==='ok'?c.comentario||'':'')}</textarea></label>
-      <div class="frow"><button type="button" class="sbtn" data-act="cancel">Cancelar</button><button type="button" class="sbtn ok" data-act="saveOk">Guardar como completada</button></div></div>`;
-  else if(mode==='no')chk+=`<div class="form">
-      <label>¿En qué proceso se detuvo la instalación?<input id="nProc" type="text" maxlength="120" placeholder="Ej. Acceso a la tienda, traslado, conexión eléctrica…" value="${esc(c?.estado==='no'?c.proceso:'')}"></label>
-      <label>Motivo (qué pasó)<textarea id="nCom" placeholder="Ej. La tienda no permitió el acceso; se reprograma con el gerente.">${esc(c?.estado==='no'?c.comentario:'')}</textarea></label>
-      <div class="frow"><button type="button" class="sbtn" data-act="cancel">Cancelar</button><button type="button" class="sbtn warn" data-act="saveNo">Guardar como no concretada</button></div></div>`;
-  else if(c)chk+=`<div class="rec s-${k}"><b>${k==='ok'?'Completada'+(c.fechaReal?' el '+esc(fmt(c.fechaReal)):'')+': '+(isRet(i)?'el equipo se retiró':'el equipo quedó instalado'):'No concretada · Proceso: '+esc(c.proceso)}</b>${c.comentario?`<p>${esc(c.comentario)}</p>`:''}${by(c)}</div>${k==='no'?'<button type="button" class="undo" data-act="no">Editar proceso y motivo</button> · ':'<button type="button" class="undo" data-act="editOk">Editar comentario</button> · '}<button type="button" class="undo" data-act="undo">Quitar estatus</button>`;
+  const kLbl=tipoK(i)==='ret'?'retiro':tipoK(i)==='cam'?'cambio':'instalación';
+  const opt=(v,t,sub)=>{const on=k===v;return `<button type="button" class="ck s-${v}${on?' on':''}" data-act="tick" data-v="${v}" role="checkbox" aria-checked="${on}"><span class="bx">${on?ic(v==='ok'?'check':'x',16):''}</span><span class="ckt"><b>${t}</b><small>${on&&c?`Marcado por ${esc(c.por)} · ${esc(fmtT(c.fecha))}`:esc(sub)}</small>${on&&c&&c.comentario?`<em>${esc(c.comentario)}</em>`:''}</span></button>`};
+  const done=k==='ok'&&c;
+  let chk=`<button type="button" class="okchk${done?' on':''}" data-act="tick" data-v="ok" role="checkbox" aria-checked="${!!done}" title="${done?'Clic para quitar la marca':'Marca que se completó el seguimiento'}"><span class="bx">${done?ic('check',18):''}</span><span><b>${done?'Completado':'Marcar completado'}</b><small>${done?esc(c.por.split(' ')[0])+' · '+esc(fmtT(c.fecha)):'Confirma el seguimiento'}</small></span></button>`;
   const hist=(i.hist||[]).length?`<details class="hist"><summary>Cambios anteriores (${i.hist.length})</summary>${i.hist.slice().reverse().map(h=>`<div><b>${esc(h?(ST[h.estado]||[h.estado])[0]:'Sin estatus')}${h?.proceso?' · '+esc(h.proceso):''}</b>${h?.comentario?' — '+esc(h.comentario):''}${h?'<br>'+esc(h.por)+' · '+esc(fmtT(h.fecha)):''}</div>`).join('')}</details>`:'';
   const nA=i.acerc.length;
   const acer=`<div class="box"><h3>${ic('hand',18)}Acercamientos<span class="cap">${nA} de ${MAXA}</span></h3>
@@ -1195,7 +1227,7 @@ function renderPanel(){const i=byId(openF);if(!i){closePanel();return}
     </div></div>`;
   const pWarn=pk==='ok'?'':pdl<0?`<p class="pwarn r">${ic('late',15)} Ya pasó la fecha del movimiento y no hay permiso</p>`:pdl<=URG?`<p class="pwarn o">${ic('late',15)} ${pdl===0?'Se realiza hoy':'Faltan '+pdl+' días'} y aún no hay permiso</p>`:'';
   const permBox=`<div class="box permb"><h3>${ic('key',18)}Permiso<span class="cap">${esc(PST[pk][0])}</span></h3>
-    <div class="psteps">${PO.map((s2,n)=>`<span class="pst${pk===s2?' on':''}${PO.indexOf(pk)>n?' done':''}" style="--c:${PST[s2][1]}"><b>${PO.indexOf(pk)>n?ic('check',12):n+1}</b>${esc(PST[s2][0])}</span>`).join('')}</div>${pWarn}
+    ${pWarn}
     ${i.permiso?`<div class="rec s-ok"><b>Permiso listo · ${esc(fmt(i.permiso.fecha))}</b>${i.permiso.txt?`<p>${esc(i.permiso.txt)}</p>`:''}<small>${esc(i.permiso.por)}${i.permiso.reg?' · '+esc(fmtT(i.permiso.reg)):''}</small></div><button type="button" class="undo" data-act="pUndo">Deshacer permiso</button>`:''}
     <div class="plog"><small class="ug" style="padding-left:0">Seguimiento del permiso (${segs.length})</small>${segs.length?segs.map(x=>`<div class="cm"><span class="av">${esc(String(x.por).split(' ').map(w=>w[0]).slice(0,2).join(''))}</span><div><b>${esc(x.por)}</b> <small>${esc(fmtT(x.fecha))}</small><p>${esc(x.txt)}</p></div></div>`).join(''):'<p class="maxa">Aún no hay seguimiento del permiso.</p>'}</div>
     ${i.permiso?'':`<div class="form pform"><label>Seguimiento o detalle del permiso<textarea id="pTxt" rows="2" placeholder="Ej. Se envió la solicitud al gerente regional · o · El gerente autorizó por correo."></textarea></label>
@@ -1204,16 +1236,19 @@ function renderPanel(){const i=byId(openF);if(!i){closePanel();return}
   const dd=diff(ymd(today()),i.realiza),cuando=k==='ok'||k==='no'||k==='ruta'?`Fecha de instalación: ${fmtR(i)}`:dd<0?`Debía realizarse el ${fmtR(i)} · hace ${-dd} días`:dd===0?'Se realiza hoy':`Se realiza el ${fmtR(i)} · faltan ${dd} días`;
   $('#panel').innerHTML=`<div class="ph"><img class="bg" src="${$('.top .bg').src}" alt="" aria-hidden="true"><div class="k">Folio ${esc(i.folio)} · ${esc(i.cadena)} · ${esc(i.ciudad)}</div><h2>${esc(i.plaza)}</h2><button type="button" class="x" data-act="close" aria-label="Cerrar">${ic('x',18)}</button></div>
   <div class="pb">
-    <div class="box chk s-${k}"><div class="state"><span class="d">${ic(ST[k][1],22)}</span><div><b>${esc(ST[k][0])}</b><span>${esc(cuando)}</span></div></div>${chk}${hist}</div>${permBox}${resumen}
+    <div class="box chk s-${k}"><div class="state"><span class="d">${ic(ST[k][1],22)}</span><div><b>${esc(k==='ok'||k==='no'?ST[k][0]:'Por gestionar')}</b><span class="stp">${esc(i.tipo||'')}</span><span>${esc(cuando)}</span></div>${chk}</div>${hist}</div>${permBox}${resumen}
   </div>`;
 }
 function openPanel(f){openF=f;mode='';solEdit=false;solYes=false;$('#dpop').hidden=true;$('#scrim').hidden=false;$('#panel').hidden=false;renderPanel()}
 function closePanel(){openF=null;mode='';$('#scrim').hidden=true;$('#panel').hidden=true}
-function setCierre(i,c){if(DB.on){mode='';return dbDo(async()=>{if(!c)return chk(await DB.cli.from('cierres').update({vigente:false}).eq('movimiento_id',i.dbid).eq('vigente',true).select('id'),'Solo un administrador puede quitar un estatus');
+function setCierre(i,c){if(DB.on){mode='';return dbDo(async()=>{if(!c){const r=await DB.cli.rpc('quitar_cierre',{p_mov:i.dbid});if(r.error)throw r.error;return}
     chk(await DB.cli.from('cierres').insert({movimiento_id:i.dbid,estado:c.estado==='ok'?'completada':'no_concretada',fecha_real:c.fechaReal||null,proceso:c.proceso||null,comentario:c.comentario||'',usuario_id:DB.me.id}))})}
   if(i.cierre)(i.hist=i.hist||[]).push(i.cierre);i.cierre=c;save();mode='';renderAll();renderPanel()}
 $('#panel').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const i=byId(openF),a=b.dataset.act;
   if(a==='close')return closePanel();
+  if(a==='tick'){const v=b.dataset.v,cur=['ok','no'].includes(i.cierre?.estado)?i.cierre.estado:'';
+    if(cur===v){setCierre(i,null);return toast('Se quitó la marca')}
+    setCierre(i,{estado:v,fechaReal:v==='ok'?ymd(today()):'',proceso:v==='no'?'No concretada':'',comentario:'',por:S.me,fecha:stamp()});return toast(v==='ok'?'Marcado como completada':'Marcado como no concretada')}
   if(a==='set'){const v=b.dataset.v;mode=v;renderPanel();return (v==='no'?$('#nProc'):$('#oCom')).focus()}
   if(a==='editOk'){mode='ok';renderPanel();return $('#oCom').focus()}
   if(a==='saveOk'){const f=$('#oFec').value,c=$('#oCom').value.trim();if(!f){$('#oFec').focus();return toast('Indica la fecha en que se realizó')}if(!c){$('#oCom').focus();return toast('Escribe los comentarios del cierre')}
@@ -1338,8 +1373,8 @@ function renderTeams(){const T=TEAMS().filter(t=>!/^(pendiente|vacante)$/i.test(
   $('#hpills').innerHTML=`<span class="tlbl">${isAdm()?'Equipos':'Tu equipo'}</span>`+T.map(t=>{const a=S.inst.filter(i=>mine(i)&&kaeOf(i)===t.kae),ok=a.filter(i=>i.permiso).length,p=a.length?Math.round(ok/a.length*100):0,sel=fEj&&t.ej.includes(fEj);
     const same=t.kam===t.kae;
     return `<button type="button" class="tm${fEj===t.kae?' on':''}" data-tm="${esc(t.kae)}" title="${esc([...t.regs].join(', '))}">
-      <span class="tn"><span><em>KAE</em><b>${esc(t.kae)}</b></span></span>
-      <span class="ts"><span><b>${t.cad}</b>${t.cad===1?'cuenta':'cuentas'}</span><span><b>${a.length}</b>${a.length===1?'solicitud':'solicitudes'}</span><span><b>${p}%</b>permisos</span></span></button>`}).join('')}
+      <span class="tn">${!isAdm()?`<span><em>KAE</em><b>${esc(t.kae)}</b></span>`:same?`<span><em>KAM y KAE</em><b>${esc(t.kae)}</b></span>`:`<span><em>KAM</em><b>${esc(t.kam)}</b></span><span><em>KAE</em><b>${esc(t.kae)}</b></span>`}</span>
+      ${isAdm()?`<span class="ts"><span><b>${t.cad}</b>${t.cad===1?'cuenta':'cuentas'}</span><span><b>${a.length}</b>${a.length===1?'solicitud':'solicitudes'}</span><span><b>${p}%</b>permisos</span></span>`:''}</button>`}).join('')}
 $('#repBtn').addEventListener('click',descargarReporte);
 $('#hpills').addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(!b||!isAdm())return;fEj=fEj===b.dataset.tm?'':b.dataset.tm;renderFilters();renderAll()});
 /* ---------- Reporte en Excel con formato MUÑELOCOS (solo administradores) ---------- */
