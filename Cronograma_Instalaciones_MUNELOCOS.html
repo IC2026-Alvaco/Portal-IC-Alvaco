@@ -768,6 +768,39 @@ body.ro .okchk{pointer-events:none}
 .fs input{height:44px;font-size:14.5px}
 .box.chk .state .stp{display:block;font:700 11.5px var(--fh);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:1px 0}
 .eqs .emk{display:inline-block;margin-right:7px;padding:1px 8px;border-radius:99px;background:#EEE9FB;color:#5B3FB0;font:700 11.5px var(--fh);vertical-align:1px}
+
+/* vista de vencidos */
+.bar.latemode .mnav{display:none}
+.late{display:grid;gap:12px}
+.ltiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.lt{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:12px 14px;border-radius:16px;border:1px solid var(--line);border-left:4px solid var(--c);background:#fff;cursor:pointer;transition:all .15s}
+.lt .d{grid-row:span 2;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}
+.lt b{font:700 24px/1 var(--fn);color:var(--head)}.lt>span:last-child{font:600 12.5px var(--fh);color:var(--sub)}
+.lt:hover{box-shadow:0 10px 20px -16px rgba(20,30,80,.6)}.lt.on{background:color-mix(in srgb,var(--c) 10%,#fff);border-color:var(--c)}
+.lcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 12px 24px -20px rgba(20,30,80,.5)}
+.lbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end}
+.lsearch{flex:1 1 300px;display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:#F7F9FD;color:var(--mute)}
+.lsearch input{flex:1;border:0;background:none;outline:none;font:400 14px var(--fb);color:var(--head)}
+.lgrp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.lgrp>span,.lsel>span{font:700 12px var(--fh);color:#26315E;margin-right:2px}
+.lchip{height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:#fff;font:600 12.5px var(--fh);color:var(--sub);cursor:pointer}
+.lchip.on{background:#1E2A5A;border-color:#1E2A5A;color:#fff}
+.lsel{display:grid;gap:4px}.lsel select{height:36px;border:1px solid var(--line);border-radius:10px;padding:0 8px;font:400 13.5px var(--fb);background:#F7F9FD}
+.lmeta{margin:12px 0 6px;font-size:13px;color:var(--mute)}.lmeta b{color:var(--head)}
+.ltbl{overflow:auto;max-height:calc(100vh - 380px);min-height:240px;border-radius:12px}
+.ltbl table{width:100%;border-collapse:collapse;font-size:13.5px}
+.ltbl th{position:sticky;top:0;z-index:1;background:#F4F6FB;text-align:left;font:700 11.5px var(--fh);color:var(--mute);text-transform:uppercase;letter-spacing:.05em;padding:9px 10px;white-space:nowrap}
+.ltbl th.srt{cursor:pointer}.ltbl th.srt.on{color:#1E2A5A}
+.ltbl td{padding:10px;border-bottom:1px solid #EEF1F7;vertical-align:middle}
+.ltbl tbody tr{cursor:pointer}.ltbl tbody tr:hover td{background:#F7F9FD}
+.ltbl td b{display:block;font:600 14px var(--fh);color:var(--head)}.ltbl td small{display:block;font-size:12px;color:var(--mute)}
+.ltp,.lps{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font:700 12px var(--fh);color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);white-space:nowrap}
+.ltp::before,.lps::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.ld{font:700 13px var(--fh);color:#C2410C;white-space:nowrap}.ld.h{color:#DC2626}.ld.x{color:#fff;background:#DC2626;padding:3px 9px;border-radius:99px}
+.lk{display:flex;align-items:center;gap:8px;white-space:nowrap}.lk .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#E8EEFA;color:#3F60A8;font:700 11px var(--fh)}
+.lsg{display:block;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lempty{padding:30px;text-align:center;color:var(--mute);font:600 14px var(--fh)}
+@media(max-width:1100px){.ltiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.ltiles{grid-template-columns:1fr 1fr}.ltbl{max-height:none}}
 </style>
 </head>
 <body>
@@ -776,7 +809,7 @@ body.ro .okchk{pointer-events:none}
   <nav class="rnav">
     <button type="button" data-view="dash" class="on" title="Dashboard"><span data-ic="chart"></span><em>Dashboard</em></button>
     <button type="button" data-view="cal" title="Calendario"><span data-ic="calendar"></span><em>Calendario</em></button>
-    <button type="button" id="alBtn" title="Movimientos vencidos sin cerrar"><span data-ic="bell"></span><em>Vencidos</em><b class="badge" id="alN" hidden></b></button>
+    <button type="button" id="alBtn" data-view="late" title="Movimientos vencidos sin cerrar"><span data-ic="bell"></span><em>Vencidos</em><b class="badge" id="alN" hidden></b></button>
     <span class="rsep"></span>
     <button type="button" data-upload title="Cargar el Excel del cronograma o de asignación de cuentas"><em>Cargar Excel</em></button>
     <button type="button" data-view="acc" id="accBtn" hidden title="Accesos de usuarios (solo administradores)"><span data-ic="user"></span><em>Accesos</em></button>
@@ -812,6 +845,7 @@ body.ro .okchk{pointer-events:none}
   <button type="button" class="alerta" id="alerta" hidden></button>
   <section class="dash" id="vDash" aria-label="Dashboard de instalaciones"></section>
   <section class="perm" id="vPerm" aria-label="Permisos por cronograma"></section>
+  <section class="late" id="vLate" hidden aria-label="Movimientos vencidos"></section>
   <section class="acc" id="vAcc" hidden aria-label="Accesos de usuarios"></section>
   <section class="seg" id="vSeg" hidden aria-label="Seguimiento a ejecutivos"></section>
   <section class="cal" id="vCal" hidden aria-label="Calendario de instalaciones">
@@ -903,7 +937,7 @@ const fmtT=s=>s?`${fmt(s)} · ${s.slice(11,16)}`:'—';
 const cap1=t=>t?t[0].toUpperCase()+t.slice(1):t;
 const uniq=a=>[...new Set(a.filter(Boolean))];
 
-const P={plus:'<path d="M12 5v14M5 12h14"/>',refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/>',truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 9.38a1 1 0 0 0-.78-.38H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',hand:'<path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
+const P={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/>',truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 9.38a1 1 0 0 0-.78-.38H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',hand:'<path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
 calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
 ok:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
 late:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
@@ -1332,8 +1366,7 @@ function renderAlerts(){const L=lateList(),n=L.length;$('#alN').hidden=!n;$('#al
   const g={};L.forEach(i=>{(g[ejKey(i)]=g[ejKey(i)]||[]).push(i)});const t=ymd(today());
   $('#apop').innerHTML=`<div class="uh al"><span class="av lg">${ic('late',20)}</span><div><b>${n} vencidos sin cerrar</b><small>${isAdm()?'Todas las cadenas, por ejecutivo':'Tus cadenas'}</small></div><button type="button" class="x2" data-x aria-label="Cerrar">${ic('x',16)}</button></div><div class="ul">${n?Object.entries(g).sort((a,b)=>b[1].length-a[1].length).map(([k,a])=>`<small class="ug">${esc(k)} · ${a.length}</small>${a.map(i=>`<button type="button" class="ao s-${st(i)}" data-id="${esc(i.folio)}"><span class="dot"></span><span class="t"><b>${esc(i.plaza)}</b><small>${esc(ST[st(i)][0])} · ${esc(i.cadena)}</small></span><span class="dd">hace ${diff(finOf(i),t)} d</span></button>`).join('')}`).join(''):'<p class="em" style="padding:14px">No hay movimientos vencidos. ¡Todo al día!</p>'}</div>`}
 function openAP(){const p=$('#apop');p.hidden=false;const r=$('#alBtn').getBoundingClientRect();if(innerWidth<=900){p.style.left='8px';p.style.right='8px';p.style.top='auto';p.style.bottom='84px'}else{p.style.left=(r.right+10)+'px';p.style.right='auto';p.style.bottom='auto';p.style.top=Math.max(8,Math.min(r.top,innerHeight-p.offsetHeight-8))+'px'}}
-$('#alBtn').addEventListener('click',e=>{e.stopPropagation();$('#apop').hidden?openAP():($('#apop').hidden=true)});
-$('#alerta').addEventListener('click',e=>{e.stopPropagation();openAP()});
+$('#alerta').addEventListener('click',e=>{e.stopPropagation();setView('late');renderAll()});
 $('#apop').addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('[data-x]'))return $('#apop').hidden=true;const b=e.target.closest('[data-id]');if(b){$('#apop').hidden=true;openPanel(b.dataset.id)}});
 document.addEventListener('click',()=>{if(!$('#apop').hidden)$('#apop').hidden=true});
 /* ---------- Seguimiento a ejecutivos (por semana) ---------- */
@@ -1463,9 +1496,9 @@ async function descargarReporte(){if(!isAdm())return toast('Solo los administrad
 /* ---------- Dashboard ---------- */
 let view='dash',dW=weekStart(ymd(today()));
 function setView(v){view=v;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
-  $('.top').classList.toggle('compact',v!=='cal');$('#vDash').hidden=v!=='dash';$('#vCal').hidden=v!=='cal';$('#vSeg').hidden=v!=='seg';$('#vPerm').hidden=v!=='perm';$('#vAcc').hidden=v!=='acc';$('.bar').classList.toggle('accmode',v==='acc');$('#kpis').hidden=true;
-  $('.bar').classList.toggle('segmode',v==='seg');$('.bar').classList.toggle('permmode',v==='perm');$('#alerta').classList.toggle('hidep',v==='perm'||v==='acc');
-  $('#h1').textContent=v==='dash'?'Dashboard de instalaciones':v==='seg'?'Seguimiento a ejecutivos':v==='perm'?'Permisos por cronograma':v==='acc'?'Accesos de usuarios':'Cronograma de instalaciones';closeMP();$('#dpop').hidden=true}
+  $('.top').classList.toggle('compact',v!=='cal');$('#vDash').hidden=v!=='dash';$('#vCal').hidden=v!=='cal';$('#vSeg').hidden=v!=='seg';$('#vPerm').hidden=v!=='perm';$('#vAcc').hidden=v!=='acc';$('#vLate').hidden=v!=='late';$('.bar').classList.toggle('latemode',v==='late');$('.bar').classList.toggle('accmode',v==='acc');$('#kpis').hidden=true;
+  $('.bar').classList.toggle('segmode',v==='seg');$('.bar').classList.toggle('permmode',v==='perm');$('#alerta').classList.toggle('hidep',v==='perm'||v==='acc'||v==='late');
+  $('#h1').textContent=v==='dash'?'Dashboard de instalaciones':v==='seg'?'Seguimiento a ejecutivos':v==='perm'?'Permisos por cronograma':v==='acc'?'Accesos de usuarios':v==='late'?'Movimientos vencidos':'Cronograma de instalaciones';closeMP();$('#dpop').hidden=true}
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 /* ---------- Permisos por cronograma ---------- */
 const URG=3;
@@ -1595,7 +1628,48 @@ $('#vDash').addEventListener('click',e=>{const dc=e.target.closest('[data-dcr]')
   const it=e.target.closest('.li[data-id]');if(it)openPanel(it.dataset.id)});
 $('#hpills').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){fSt=g.dataset.go;setView('cal');renderAll()}});
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.view==='seg'&&!isAdm())segSel=S.me;setView(b.dataset.view);renderAll()}));
-function renderAll(){renderTeams();renderTop();renderCal();renderAlerts();renderDash();renderSeg();renderPerm();renderAcc()}
+function renderAll(){renderTeams();renderTop();renderCal();renderAlerts();renderDash();renderSeg();renderPerm();renderAcc();renderLate()}
+/* ---------- Vista de vencidos ---------- */
+const LF={q:'',tipo:'',perm:'',edad:'',crono:'',sort:'dias'};
+const daysLate=i=>-diff(ymd(today()),finOf(i));
+const EDAD={a:['1 a 3 días',1,3],b:['4 a 7 días',4,7],c:['8 a 15 días',8,15],d:['Más de 15 días',16,1e9]};
+function renderLate(){const v=$('#vLate');if(!v||v.hidden)return;
+  const base=S.inst.filter(i=>mine(i)&&isLate(i)&&fOk(i)&&(!fEj||kaeOf(i)===(fEj==='__sin'?'Sin asignar':fEj)));
+  const q=nrm(LF.q);
+  const L=base.filter(i=>(!LF.tipo||tipoK(i)===LF.tipo)&&(!LF.perm||pStage(i)===LF.perm)&&(!LF.crono||i.crono===LF.crono)
+    &&(!LF.edad||(daysLate(i)>=EDAD[LF.edad][1]&&daysLate(i)<=EDAD[LF.edad][2]))
+    &&(!q||nrm([i.folio,i.plaza,i.cadena,i.ciudad,i.region,kaeOf(i)].join(' ')).includes(q)));
+  const SO={dias:(a,b)=>daysLate(b)-daysLate(a),fecha:(a,b)=>finOf(a).localeCompare(finOf(b)),kae:(a,b)=>kaeOf(a).localeCompare(kaeOf(b),'es')||daysLate(b)-daysLate(a),pdv:(a,b)=>a.plaza.localeCompare(b.plaza,'es')};
+  L.sort(SO[LF.sort]||SO.dias);
+  const cnt=f=>base.filter(f).length,cronos=uniq(base.map(i=>i.crono)).sort((a,b)=>cronoKey(b).localeCompare(cronoKey(a)));
+  const tile=(key,val,n,t,col,icn)=>`<button type="button" class="lt${LF[key]===val?' on':''}" data-lf="${key}" data-lv="${val}" style="--c:${col}"><span class="d">${ic(icn,18)}</span><b>${n}</b><span>${t}</span></button>`;
+  const chip=(key,val,t)=>`<button type="button" class="lchip${LF[key]===val?' on':''}" data-lf="${key}" data-lv="${val}">${t}</button>`;
+  const ini=n=>String(n).split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  const th=(k,t)=>`<th${k?` data-ls="${k}" class="srt${LF.sort===k?' on':''}"`:''}>${t}${k&&LF.sort===k?' ▾':''}</th>`;
+  const any=LF.q||LF.tipo||LF.perm||LF.edad||LF.crono;
+  v.innerHTML=`<div class="ltiles">${tile('tipo','',base.length,'Vencidos','#E8505B','late')}${['ins','ret','cam'].map(k=>tile('tipo',k,cnt(i=>tipoK(i)===k),TK[k][0],TK[k][1],k==='ret'?'truck':k==='cam'?'refresh':'calendar')).join('')}${tile('edad','d',cnt(i=>daysLate(i)>15),'Más de 15 días','#B42318','clock')}</div>
+  <div class="lcard"><div class="lbar">
+    <label class="lsearch">${ic('search',16)}<input type="search" id="lQ" placeholder="Buscar folio, punto de venta, cadena, ciudad o KAE…" value="${esc(LF.q)}"></label>
+    <div class="lgrp"><span>Tipo</span>${chip('tipo','','Todos')}${chip('tipo','ins','Instalación')}${chip('tipo','ret','Retiro')}${chip('tipo','cam','Cambio')}</div>
+    <label class="lsel"><span>Antigüedad</span><select id="lEdad"><option value="">Todas</option>${Object.entries(EDAD).map(([k,[t]])=>`<option value="${k}"${LF.edad===k?' selected':''}>${t}</option>`).join('')}</select></label>
+    <label class="lsel"><span>Cronograma</span><select id="lCr"><option value="">Todos</option>${cronos.map(f=>`<option value="${esc(f)}"${LF.crono===f?' selected':''}>${esc(cronoLbl(f))}</option>`).join('')}</select></label>
+    ${any?'<button type="button" class="sbtn" id="lClr">Limpiar filtros</button>':''}
+  </div>
+  <div class="lmeta"><b>${L.length}</b> de ${base.length} vencidos${fEj?` · ${esc(fEj==='__sin'?'Sin asignar':fEj)}`:''} · da clic en uno para abrirlo</div>
+  <div class="ltbl"><table><thead><tr>${th('pdv','Punto de venta')}<th>Tipo</th>${th('fecha','Fecha programada')}${th('dias','Vencido')}${th('kae','KAE')}<th>Cronograma</th></tr></thead><tbody>
+  ${L.map(i=>{const k=tipoK(i),ps=pStage(i),sg=(i.permSeg||[]).slice(-1)[0],d=daysLate(i);
+    return `<tr data-id="${esc(i.folio)}"><td><b>${esc(i.plaza)}</b><small>Folio ${esc(i.folio)} · ${esc(i.cadena)} · ${esc(i.ciudad||'—')}</small></td>
+    <td><span class="ltp" style="--c:${TK[k][1]}">${k==='ret'?'Retiro':k==='cam'?'Cambio':'Instalación'}</span></td>
+    <td>${esc(fmtR(i))}</td><td><span class="ld${d>15?' x':d>7?' h':''}">hace ${d} ${d===1?'día':'días'}</span></td>
+    <td><div class="lk"><span class="av">${esc(ini(kaeOf(i)))}</span>${esc(kaeOf(i))}</div></td>
+    <td><small>${esc(cronoLbl(i.crono))}</small></td></tr>`}).join('')||`<tr><td colspan="6"><div class="lempty">${base.length?'Ningún vencido coincide con los filtros.':'¡Sin vencidos! Todo está al día.'}</div></td></tr>`}
+  </tbody></table></div></div>`}
+$('#vLate').addEventListener('click',e=>{const f=e.target.closest('[data-lf]');if(f){const k=f.dataset.lf,val=f.dataset.lv;LF[k]=LF[k]===val&&val?'':val;return renderLate()}
+  const s2=e.target.closest('[data-ls]');if(s2){LF.sort=s2.dataset.ls;return renderLate()}
+  if(e.target.id==='lClr'){Object.assign(LF,{q:'',tipo:'',perm:'',edad:'',crono:''});return renderLate()}
+  const r=e.target.closest('tr[data-id]');if(r)openPanel(r.dataset.id)});
+$('#vLate').addEventListener('input',e=>{if(e.target.id==='lQ'){LF.q=e.target.value;const p=e.target.selectionStart;renderLate();const n=$('#lQ');n.focus();n.setSelectionRange(p,p)}});
+$('#vLate').addEventListener('change',e=>{if(e.target.id==='lEdad'){LF.edad=e.target.value;renderLate()}if(e.target.id==='lCr'){LF.crono=e.target.value;renderLate()}});
 /* ---------- Accesos (solo administradores) ---------- */
 let ACC=null,accBusy=false,accQ='';
 const ROLN={admin:'Administrador',director:'Consulta (solo lectura)',kam:'KAM',kae:'KAE'};
