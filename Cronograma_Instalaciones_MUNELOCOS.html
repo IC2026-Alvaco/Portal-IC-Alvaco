@@ -1150,11 +1150,12 @@ const nrm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLow
 const fOk=(i,skip)=>FK.every(k=>k===skip||!F[k]||nrm(i[k]).includes(nrm(F[k])));
 const isRet=i=>/retiro/i.test(i.tipo);
 const inPer=i=>i.realiza<=mLast(refEnd)&&finOf(i)>=ref;
-const ADMINS=['David Castillo','Julio Chávez'],DIRS=['Liliana Rincón','Jesús Campos','Aldo Gonzalez','Jonathan Fabela'];
+const ADMINS=['David Castillo','Julio Chávez'],DIRS=['Liliana Rincón','Jesús Campos'];
 const rolMe=()=>DB.on&&DB.me?DB.me.rol:ADMINS.some(a=>nrm(a)===nrm(S.me))?'admin':DIRS.some(a=>nrm(a)===nrm(S.me))?'director':'ej';
-const isAdmin=()=>rolMe()==='admin',isDir=()=>rolMe()==='director';
-const isAdm=()=>isAdmin()||isDir(); /* ve todas las cuentas */
-const ROLTXT={admin:'Administrador · ve y edita todo',director:'Consulta · ve todo (solo lectura)',kam:'KAM · ve las cuentas de su equipo',kae:'KAE · ve las cuentas de su equipo',ej:'Ve solo sus cadenas'};
+const isAdmin=()=>rolMe()==='admin',isCoord=()=>rolMe()==='coordinador',isDir=()=>rolMe()==='director'||isCoord(); /* isDir = solo lectura */
+const isAdm=()=>isAdmin()||rolMe()==='director'; /* ve todas las cuentas */
+const COORD={'Aldo Gonzalez':'kae','Jonathan Fabela':'kam'}; /* qué nombre ve cada coordinador en sus equipos */
+const ROLTXT={admin:'Administrador · ve y edita todo',director:'Consulta · ve todo (solo lectura)',coordinador:'Coordinador · ve sus equipos (solo lectura)',kam:'KAM · ve las cuentas de su equipo',kae:'KAE · ve las cuentas de su equipo',ej:'Ve solo sus cadenas'};
 const mine=i=>{if(isAdm()||DB.on)return true;const a=ejOf(i);return !!a&&a.ej.some(x=>nrm(x)===nrm(S.me))};
 const pass=i=>{if(!mine(i))return false;if(!inPer(i))return false;if(fSt&&st(i)!==fSt)return false;if(!fOk(i))return false;
   if(fEj&&kaeOf(i)!==(fEj==='__sin'?'Sin asignar':fEj))return false;
@@ -1163,7 +1164,7 @@ function renderLists(){FK.forEach(k=>{$('#dl-'+k).innerHTML=uniq(S.inst.filter(i
 function renderFilters(){
   renderLists();
   $('#fEj').innerHTML='<option value="">Todos los KAE</option>'+KAES().map(p=>`<option${p===fEj?' selected':''}>${esc(p)}</option>`).join('')+`<option value="__sin"${fEj==='__sin'?' selected':''}>Sin asignar</option>`;
-  $('#fEj').hidden=!isAdm();$('#repBtn').hidden=!isAdm();if(!isAdm())fEj='';
+  $('#fEj').hidden=!(isAdm()||isCoord());$('#repBtn').hidden=!isAdm();if(!isAdm())fEj='';
   document.body.classList.toggle('ro',isDir());$('[data-upload]').hidden=!isAdmin()&&(DB.on||isDir());$('#accBtn').hidden=!isAdmin();if(view==='acc'&&!isAdmin())setView('dash');
   const iniN=n=>String(n).split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
   $('#uAv').textContent=iniN(S.me);$('#uName').textContent=S.me.split(' ')[0];
@@ -1430,12 +1431,12 @@ $('#vSeg').addEventListener('click',e=>{const w=e.target.closest('[data-w]');if(
   const sp=e.target.closest('[data-sp]');if(sp){segSel=segSel===sp.dataset.sp?'':sp.dataset.sp;return renderSeg()}
   const it=e.target.closest('[data-id]');if(it)openPanel(it.dataset.id)});
 /* ---------- Equipos en el encabezado ---------- */
-function renderTeams(){const T=TEAMS().filter(t=>!/^(pendiente|vacante)$/i.test(t.kae)&&(isAdm()||t.ej.some(x=>nrm(x)===nrm(S.me))||(DB.on&&S.inst.some(i=>kaeOf(i)===t.kae))));
-  $('#hpills').innerHTML=`<span class="tlbl">${isAdm()?'Equipos':'Tu equipo'}</span>`+T.map(t=>{const a=S.inst.filter(i=>mine(i)&&kaeOf(i)===t.kae),ok=a.filter(i=>i.permiso).length,p=a.length?Math.round(ok/a.length*100):0,sel=fEj&&t.ej.includes(fEj);
+function renderTeams(){const T=TEAMS().filter(t=>!/^(pendiente|vacante)$/i.test(t.kae)&&(isAdm()||isCoord()||t.ej.some(x=>nrm(x)===nrm(S.me))||(DB.on&&S.inst.some(i=>kaeOf(i)===t.kae))));
+  $('#hpills').innerHTML=`<span class="tlbl">${isAdm()?'Equipos':isCoord()?'Tus equipos':'Tu equipo'}</span>`+T.map(t=>{const a=S.inst.filter(i=>mine(i)&&kaeOf(i)===t.kae),ok=a.filter(i=>i.permiso).length,p=a.length?Math.round(ok/a.length*100):0,sel=fEj&&t.ej.includes(fEj);
     const same=t.kam===t.kae;
     return `<button type="button" class="tm${fEj===t.kae?' on':''}" data-tm="${esc(t.kae)}" title="${esc([...t.regs].join(', '))}">
-      <span class="tn">${!isAdm()?`<span><em>KAE</em><b>${esc(t.kae)}</b></span>`:same?`<span><em>KAM y KAE</em><b>${esc(t.kae)}</b></span>`:`<span><em>KAM</em><b>${esc(t.kam)}</b></span><span><em>KAE</em><b>${esc(t.kae)}</b></span>`}</span>
-      ${isAdm()?`<span class="ts"><span><b>${t.cad}</b>${t.cad===1?'cuenta':'cuentas'}</span><span><b>${a.length}</b>${a.length===1?'solicitud':'solicitudes'}</span><span><b>${p}%</b>permisos</span></span>`:''}</button>`}).join('')}
+      <span class="tn">${isCoord()?(COORD[S.me]==='kam'?`<span><em>${same?'KAM y KAE':'KAM'}</em><b>${esc(t.kam)}</b></span>`:`<span><em>KAE</em><b>${esc(t.kae)}</b></span>`):!isAdm()?`<span><em>KAE</em><b>${esc(t.kae)}</b></span>`:same?`<span><em>KAM y KAE</em><b>${esc(t.kae)}</b></span>`:`<span><em>KAM</em><b>${esc(t.kam)}</b></span><span><em>KAE</em><b>${esc(t.kae)}</b></span>`}</span>
+      ${isAdm()||isCoord()?`<span class="ts"><span><b>${t.cad}</b>${t.cad===1?'cuenta':'cuentas'}</span><span><b>${a.length}</b>${a.length===1?'solicitud':'solicitudes'}</span><span><b>${p}%</b>permisos</span></span>`:''}</button>`}).join('')}
 $('#repBtn').addEventListener('click',descargarReporte);
 $('#hpills').addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(!b||!isAdm())return;fEj=fEj===b.dataset.tm?'':b.dataset.tm;renderFilters();renderAll()});
 /* ---------- Reporte en Excel con formato MUÑELOCOS (solo administradores) ---------- */
@@ -1701,7 +1702,7 @@ $('#vLate').addEventListener('input',e=>{if(e.target.id==='lQ'){LF.q=e.target.va
 $('#vLate').addEventListener('change',e=>{if(e.target.id==='lEdad'){LF.edad=e.target.value;renderLate()}if(e.target.id==='lCr'){LF.crono=e.target.value;renderLate()}});
 /* ---------- Accesos (solo administradores) ---------- */
 let ACC=null,accBusy=false,accQ='';
-const ROLN={admin:'Administrador',director:'Consulta (solo lectura)',kam:'KAM',kae:'KAE'};
+const ROLN={admin:'Administrador',director:'Consulta (solo lectura)',coordinador:'Coordinador (solo lectura)',kam:'KAM',kae:'KAE'};
 async function loadAcc(){accBusy=true;try{const r=await DB.cli.rpc('accesos_usuarios');ACC=r.error?{err:r.error.message}:r.data}finally{accBusy=false}renderAcc()}
 function renderAcc(){const v=$('#vAcc');if(!v||v.hidden)return;
   const card=t=>`<div class="acard"><p class="em">${t}</p></div>`;
