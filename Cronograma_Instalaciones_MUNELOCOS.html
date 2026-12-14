@@ -810,6 +810,13 @@ body{background:radial-gradient(1200px 600px at 100% 0,#E2DCF8 0,transparent 60%
 .dcr.on{box-shadow:0 8px 18px -8px rgba(30,42,90,.6)}
 .alerta{box-shadow:0 1px 2px rgba(155,28,28,.08),0 8px 18px -10px rgba(155,28,28,.35)}
 .fs input,.bar select{border-color:#D3DAE8;background:#F5F7FC}
+
+/* Por región: todas las regiones visibles */
+.c-reg .hbs{flex:1 0 auto;overflow:visible;min-height:auto}
+.hb{flex:none}
+.hbs.tight{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;row-gap:8px;align-content:start}
+.hbs.tight .hb{grid-template-columns:minmax(70px,120px) 1fr 28px;gap:8px;min-height:24px}
+@media(max-width:700px){.hbs.tight{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1631,7 +1638,8 @@ function renderDash(){
   fitDash();
 }
 function fitDash(){const d=$('#vDash');if(d.hidden)return;if(innerWidth<=900){d.style.height='';return}const top=d.getBoundingClientRect().top+scrollY;d.style.height=Math.max(420,innerHeight-top-14)+'px';
-  d.querySelectorAll('.hbs').forEach(h=>{h.querySelectorAll('.more2').forEach(x=>x.remove());const rows=[...h.querySelectorAll('.hb')];rows.forEach(r=>r.hidden=false);if(innerWidth<=1200)return;const H=h.clientHeight,bot=r=>r.offsetTop+r.offsetHeight;if(!rows.some(r=>bot(r)>H))return;let hid=0;rows.forEach(r=>{if(bot(r)>H-30){r.hidden=true;hid++}});h.insertAdjacentHTML('beforeend',`<span class="more2">+${hid} más</span>`)})}
+  d.querySelectorAll('.hbs').forEach(h=>{h.querySelectorAll('.more2').forEach(x=>x.remove());const rows=[...h.querySelectorAll('.hb')];rows.forEach(r=>r.hidden=false);h.classList.toggle('tight',rows.length>4)});
+  d.querySelectorAll('.hbs').forEach(h=>{const extra=h.scrollHeight-h.clientHeight;if(extra>1&&d.style.height)d.style.height=(parseFloat(d.style.height)+extra+6)+'px'})}
 addEventListener('resize',fitDash);
 if(document.fonts)document.fonts.ready.then(()=>setTimeout(fitDash,50));addEventListener('load',()=>setTimeout(fitDash,50));
 $('#vDash').addEventListener('click',e=>{const dc=e.target.closest('[data-dcr]');if(dc){e.stopPropagation();dCr=dc.dataset.dcr;return renderDash()}if(e.target.closest('[data-al]')){e.stopPropagation();return openAP()}const g=e.target.closest('[data-go]');if(g){fSt=g.dataset.go;setView('cal');return renderAll()}
