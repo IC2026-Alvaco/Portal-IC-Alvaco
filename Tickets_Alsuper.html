@@ -471,6 +471,9 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .summary dt{color:var(--text2);font-size:14px}
 .summary dd{margin:0;font-weight:700;color:var(--head)}
 
+.txt.flash{animation:flashIn .6s ease}
+@keyframes flashIn{0%{background:color-mix(in srgb,var(--purple) 18%,var(--surface))}100%{background:var(--surface)}}
+
 /* Detalle de ticket */
 .det{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
 .det-head{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
@@ -2236,7 +2239,13 @@ const App = (() => {
       case 'pickStore': pickStore(el.dataset.s); break;
       case 'scope': if (S.wiz.scope !== el.dataset.v) { S.wiz.scope = el.dataset.v; S.wiz.category = ''; S.wiz.eq = null; } if (S.wiz.scope === 'local') { S.wiz.step = 3; } rerenderWiz(); break;
       case 'pickEq': S.wiz.eq = el.dataset.v; if (el.dataset.v !== 'otro') { S.wiz.step = 3; S.wiz.dir = 1; } rerenderWiz(); break;
-      case 'pickCat': S.wiz.category = el.dataset.v; $$('.cat').forEach(c => c.classList.toggle('on', c === el)); $('#wTitle').placeholder = el.dataset.v; updNext(); break;
+      case 'pickCat': {
+        const w = S.wiz, prev = w.category;
+        w.category = el.dataset.v; $$('.cat').forEach(c => c.classList.toggle('on', c === el));
+        /* El título se llena solo con la falla elegida, salvo que la persona ya haya escrito uno propio */
+        if (!w.title.trim() || w.title === prev) { w.title = el.dataset.v; const ti = $('#wTitle'); ti.value = w.title; ti.classList.remove('flash'); void ti.offsetWidth; ti.classList.add('flash'); }
+        updNext();
+      } break;
       case 'pickPrio': S.wiz.priority = el.dataset.v; $$('.pp').forEach(c => c.classList.toggle('on', c === el)); break;
       case 'rmPhoto': { const arr = el.dataset.k === 'wiz' ? S.wiz.photos : S.compose[S.route.id].photos; arr.splice(+el.dataset.i, 1); if (el.dataset.k === 'wiz') $('#thumbs').innerHTML = thumbs(arr, 'wiz'); else render({calm: true}); } break;
       case 'closeModal': closeModal(); if (el.dataset.then === 'open') nav('detalle', el.dataset.id); if (el.dataset.then === 'nuevo') { S.wiz = newWiz(); nav('nuevo'); } break;
