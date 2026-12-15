@@ -838,7 +838,7 @@ const SP = (() => {
     on, fromLocal, get cfg() { return cfg; },
     setLocal(o) { try { localStorage.setItem('alsuperConfig', JSON.stringify(o)); } catch (e) {} cfg = Object.assign({}, CONFIG, Object.fromEntries(Object.entries(o).filter(([, v]) => v))); },
     clearLocal() { try { localStorage.removeItem('alsuperConfig'); } catch (e) {} cfg = Object.assign({}, CONFIG); },
-    guardar: (nombre, base64) => post(cfg.FLUJO_GUARDAR, {nombre, contenido: base64}),
+    guardar: (nombre, base64, carpeta) => post(cfg.FLUJO_GUARDAR, {nombre, carpeta: carpeta || '', contenido: base64}),
     guardarTicket(t) { return this.guardar(t.folio + '.json', b64enc(JSON.stringify(t))); },
     async leerTicket(folio) { const r = await post(cfg.FLUJO_LEER, {nombre: folio + '.json'}); const t = asTicket(await r.text()); if (!t) throw new Error('No se pudo leer ' + folio); return t; },
     async listar(urlOverride) {
@@ -1738,8 +1738,8 @@ const App = (() => {
         for (let i = 0; i < w.photos.length; i++) {
           $('#upMsg').textContent = `Subiendo foto ${i + 1} de ${w.photos.length}…`;
           $('#upBar').style.width = Math.round((i + .5) / (w.photos.length + 1) * 100) + '%';
-          const name = `${t.folio}_${String(i + 1).padStart(2, '0')}.jpg`;
-          await SP.guardar(name, w.photos[i].split(',')[1]); SP.remember(name, w.photos[i]); names.push(name);
+          const file = `${t.folio}_${String(i + 1).padStart(2, '0')}.jpg`, name = `${t.folio}/${file}`;
+          await SP.guardar(file, w.photos[i].split(',')[1], t.folio); SP.remember(name, w.photos[i]); names.push(name);
         }
         t.photos = names; $('#upMsg').textContent = 'Guardando el reporte…'; $('#upBar').style.width = '92%';
         await SP.guardarTicket(t);
@@ -1903,8 +1903,8 @@ const App = (() => {
         const names = [];
         for (const p of ev.photos) {
           if (!p.startsWith('data:')) { names.push(p); continue; }
-          const name = `${folio}_${String(++n).padStart(2, '0')}.jpg`;
-          await SP.guardar(name, p.split(',')[1]); SP.remember(name, p); names.push(name);
+          const file = `${folio}_${String(++n).padStart(2, '0')}.jpg`, name = `${folio}/${file}`;
+          await SP.guardar(file, p.split(',')[1], folio); SP.remember(name, p); names.push(name);
         }
         ev.photos = names;
       }
@@ -2153,17 +2153,18 @@ const App = (() => {
         <p class="help"><b>Para que todos lo usen</b> (incluido Alsuper): abre el archivo HTML con el Bloc de notas, busca <code>CONFIGURACIÓN SHAREPOINT</code> y pega las 3 URL entre las comillas. Guarda y comparte ese archivo.</p></div>
       <div class="card lila rv" style="--i:1"><h3>${ic('book')}Cómo queda la carpeta</h3>
         <div class="code" style="display:block"><code>AlSuper/
-  ALS-0001.json   ← datos del ticket
-  ALS-0001_01.jpg ← foto 1
-  ALS-0001_02.jpg ← foto 2</code></div>
-        <ul class="dots p" style="margin-top:10px"><li>Cada ticket es un archivo <b>FOLIO.json</b>; se actualiza con cada comentario o cambio de estatus.</li><li>Las fotos se llaman <b>FOLIO_01.jpg</b>, <b>FOLIO_02.jpg</b>…</li><li>Los flujos corren con tu cuenta: nadie de Alsuper necesita cuenta de Microsoft.</li><li>Requiere licencia Premium de Power Automate solo para quien es dueño de los flujos.</li></ul></div>
+  ALS-0001.json        ← datos del ticket
+  ALS-0001/            ← carpeta del folio
+     ALS-0001_01.jpg   ← foto 1
+     ALS-0001_02.jpg   ← foto 2</code></div>
+        <ul class="dots p" style="margin-top:10px"><li>Cada ticket es un archivo <b>FOLIO.json</b>; se actualiza con cada comentario o cambio de estatus.</li><li>Las fotos van dentro de la carpeta del folio: <b>FOLIO/FOLIO_01.jpg</b>, <b>FOLIO_02.jpg</b>…</li><li>Los flujos corren con tu cuenta: nadie de Alsuper necesita cuenta de Microsoft.</li><li>Requiere licencia Premium de Power Automate solo para quien es dueño de los flujos.</li></ul></div>
     </div>
     <div class="card white rv" style="margin-top:18px;--i:2"><h3>${ic('folder')}Paso 0 · La carpeta</h3>
       ${gstep(1, 'Crea la carpeta AlSuper', 'En el sitio de SharePoint que elijas, entra a <b>Documentos</b> y crea la carpeta <b>AlSuper</b>. Fíjate en la dirección del navegador: si la biblioteca aparece como <code>Shared%20Documents</code> usa <code>Shared Documents</code> en las rutas de abajo; si aparece <code>Documentos%20compartidos</code>, usa <code>Documentos compartidos</code>.')}</div>
     <div class="card white stripe rv" style="margin-top:18px;--i:3"><h3>${ic('download')}Flujo 1 · Tickets Alsuper · Guardar archivo</h3>
       ${gstep(1, 'Disparador', trig)}
       ${gstep(2, 'Redactar', 'Agrega la acción <b>Redactar</b> (Compose) y en Entradas pega la expresión:' + code("json(triggerBody())"))}
-      ${gstep(3, 'SharePoint · Crear archivo', 'Dirección del sitio: <b>Control Locales</b> · Ruta de la carpeta: con el ícono de carpeta elige <b>Documentos compartidos › Inteligencia Comercial › AlSuper</b>.<br>Nombre de archivo:' + code("outputs('Redactar')?['nombre']") + 'Contenido del archivo:' + code("base64ToBinary(outputs('Redactar')?['contenido'])") + '<span class="help">Si ya existe un archivo con ese nombre, SharePoint lo reemplaza con una nueva versión (así se actualiza el .json del ticket).</span>')}
+      ${gstep(3, 'SharePoint · Crear archivo', 'Dirección del sitio: <b>Control Locales</b> · Ruta de la carpeta, con <b>fx</b> (crea la carpeta del folio sola):' + code("concat('/Documentos compartidos/Inteligencia Comercial/AlSuper/', outputs('Redactar')?['carpeta'])") + 'Nombre de archivo:' + code("outputs('Redactar')?['nombre']") + 'Contenido del archivo:' + code("base64ToBinary(outputs('Redactar')?['contenido'])") + '<span class="help">Si ya existe un archivo con ese nombre, SharePoint lo reemplaza con una nueva versión (así se actualiza el .json del ticket).</span>')}
       ${gstep(4, 'Respuesta', resp('<code>{"ok": true}</code>'))}
       ${gstep(5, 'Guarda y copia la URL', 'Al guardar, el disparador muestra la <b>URL HTTP</b>. Cópiala en el campo “Guardar archivo” de arriba.')}</div>
     <div class="card white stripe rv" style="margin-top:18px;--ac:var(--purple);--i:4"><h3>${ic('eye')}Flujo 2 · Tickets Alsuper · Leer archivo</h3>
