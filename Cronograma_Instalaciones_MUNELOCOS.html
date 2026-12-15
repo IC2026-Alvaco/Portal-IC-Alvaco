@@ -1674,7 +1674,7 @@ $('#cfm').addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(
   $('#cfm').hidden=true;if(b.dataset.cf==='si'&&cfmFn){const f=cfmFn;cfmFn=null;f()}else toast('No se guardó. Puedes seguir editando.')});
 /* ---------- Avisos de vencidos ---------- */
 function renderAlerts(){const L=lateList(),n=L.length;$('#alN').hidden=!n;$('#alN').textContent=n;
-  const b=$('#alerta');b.hidden=!n;if(n){const sc='',A=sc?L.filter(i=>i.crono===sc):L,W=k=>A.filter(i=>!k||tipoK(i)===k).reduce((m,i)=>m+wgt(i),0),tot=W('');
+  const b=$('#alerta');b.hidden=!n;if(n){const sc=view==='dash'?(dCr===null?(CRONOS(S.inst.filter(i=>mine(i)))[0]||''):dCr):'',A=sc?L.filter(i=>i.crono===sc):L,W=k=>A.filter(i=>!k||tipoK(i)===k).reduce((m,i)=>m+wgt(i),0),tot=W('');
     b.innerHTML=`${ic('late',18)}<span><b>${tot}</b> ${tot===1?'movimiento vencido':'movimientos vencidos'} sin cerrar <em class="alw">${sc?esc(cronoLbl(sc)):'todos los cronogramas'}${isAdm()?'':' · tus cadenas'}</em></span>
     <span class="alk">${['ins','ret','cam'].map(k=>`<span style="--c:${TK[k][1]}"><i></i><b>${W(k)}</b>${k==='ins'?'Instalación':k==='ret'?'Retiro':'Cambio'}</span>`).join('')}</span><u>Ver cuáles</u>`;b.dataset.cr=sc}
   const g={};L.forEach(i=>{(g[ejKey(i)]=g[ejKey(i)]||[]).push(i)});const t=ymd(today());
