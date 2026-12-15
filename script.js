@@ -1,8 +1,11 @@
 /* ============================================================
    PORTAL DE DASHBOARDS — ALVACO · INTELIGENCIA COMERCIAL
    script.js · Lógica y configuración
-   v3.8 · nov 2026
+   v3.10 · dic 2026
    ------------------------------------------------------------
+   Novedades v3.10
+   · "Tickets Alsuper" (incidencias de equipos en tiendas Alsuper)
+     dentro del área IC · atajo ?abrir=alsuper
    Novedades v3.8
    · "Tickets IC" ahora es la app web de GitHub + Supabase,
      dentro del área IC · atajo ?abrir=tickets
@@ -44,7 +47,7 @@
    está en pantalla y el error se muestra a la vista en lugar de
    dejar la página en blanco. No toca nada de la lógica.
    ============================================================ */
-const PORTAL_VERSION = 'v3.9.2';
+const PORTAL_VERSION = 'v3.10';
 (function arranqueSeguro(){
   console.log('%cPortal IC ALVACO ' + PORTAL_VERSION, 'color:#17A2A6;font-weight:bold');
 
@@ -233,6 +236,25 @@ const DASHBOARDS = [
     imagen: "img/oso_constructor_transparente.png",
     embed: "https://ic2026-alvaco.github.io/Solicitud-de-Tickets-Comercializaci-n-/",
     url:   "https://ic2026-alvaco.github.io/Solicitud-de-Tickets-Comercializaci-n-/"
+  },
+  {
+    /* ══════════ EXCLUSIVO IC · Tickets Alsuper ══════════
+       Sistema de incidencias de equipos Muñelocos en tiendas
+       Alsuper (fotos y datos en SharePoint vía Power Automate).
+       Tiene su propio login. Alsuper entra directo con la liga
+       del archivo, sin pasar por el portal.
+       Tickets_Alsuper.html debe estar en la MISMA carpeta del
+       portal (junto a index.html).                            */
+    nombre: "Tickets Alsuper",
+    descripcion: "Reportes de fallas de equipos en tiendas Alsuper: seguimiento, chat, fotos y tiempos de respuesta.",
+    categoria: "Herramientas IC",
+    color: "red",
+    tipo: "web",
+    soloIC: true,    /* ← EXCLUSIVO EQUIPO IC: solo dentro del área IC */
+    pestana: true,   /* ← se abre en pestaña nueva, a pantalla completa */
+    imagen: "img/oso otto real.png",
+    embed: "Tickets_Alsuper.html",
+    url:   "Tickets_Alsuper.html"
   },
   {
     nombre: "Tiendas Neto",
@@ -1601,7 +1623,7 @@ if (esUsuarioPortal()){
 }
 
 /* Apertura automática por URL: ?abrir=<nombre>
-   Atajos: ?abrir=tickets · ?abrir=kpis · ?abrir=renta ·
+   Atajos: ?abrir=tickets · ?abrir=alsuper · ?abrir=kpis · ?abrir=renta ·
    ?abrir=inventario (los dos últimos requieren sesión IC).
    También acepta el nombre normalizado, p. ej.
    ?abrir=ingresos-diarios.                                  */
@@ -1614,6 +1636,7 @@ if (esUsuarioPortal()){
     .replace(/\s+/g, '-');
   const ALIAS = {
     'tickets':    'Tickets IC',
+    'alsuper':    'Tickets Alsuper',
     'kpis':       ACCESO_KPIS_NOMBRE,
     'renta':      'Análisis de Renta',
     'inventario': 'Reporte Inventario',
