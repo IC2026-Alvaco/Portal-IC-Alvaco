@@ -399,11 +399,12 @@ const IC_EMAILS = [
 const IC_PASS_HASH = "8bf7c3aa8c97f0782bf9fcb452bbe72627620a6945385fc08f7442b22f21e292";
 
 /* Contraseñas personales permanentes del área IC (opcional) */
+/* Contraseñas personales permanentes del área IC (opcional) */
 const IC_PASS_USUARIOS = {
   /* "correo@alvaco.com.mx": "hash-de-64-caracteres", */
   "julio.chavez@alvaco.com.mx": "ee9383f477932f42dec5d75ca3010b469bf645acb52472eb2137b9d26e29e710",
+  "marco.garcia@alvaco.com.mx": "1318df54ce3de5f83ffb8033bc5e9d7e2eb869e68ae9364e3adcd92806114f16",
 };
-
 /* ---------- 3) FOTOS DE PERFIL ----------
    Guarda las fotos en  img/perfiles/  con el nombre de usuario
    del correo, p. ej.  img/perfiles/david.castillo.png
