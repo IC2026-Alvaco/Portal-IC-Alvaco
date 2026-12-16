@@ -804,23 +804,31 @@ img.sp-err{background:var(--red-bg);outline:1px dashed var(--red-b)}
    ★★★ CONFIGURACIÓN SHAREPOINT / ONEDRIVE ★★★
    Pega aquí las 3 direcciones (URL) de tus flujos de Power Automate.
    Mientras estén vacías, el sistema funciona en MODO DEMO (datos de prueba en este navegador).
+   Pueden ir tal cual (https://…) u ocultas (empiezan con ~). Para obtenerlas ocultas abre
+   Tickets_Alsuper.html?config=1 con un usuario de ALVACO y usa "Código para pegar en el archivo".
    ========================================================= */
 const CONFIG = {
-  FLUJO_GUARDAR: '',   // URL del flujo "Tickets Alsuper · Guardar archivo"
-  FLUJO_LEER:    '',   // URL del flujo "Tickets Alsuper · Leer archivo"
-  FLUJO_LISTAR:  ''    // URL del flujo "Tickets Alsuper · Listar tickets"
+  FLUJO_GUARDAR: '~=cnYGN0ctk3VJZET2MjWQJzd4oWe0VzTlBVOG92TqVTZ3M1ZxBXLxMjN3sUPnl2cmAjLx0jdzZib1JnRyUCbhVnbh1mRyUycyV2Znlmc0ZkMl0DczZSM942bpNnclZXLpBXY/U2avZnbp9ycoRXYw9CbhVnbh12LzJXZndWayR3LykTOwIDNjFDN2cDN0EWZiJjYmRjZldjN1MTMhNmN5E2Lzd3bsZ2ay92dvIjMvU3YvQ3YlJXak9ycu9Wa0FWbvRXdh9SZ0FWbvRXdhJXZ39GcvMDN0oTbvNmLtJ3bmRXYsBncld3bw5SawFmL05WZt52bylmduVmL3EmL0cjYmNzMmN2NilDO5kDMxADNlFmYhdjNzIWZzITO0xWdhZWZk9yL6MHc0RHa',
+  FLUJO_LEER:    '~=UVaEJWZopVb3hEeVZ2TG1EWRFnRkR1QtYUZaNkMjhmMIRmYyUXSzRWZIFWPnl2cmAjLx0jdzZib1JnRyUCbhVnbh1mRyUycyV2Znlmc0ZkMl0DczZSM942bpNnclZXLpBXY/U2avZnbp9ycoRXYw9CbhVnbh12LzJXZndWayR3LmZDM1YzMxIWMkljY4YGN5kTY2QzM2UzYllzMmFjZhVzLzd3bsZ2ay92dvITMvU3YvQ3YlJXak9ycu9Wa0FWbvRXdh9SZ0FWbvRXdhJXZ39GcvMDN0oTbvNmLtJ3bmRXYsBncld3bw5SawFmL05WZt52bylmduVmL3EmL0cjYmNzMmN2NilDO5kDMxADNlFmYhdjNzIWZzITO0xWdhZWZk9yL6MHc0RHa',
+  FLUJO_LISTAR:  '~=ATMRR0RMJHe1clRhlnaat0d1lkSHFHTxxEe0c1dQ92NwQ1UkNjcy10YUJTPnl2cmAjLx0jdzZib1JnRyUCbhVnbh1mRyUycyV2Znlmc0ZkMl0DczZSM942bpNnclZXLpBXY/U2avZnbp9ycoRXYw9CbhVnbh12LzJXZndWayR3L3YWYzczYjJTM4QWYhZTM4kjMmRTOlhjZjVmN5YGO3E2Lzd3bsZ2ay92dvEjMvU3YvQ3YlJXak9ycu9Wa0FWbvRXdh9SZ0FWbvRXdhJXZ39GcvMDN0oTbvNmLtJ3bmRXYsBncld3bw5SawFmL05WZt52bylmduVmL3EmL0cjYmNzMmN2NilDO5kDMxADNlFmYhdjNzIWZzITO0xWdhZWZk9yL6MHc0RHa'
 };
 /* ========================================================= */
 
 /* Capa de conexión con los flujos (puente HTML ↔ Power Automate ↔ SharePoint) */
 const SP = (() => {
+  /* Las URL pueden ir ocultas (empiezan con ~): así no se leen a simple vista en el código */
+  const unhide = v => { try { return v && v[0] === '~' ? atob(v.slice(1).split('').reverse().join('')) : v; } catch (e) { return ''; } };
+  Object.keys(CONFIG).forEach(k => { CONFIG[k] = unhide(CONFIG[k]); });
   let cfg = Object.assign({}, CONFIG);
-  try { const o = JSON.parse(localStorage.getItem('alsuperConfig') || '{}'); Object.keys(CONFIG).forEach(k => { if (o[k]) cfg[k] = o[k]; }); } catch (e) {}
+  /* Si el archivo ya trae las URL, mandan esas en TODOS los navegadores.
+     La configuración guardada en un navegador solo se usa cuando el archivo viene vacío (pruebas). */
+  const fileHasCfg = Object.keys(CONFIG).every(k => CONFIG[k]);
+  if (!fileHasCfg) { try { const o = JSON.parse(localStorage.getItem('alsuperConfig') || '{}'); Object.keys(CONFIG).forEach(k => { if (o[k]) cfg[k] = o[k]; }); } catch (e) {} }
   const cache = new Map();
   const b64enc = s => btoa(unescape(encodeURIComponent(s)));
   const b64dec = b => decodeURIComponent(escape(atob(b)));
   const on = () => !!(cfg.FLUJO_GUARDAR && cfg.FLUJO_LEER && cfg.FLUJO_LISTAR);
-  const fromLocal = () => { try { const o = JSON.parse(localStorage.getItem('alsuperConfig') || '{}'); return Object.keys(o).some(k => o[k]); } catch (e) { return false; } };
+  const fromLocal = () => { if (fileHasCfg) return false; try { const o = JSON.parse(localStorage.getItem('alsuperConfig') || '{}'); return Object.keys(o).some(k => o[k]); } catch (e) { return false; } };
 
   async function post(url, obj) {
     let r;
@@ -863,6 +871,7 @@ const SP = (() => {
       p.catch(() => cache.delete(nombre));
       cache.set(nombre, p); return p;
     },
+    hide: v => v ? '~' + btoa(v).split('').reverse().join('') : '',
     remember(nombre, dataUrl) { cache.set(nombre, Promise.resolve(dataUrl)); }
   };
 })();
@@ -1399,11 +1408,15 @@ const App = (() => {
   /* ---------- Estructura: menú lateral, barra superior y pie ---------- */
   const NAV = {
     cliente: [['inicio', 'home', 'Inicio'], ['nuevo', 'plus', 'Nuevo reporte'], ['reportes', 'list', 'Mis reportes'], ['guia', 'book', 'Guía y tiempos']],
-    soporte: [['dashboard', 'dash', 'Dashboard'], ['bandeja', 'inbox', 'Bandeja de tickets'], ['guia', 'book', 'Guía y tiempos'], ['conexion', 'swap', 'Conexión SharePoint']]
+    soporte: [['dashboard', 'dash', 'Dashboard'], ['bandeja', 'inbox', 'Bandeja de tickets'], ['guia', 'book', 'Guía y tiempos']]
   };
   const TITLES = {inicio: 'Inicio', nuevo: 'Nuevo reporte', reportes: 'Mis reportes', bandeja: 'Bandeja de tickets', dashboard: 'Dashboard', guia: 'Guía y tiempos', detalle: 'Seguimiento', conexion: 'Conexión SharePoint'};
+  /* La página de conexión solo aparece con ?config=1 (y solo para ALVACO) */
+  const CONFIG_MODE = /[?&]config=1\b/.test(location.search);
   function shell() {
     const u = S.me, cli = isCli();
+    NAV.soporte = NAV.soporte.filter(x => x[0] !== 'conexion');
+    if (CONFIG_MODE && !cli) NAV.soporte.push(['conexion', 'swap', 'Conexión SharePoint']);
     $('#app').innerHTML = `
     <aside class="side" id="side">
       <div class="brand"><div class="brand-mark"><img src="${IMG.otto_t1}" alt=""></div><div><b>TICKETS</b><small>ALVACO · Muñelocos</small></div></div>
@@ -1446,6 +1459,7 @@ const App = (() => {
     c.classList.toggle('calm', !!opt.calm);
     const P = {inicio: pInicio, nuevo: pNuevo, reportes: pLista, bandeja: pLista, detalle: pDetalle, dashboard: pDash, guia: pGuia, conexion: pConexion};
     if (SP.on() && !S.synced && !S.syncErr && !['nuevo', 'guia', 'conexion'].includes(S.route.page)) { c.innerHTML = skeleton(); markNav(); return; }
+    if (S.route.page === 'conexion' && (isCli() || !CONFIG_MODE)) S.route.page = isCli() ? 'inicio' : 'dashboard';
     c.innerHTML = syncBanner() + (P[S.route.page] || pInicio)();
     markNav(); after(opt);
     if (focused && $('#composer')) { const x = $('#composer'); x.focus(); x.setSelectionRange(x.value.length, x.value.length); }
@@ -2153,7 +2167,9 @@ const App = (() => {
         <label class="lbl" for="cfgX" style="margin-top:12px">URL flujo 3 · Listar tickets</label><input id="cfgX" class="txt" style="width:100%" value="${esc(c.FLUJO_LISTAR)}" placeholder="https://…">
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn ghost" data-a="cfgTest">${ic('refresh', 'sm')}Probar conexión</button><button class="btn pri" data-a="cfgSave">${ic('check', 'sm')}Usar en este navegador</button>${SP.fromLocal() ? `<button class="btn ghost" data-a="cfgClear">${ic('x', 'sm')}Quitar</button>` : ''}</div>
         <div id="cfgOut" style="margin-top:12px"></div>
-        <p class="help"><b>Para que todos lo usen</b> (incluido Alsuper): abre el archivo HTML con el Bloc de notas, busca <code>CONFIGURACIÓN SHAREPOINT</code> y pega las 3 URL entre las comillas. Guarda y comparte ese archivo.</p></div>
+        <p class="help"><b>Para que todos lo usen</b> (incluido Alsuper): presiona <b>Generar código</b>, cópialo y en GitHub (lápiz ✏️) reemplaza el bloque <code>const CONFIG = { … };</code> del archivo. Las URL quedan ocultas y esta página deja de verse en el menú.</p>
+        <button class="btn grad" data-a="cfgCode">${ic('lock', 'sm')}Generar código para pegar en el archivo</button>
+        <div id="cfgCodeOut"></div></div>
       <div class="card lila rv" style="--i:1"><h3>${ic('book')}Cómo queda la carpeta</h3>
         <div class="code" style="display:block"><code>AlSuper/
   ALS-0001.json        ← datos del ticket
@@ -2257,6 +2273,12 @@ const App = (() => {
       case 'retrySync': closeMenu(); S.syncErr = null; render(); sync(true); break;
       case 'copy': navigator.clipboard.writeText(el.dataset.v).then(() => toast('Copiado', 'ok'), () => toast('No se pudo copiar; selecciónalo y copia con Ctrl+C.', 'warn')); break;
       case 'cfgTest': cfgTest(); break;
+      case 'cfgCode': {
+        const o = cfgRead();
+        if (!o.FLUJO_GUARDAR || !o.FLUJO_LEER || !o.FLUJO_LISTAR) { toast('Pega las 3 direcciones.', 'warn'); break; }
+        const txt = `const CONFIG = {\n  FLUJO_GUARDAR: '${SP.hide(o.FLUJO_GUARDAR)}',\n  FLUJO_LEER:    '${SP.hide(o.FLUJO_LEER)}',\n  FLUJO_LISTAR:  '${SP.hide(o.FLUJO_LISTAR)}'\n};`;
+        $('#cfgCodeOut').innerHTML = `<div class="code" style="display:block;margin-top:12px"><code>${esc(txt)}</code></div><button class="btn pri sm" data-a="copy" data-v="${esc(txt)}">${ic('clip', 'sm')}Copiar código</button>`;
+      } break;
       case 'cfgSave': { const o = cfgRead(); if (!o.FLUJO_GUARDAR || !o.FLUJO_LEER || !o.FLUJO_LISTAR) { toast('Pega las 3 direcciones.', 'warn'); break; } SP.setLocal(o); toast('Guardado en este navegador. Recargando…', 'ok'); setTimeout(() => location.reload(), 900); } break;
       case 'cfgClear': SP.clearLocal(); toast('Se quitó la configuración de este navegador. Recargando…', 'ok'); setTimeout(() => location.reload(), 900); break;
       case 'cliReopen': modalReason(t, 'reopen'); break;
