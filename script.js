@@ -111,7 +111,7 @@ const DASHBOARDS = [
     categoria: "Ingresos",
     color: "blue",
     embed: "https://app.powerbi.com/reportEmbed?reportId=cd9e2484-22d8-44cc-9efc-04d6cc0aa303&autoAuth=true&ctid=923eb367-abae-4010-9989-b7cf33fb74a7",
-    imagen: "img/pagina-bsica-muelocos-2.png",
+    imagen: "img/ingresos-diarios.webp",
     url: "https://app.powerbi.com/links/sk9uzy9SnS?ctid=923eb367-abae-4010-9989-b7cf33fb74a7&pbi_source=linkShare"
   },
   
@@ -120,7 +120,7 @@ const DASHBOARDS = [
     descripcion: "Instalaciones de equipos.",
     categoria: "Instalaciones",
     color: "green",
-    imagen:"img/maquina_oso_transparente.png",
+    imagen: "img/altec.webp",
     embed: "https://app.powerbi.com/reportEmbed?reportId=348b2372-52a9-4844-a5b6-300d74b04d15&autoAuth=true&ctid=923eb367-abae-4010-9989-b7cf33fb74a7",
     url: "https://app.powerbi.com/links/CI94RENVAq?ctid=923eb367-abae-4010-9989-b7cf33fb74a7&pbi_source=linkShare"
   },
@@ -129,7 +129,7 @@ const DASHBOARDS = [
     descripcion: "Pipeline: Arquitectura → Dir. Comercial → Ejecutivo → IC.",
     categoria: "Operación",
     color: "amber",
-    imagen:"img/oso_semaforo_verde_transparente.png",
+    imagen: "img/seguimiento-locales.webp",
     embed: "https://app.powerbi.com/reportEmbed?reportId=96e39bfc-73e5-4fe7-bc95-902ac7e9c95b&autoAuth=true&ctid=923eb367-abae-4010-9989-b7cf33fb74a7",
     url: "https://app.powerbi.com/links/_THlr15aY4?ctid=923eb367-abae-4010-9989-b7cf33fb74a7&pbi_source=linkShare"
   },
@@ -141,7 +141,7 @@ const DASHBOARDS = [
     color: "teal",
     tipo: "web",     /* ← herramienta HTML propia: se abre en el visor sin parámetros de Power BI */
     soloIC: true,    /* ← EXCLUSIVO EQUIPO IC: solo visible dentro del área IC (con sesión) */
-    imagen: "img/oso_semaforo_verde_transparente.png",
+    imagen: "img/otto-laptop.png",
     /* El archivo vive JUNTO al portal, en la misma carpeta */
     embed: "Herramientas_Renta_ALVACO.html",
     url: "Herramientas_Renta_ALVACO.html"
@@ -157,7 +157,7 @@ const DASHBOARDS = [
     color: "red",
     tipo: "web",
     soloIC: true,
-    imagen: "img/oso otto real.png",
+    imagen: "img/otto-mapa.png",
     embed: "Reporte_Inventario.html",
     url: "Reporte_Inventario.html"
   },
@@ -165,12 +165,12 @@ const DASHBOARDS = [
     /* ══════════ PARA TODOS · Power BI · EN PRUEBA ══════════
        Visible para todo Comercialización. Quita "prueba: true"
        cuando el reporte quede validado.                      */
-    nombre: "Promedio Master Final",
+    nombre: "Master",
     descripcion: "Promedio de ingresos por equipo — modelo Master_Final. Versión en prueba: las cifras pueden ajustarse.",
     categoria: "Ingresos",
     color: "blue",
     prueba: true,    /* ← muestra la etiqueta "En prueba" en la tarjeta y en el visor */
-    imagen: "img/pagina-bsica-muelocos-2.png",
+    imagen: "img/promedio-master-final.webp",
     embed: "https://app.powerbi.com/reportEmbed?reportId=59738434-77a1-4a1a-b770-4a5957251913&autoAuth=true&ctid=923eb367-abae-4010-9989-b7cf33fb74a7",
     url: "https://app.powerbi.com/groups/9329f718-3abb-4325-8cfc-f5564b8e6fd2/reports/59738434-77a1-4a1a-b770-4a5957251913/e371878e77fd044f7a49?language=es-MX&experience=power-bi"
   },
@@ -188,7 +188,7 @@ const DASHBOARDS = [
     tipo: "web",
     oculto: true,    /* ← sin tarjeta: solo desde el sidebar o por URL */
     pestana: true,   /* ← se abre en pestaña nueva, no dentro del visor */
-    imagen: "img/oso_constructor_transparente.png",
+    imagen: "img/otto-alvaco.png",
     embed: "Tablero_TC_Munelocos.html",
     url: "Tablero_TC_Munelocos.html"
   },
@@ -206,7 +206,7 @@ const DASHBOARDS = [
     color: "teal",
     tipo: "web",
     pestana: true,   /* ← se abre en pestaña nueva, a pantalla completa */
-    imagen: "img/oso_constructor_transparente.png",
+    imagen: "img/cronograma-instalaciones.webp",
     embed: "Cronograma_Instalaciones_MUNELOCOS.html",
     url:   "Cronograma_Instalaciones_MUNELOCOS.html"
   },
@@ -217,7 +217,7 @@ const DASHBOARDS = [
     categoria: "Ingresos",
     color: "purple",
     soloIC: true,
-    imagen: "img/maquina_sin_fondo.png",
+    imagen: "img/otto-maquinas.png",
     embed: "https://app.powerbi.com/reportEmbed?reportId=fdec9637-aba1-4a84-a376-53b905a636f9&autoAuth=true&ctid=923eb367-abae-4010-9989-b7cf33fb74a7",
     url: "https://app.powerbi.com/groups/9329f718-3abb-4325-8cfc-f5564b8e6fd2/reports/fdec9637-aba1-4a84-a376-53b905a636f9/3d2c6234636490a08731?language=es-MX&experience=power-bi"
   },
@@ -233,7 +233,7 @@ const DASHBOARDS = [
     tipo: "app",     /* ← app web: el visor no agrega parámetros de Power BI */
     soloIC: true,    /* ← EXCLUSIVO EQUIPO IC: solo dentro del área IC */
     pestana: true,   /* ← se abre en pestaña nueva, a pantalla completa */
-    imagen: "img/oso_constructor_transparente.png",
+    imagen: "img/otto-logo.png",
     embed: "https://ic2026-alvaco.github.io/Solicitud-de-Tickets-Comercializaci-n-/",
     url:   "https://ic2026-alvaco.github.io/Solicitud-de-Tickets-Comercializaci-n-/"
   },
@@ -252,7 +252,7 @@ const DASHBOARDS = [
     tipo: "web",
     soloIC: true,    /* ← EXCLUSIVO EQUIPO IC: solo dentro del área IC */
     pestana: true,   /* ← se abre en pestaña nueva, a pantalla completa */
-    imagen: "img/oso otto real.png",
+    imagen: "img/otto-mapa.png",
     embed: "Tickets_Alsuper.html",
     url:   "Tickets_Alsuper.html"
   },
@@ -262,7 +262,7 @@ const DASHBOARDS = [
     categoria: "Ingresos",
     color: "red",
     soloIC: true,
-    imagen: "img/maquina_sin_fondo.png",
+    imagen: "img/otto-maquinas.png",
     embed: "https://app.powerbi.com/reportEmbed?reportId=c89958f5-bfbe-4950-a686-8974525da509&autoAuth=true&ctid=923eb367-abae-4010-9989-b7cf33fb74a7",
     url: "https://app.powerbi.com/links/GdfBrn1uXa?ctid=923eb367-abae-4010-9989-b7cf33fb74a7&pbi_source=linkShare"
   },
@@ -286,15 +286,12 @@ const DASHBOARDS = [
 
 /* ---------- Imágenes del carrusel del sidebar ---------- */
 const CARRUSEL_IMAGENES = [
-  "img/maquina_oso_transparente.png",
-  "img/maquina_sin_fondo.png",
-  "img/lastic_sin_fondo.png",
-  "img/xtreme_sin_fondo.png",
-  "img/munelocos_classic_sin_fondo.png",
-  "img/munelocos_nano_sin_fondo.png",
-  "img/munelocos_collections_sin_fondo.png",
-  "img/munelocos_plus_sin_fondo.png",
-  "img/tren_kiddie_ride_sin_fondo.png"
+  "img/otto-trofeo.png",
+  "img/otto-maquinas.png",
+  "img/otto-laptop.png",
+  "img/otto-alvaco.png",
+  "img/otto-mapa.png",
+  "img/otto-logo.png"
 ];
 const CARRUSEL_MS = 4000;
 
@@ -385,7 +382,7 @@ const PORTAL_HORAS_SESION = 12;
    sola (tipo "cover"), así que funciona mejor en vertical o
    cuadrada, mínimo 900 px de alto. Déjalo en "" para usar solo
    el degradado azul-teal de ALVACO.                           */
-const PORTAL_LOGIN_IMAGEN = "img/oso otto real.png";
+const PORTAL_LOGIN_IMAGEN = "img/otto-laptop.png";
 
 /* ---------- 2) ÁREA IC: segundo candado ----------
    Solo estos correos ven las tarjetas con soloIC: true.       */
@@ -794,6 +791,14 @@ function desbloquearPortal(){
   montarPerfil();
 }
 
+/* Transición de entrada estilo PS5 (solo tras iniciar sesión) */
+function playEntryTransition(){
+  const ov = document.getElementById('entryTransition');
+  if (!ov) return;
+  ov.classList.remove('play'); void ov.offsetWidth; ov.classList.add('play');
+  setTimeout(() => ov.classList.remove('play'), 1550);
+}
+
 const portalBtn  = document.getElementById('portalLoginEntrar');
 const portalCard = document.getElementById('portalLoginCard');
 
@@ -868,6 +873,7 @@ async function intentarLoginPortal(){
     } catch(e){}
     portalError.classList.remove('visible');
     desbloquearPortal();
+    playEntryTransition();
     mostrarToast(saludoHora().replace(/[¡!]/g, '') + ', ' + pfNombre(correo));
   } else {
     portalSumarIntento();
@@ -1390,11 +1396,106 @@ function renderRecientes(){
   });
 }
 
-/* ==================== TARJETAS ==================== */
+/* ==================== TABS DE FILTRO ==================== */
+function construirTabs(){
+  const cont = document.getElementById('filterTabs');
+  if (!cont) return;
+  const visibles = DASHBOARDS.filter(d => !d.oculto && !d.soloIC);
+  const cats = [...new Set(visibles.map(d => d.categoria))];
+  const iconoDe = c => /ingreso/i.test(c) ? ICONS.kpi
+                     : /instala/i.test(c) ? ICONS.crono
+                     : /opera/i.test(c)   ? ICONS.tc
+                     : ICONS.chart;
+  const tabs = [
+    { id:'Todos', label:'Todos', icon:ICONS.chart },
+    ...cats.map(c => ({ id:c, label:c, icon:iconoDe(c) })),
+    { id:'__FAV__', label:'Favoritos', icon:ICONS.starSmall }
+  ];
+  cont.innerHTML = tabs.map(t =>
+    `<button class="filter-tab ${filtroActivo===t.id?'active':''}" data-f="${t.id}">${t.icon}<span>${t.label}</span></button>`
+  ).join('');
+  cont.querySelectorAll('.filter-tab').forEach(b => b.addEventListener('click', () => {
+    filtroActivo = b.dataset.f;
+    construirTabs(); construirSidebar(); render();
+  }));
+}
+
+/* ==================== TARJETAS (estilo PS5) ==================== */
+/* Colores de acento por dashboard (hex) para fondo, foco y visor */
+const COLOR_HEX  = {blue:'#3B82F6',teal:'#22B8D6',green:'#27AE60',amber:'#F5A623',purple:'#6C5CE0',red:'#EF5A5A'};
+const COLOR_HEX2 = {blue:'#1E3A8A',teal:'#155E75',green:'#166534',amber:'#B45309',purple:'#4C1D95',red:'#9B2C2C'};
+
+/* ---- Fondo tipo PS5: crossfade entre dos capas ---- */
+let _psFront = null, _psBack = null;
+function psInit(){
+  _psFront = document.getElementById('psA');
+  _psBack  = document.getElementById('psB');
+}
+function setFondo(d){
+  if (!_psFront) psInit();
+  if (!_psFront || !_psBack) return;
+  const url = (d && d.imagen) ? d.imagen : 'img/encabezado-portal.webp';
+  const img = _psBack.querySelector('.ps-ken');
+  if (img.getAttribute('src') === url && _psBack.classList.contains('show')) return;
+  img.src = url;
+  _psBack.classList.remove('enter'); void _psBack.offsetWidth; _psBack.classList.add('enter');
+  _psBack.classList.add('show'); _psFront.classList.remove('show');
+  const t = _psFront; _psFront = _psBack; _psBack = t;
+}
+
+/* ---- Foco del hero (no abre el dashboard, solo lo previsualiza) ---- */
+let focoActual = null;
+function aplicarAcento(color){
+  document.documentElement.style.setProperty('--ac', COLOR_HEX[color] || COLOR_HEX.blue);
+}
+function setFoco(d){
+  focoActual = d || null;
+  const cat = document.getElementById('focusCat');
+  const tit = document.getElementById('focusTitle');
+  const des = document.getElementById('focusDesc');
+  const btn = document.getElementById('focusBtn');
+  if (d){
+    aplicarAcento(d.color);
+    setFondo(d);
+    const esApp = d.tipo === 'app', esWeb = d.tipo === 'web';
+    cat.textContent = (d.categoria || 'Dashboard') + (d.prueba ? ' · En prueba' : '') + (d.soloIC ? ' · Exclusivo IC' : '');
+    tit.textContent = d.nombre;
+    des.textContent = d.descripcion || '';
+    const inactivo = !d.embed && !d.url;
+    btn.classList.toggle('disabled', inactivo);
+    btn.querySelector('span').textContent = inactivo
+      ? 'No disponible'
+      : (esApp ? 'Abrir app' : (esWeb ? 'Abrir herramienta' : 'Ver dashboard'));
+  } else {
+    document.documentElement.style.setProperty('--ac', COLOR_HEX.blue);
+    setFondo(null);
+    cat.textContent = 'Power BI · Inteligencia Comercial';
+    tit.textContent = 'Portal BI';
+    des.textContent = 'Selecciona un dashboard para visualizar en Power BI.';
+    btn.classList.add('disabled');
+    btn.querySelector('span').textContent = 'Ver dashboard';
+  }
+}
+function abrirFoco(){
+  const d = focoActual;
+  if (!d) return;
+  if (d.embed) abrirVisor(d);
+  else if (d.url){ registrarReciente(d.nombre); window.open(d.url, '_blank', 'noopener'); }
+}
+document.getElementById('focusBtn').addEventListener('click', abrirFoco);
+
+function marcarActiva(card, d){
+  grid.querySelectorAll('.card.activa').forEach(c => c.classList.remove('activa'));
+  card.classList.add('activa');
+  setFoco(d);
+}
+
 function render(){
+  construirTabs();
   const q = searchIn.value.trim().toLowerCase();
   grid.innerHTML = '';
   let visibles = 0;
+  let primeraCard = null, primeraD = null;
 
   /* Seguridad: si el filtro es IC pero no hay sesión, regresa a Inicio */
   if (filtroActivo === '__IC__' && !esUsuarioIC()) filtroActivo = 'Todos';
@@ -1406,8 +1507,7 @@ function render(){
   if (enAreaIC) document.getElementById('icBannerUser').textContent = correoSesionIC();
 
   DASHBOARDS.forEach((d) => {
-    if (d.oculto) return;   /* sin tarjeta: solo accesible desde el sidebar */
-    /* Los elementos soloIC viven únicamente dentro del área IC */
+    if (d.oculto) return;   /* sin tarjeta: solo accesible desde los accesos rápidos */
     if (enAreaIC && !d.soloIC) return;
     if (!enAreaIC && d.soloIC) return;
     if (filtroActivo === '__FAV__' && !favoritos.has(d.nombre)) return;
@@ -1418,58 +1518,54 @@ function render(){
     const card = document.createElement('article');
     const inactiva = !d.embed && !d.url;
     card.className = 'card accent-' + (d.color || 'blue') + (inactiva ? ' card-inactiva' : '');
-    card.style.animationDelay = (Math.min(visibles - 1, 8) * 80) + 'ms';
+    card.style.animationDelay = (Math.min(visibles - 1, 10) * 55) + 'ms';
 
     const esApp = d.tipo === 'app';
     const esWeb = d.tipo === 'web';
-    const txtAbrir = esApp ? 'Abrir app' : (esWeb ? 'Abrir herramienta' : 'Ver dashboard');
     const esFav = favoritos.has(d.nombre);
-    let btnPrincipal;
-    if (d.embed) {
-      btnPrincipal = `<button class="btn-open btn-ver">${(esApp || esWeb) ? ICONS.app : ICONS.eye} ${txtAbrir}</button>`;
-    } else if (d.url) {
-      btnPrincipal = `<a class="btn-open" href="${d.url}" target="_blank" rel="noopener">${ICONS.external} ${esApp || esWeb ? txtAbrir : 'Abrir en Power BI'}</a>`;
-    } else {
-      btnPrincipal = `<button class="btn-open disabled" disabled title="No disponible por el momento">${ICONS.external} No disponible</button>`;
-    }
-    const btnSecundario = (d.embed && d.url)
-      ? `<a class="btn-fav" href="${d.url}" target="_blank" rel="noopener" title="Abrir en pestaña nueva" aria-label="Abrir en pestaña nueva">${ICONS.external}</a>`
-      : '';
 
     const badgeEstado = esApp
       ? '<span class="badge-card badge-app">Power Apps</span>'
       : (esWeb
           ? '<span class="badge-card badge-web">Herramienta</span>'
           : (d.embed
-              ? '<span class="badge-card badge-activo">Actualización diaria</span>'
+              ? '<span class="badge-card badge-activo">Act. diaria</span>'
               : (d.url ? '' : '<span class="badge-card badge-prox">Próximamente</span>')));
-    const badgeIC = d.soloIC ? '<span class="badge-card badge-ic">' + ICONS.lockMini + ' Exclusivo IC</span>' : '';
+    const badgeIC = d.soloIC ? '<span class="badge-card badge-ic">' + ICONS.lockMini + ' IC</span>' : '';
     const badgePrueba = d.prueba ? '<span class="badge-card badge-prueba">En prueba</span>' : '';
 
+    const iconoCat = /ingreso/i.test(d.categoria) ? ICONS.kpi
+                   : /instala/i.test(d.categoria) ? ICONS.crono
+                   : /opera/i.test(d.categoria)   ? ICONS.tc
+                   : (esApp || esWeb) ? ICONS.app : ICONS.chart;
+
     card.innerHTML = `
-      <div class="card-top">
-        <div class="card-icon">${d.imagen ? `<img src="${d.imagen}" alt="${d.nombre}">` : ICONS.chart}</div>
+      <div class="card-body">
+        <div class="card-head">
+          <span class="card-icon">${iconoCat}</span>
+          <h3>${d.nombre}</h3>
+        </div>
         <div class="card-badges">
-          <span class="badge-card badge-cat">${d.categoria}</span>
           ${d.prueba ? badgePrueba : badgeEstado}
           ${badgeIC}
         </div>
       </div>
-      <h3>${d.nombre}</h3>
-      <p>${d.descripcion}</p>
+      <div class="card-media">${d.imagen ? `<img src="${d.imagen}" alt="">` : ''}</div>
       <div class="card-actions">
-        ${btnPrincipal}
-        ${btnSecundario}
         <button class="btn-fav ${esFav ? 'faved' : ''}" title="${esFav ? 'Quitar de favoritos' : 'Agregar a favoritos'}" aria-label="Favorito">${ICONS.starSmall}</button>
       </div>`;
 
-    const btnVer = card.querySelector('.btn-ver');
-    if (btnVer) btnVer.addEventListener('click', () => abrirVisor(d));
+    /* Hover: previsualiza en el foco (cambia el fondo y el color) */
+    card.addEventListener('mouseenter', () => marcarActiva(card, d));
+    /* Clic: si ya está activa, abre; si no, la enfoca (1er toque) */
+    card.addEventListener('click', (ev) => {
+      if (ev.target.closest('.btn-fav')) return;
+      if (card.classList.contains('activa')) abrirFoco();
+      else marcarActiva(card, d);
+    });
 
-    const linkExterno = card.querySelector('a.btn-open');
-    if (linkExterno) linkExterno.addEventListener('click', () => registrarReciente(d.nombre));
-
-    card.querySelector('.card-actions .btn-fav:last-child').addEventListener('click', (ev) => {
+    card.querySelector('.btn-fav').addEventListener('click', (ev) => {
+      ev.stopPropagation();
       const btnStar = ev.currentTarget;
       if (favoritos.has(d.nombre)) { favoritos.delete(d.nombre); mostrarToast('Quitado de favoritos'); }
       else {
@@ -1482,6 +1578,7 @@ function render(){
       render();
     });
 
+    if (!primeraCard){ primeraCard = card; primeraD = d; }
     grid.appendChild(card);
   });
 
@@ -1492,6 +1589,11 @@ function render(){
       emptyState.classList.remove('animate__animated', 'animate__headShake');
     }, { once:true });
   }
+
+  /* Enfoca la primera tarjeta por defecto (o el foco por defecto si no hay) */
+  if (primeraCard){ primeraCard.classList.add('activa'); setFoco(primeraD); }
+  else setFoco(null);
+
   const sc = document.getElementById('searchCount');
   sc.textContent = q ? `${visibles} dashboard${visibles === 1 ? '' : 's'} encontrado${visibles === 1 ? '' : 's'}` : '';
   activarTooltips();
@@ -1539,6 +1641,9 @@ function abrirVisor(d){
   const esApp = d.tipo === 'app';
   const esWeb = d.tipo === 'web';
   registrarReciente(d.nombre);
+  /* El visor toma el color del dashboard (estilo PS5) */
+  visorOverlay.style.setProperty('--ac',  COLOR_HEX[d.color]  || COLOR_HEX.blue);
+  visorOverlay.style.setProperty('--ac2', COLOR_HEX2[d.color] || COLOR_HEX2.blue);
   visorTitle.textContent = d.nombre;
   document.getElementById('visorCategoria').textContent = d.categoria || '';
   const visorPill = document.getElementById('visorPill');
@@ -1758,3 +1863,218 @@ function activarTooltips(){
   });
 }
 activarTooltips();
+
+
+/* ============================================================
+   ✨ PORTAL-PLUS v4.1 — Capa de UX moderna (ADITIVA)
+   ------------------------------------------------------------
+   Se ejecuta AL FINAL del script, dentro del mismo ámbito, así
+   que ve toda tu configuración (DASHBOARDS, filtroActivo,
+   favoritos…) y tus funciones (abrirVisor, render, accionPerfil…).
+   Todo va dentro de un try/catch: si algo fallara, el portal
+   sigue funcionando exactamente igual que antes.
+
+   Qué agrega, solo con APIs nativas del navegador (sin librerías,
+   sin CDN → seguro ante Fortinet):
+   · Command palette estilo VS Code / Linear:  Ctrl+K  o  "/"
+   · Transiciones de vista nativas al abrir/cerrar el visor
+   · Efecto "ripple" al pulsar botones
+   · Brillo que sigue el cursor en las tarjetas
+   · Ajustes fluidos de responsividad (acompañan al CSS)
+   ============================================================ */
+(function portalPlus(){
+  'use strict';
+  try {
+    console.log('%cPortal-Plus v4.1 activo', 'color:#7B61C4;font-weight:bold');
+
+    /* ---------- 1) Transiciones de vista nativas (View Transitions) ---------- */
+    const conVT = (document.startViewTransition)
+      ? (fn) => { try { document.startViewTransition(fn); } catch(e){ fn(); } }
+      : (fn) => fn();
+
+    if (typeof abrirVisor === 'function'){
+      const _abrirVisor = abrirVisor;
+      abrirVisor = function(d){ conVT(() => _abrirVisor(d)); };
+    }
+    if (typeof cerrarVisor === 'function'){
+      const _cerrarVisor = cerrarVisor;
+      cerrarVisor = function(){ conVT(() => _cerrarVisor()); };
+    }
+
+    /* ---------- 2) Command palette ---------- */
+    let pal, palInput, palList, palFiltrados = [], palSel = 0;
+
+    const dashboardsVisibles = () =>
+      DASHBOARDS.filter(d => (!d.soloIC || (typeof esUsuarioIC === 'function' && esUsuarioIC())))
+                .filter(d => d.embed || d.url);
+
+    function irInicio(){ filtroActivo = 'Todos'; construirSidebar(); render(); }
+
+    function abrirDash(d){
+      if (!d) return;
+      if (d.embed) abrirVisor(d);
+      else if (d.url) window.open(d.url, '_blank', 'noopener');
+    }
+
+    function construirComandos(){
+      const cmds = [];
+      const correo = (typeof correoSesionPortal === 'function') ? correoSesionPortal() : '';
+      const esIC   = (typeof pfEsIC === 'function') && pfEsIC(correo);
+
+      cmds.push({ tipo:'Ir a', nombre:'Inicio', icon:ICONS.home, color:'blue', run:irInicio });
+      cmds.push({ tipo:'Ir a', nombre:'Mis favoritos', icon:PF_ICO.star, color:'amber', run:()=>accionPerfil('favoritos') });
+      if (esIC){
+        const enIC = esUsuarioIC();
+        cmds.push({ tipo:'Área IC', nombre: enIC ? 'Salir del área IC' : 'Entrar al área IC',
+                    icon:PF_ICO.ic, color:'purple', run:()=>accionPerfil(enIC ? 'salirIC' : 'entrarIC') });
+      }
+      cmds.push({ tipo:'Cuenta', nombre:'Cambiar mi contraseña', icon:PF_ICO.llave, color:'teal', run:()=>accionPerfil('pass') });
+      cmds.push({ tipo:'Cuenta', nombre:'Atajos de teclado', icon:PF_ICO.teclado, color:'blue', run:()=>accionPerfil('atajos') });
+      cmds.push({ tipo:'Cuenta', nombre:'Cerrar sesión', icon:PF_ICO.salir, color:'red', run:()=>accionPerfil('salir') });
+
+      dashboardsVisibles().forEach(d => {
+        cmds.push({ tipo: d.categoria || 'Dashboard', nombre: d.nombre, desc: d.descripcion,
+                    icon: ICONS.eye, color: d.color || 'blue', run: () => abrirDash(d) });
+      });
+      return cmds;
+    }
+
+    function montarPaleta(){
+      if (pal) return;
+      pal = document.createElement('div');
+      pal.className = 'cmdk-overlay';
+      pal.id = 'cmdkOverlay';
+      pal.innerHTML =
+        '<div class="cmdk-box animate__animated animate__fadeInDown animate__faster" role="dialog" aria-modal="true" aria-label="Buscador de comandos">' +
+          '<div class="cmdk-head">' +
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>' +
+            '<input id="cmdkInput" class="cmdk-input" type="text" placeholder="Busca un dashboard o una acción…" autocomplete="off" spellcheck="false" aria-label="Buscar">' +
+            '<kbd class="cmdk-esc">Esc</kbd>' +
+          '</div>' +
+          '<div class="cmdk-list" id="cmdkList" role="listbox"></div>' +
+          '<div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> moverse</span><span><kbd>↵</kbd> abrir</span><span><kbd>Ctrl</kbd><kbd>K</kbd> comandos</span></div>' +
+        '</div>';
+      document.body.appendChild(pal);
+      palInput = pal.querySelector('#cmdkInput');
+      palList  = pal.querySelector('#cmdkList');
+      pal.addEventListener('click', e => { if (e.target === pal) cerrarPaleta(); });
+      palInput.addEventListener('input', () => { palSel = 0; renderLista(); });
+      palInput.addEventListener('keydown', palTeclas);
+      palList.addEventListener('click', e => {
+        const b = e.target.closest('.cmdk-item');
+        if (b) ejecutar(parseInt(b.dataset.i, 10));
+      });
+    }
+
+    const palAbierta = () => pal && pal.classList.contains('visible');
+
+    function abrirPaleta(){
+      montarPaleta();
+      pal._cmds = construirComandos();
+      palSel = 0;
+      palInput.value = '';
+      pal.classList.add('visible');
+      document.body.style.overflow = 'hidden';
+      renderLista();
+      setTimeout(() => palInput.focus(), 30);
+    }
+    function cerrarPaleta(){
+      if (!pal) return;
+      pal.classList.remove('visible');
+      if (!document.querySelector('.visor-overlay.visible')) document.body.style.overflow = '';
+    }
+
+    function renderLista(){
+      const q = (palInput.value || '').toLowerCase().trim();
+      const cmds = pal._cmds || [];
+      palFiltrados = cmds.filter(c =>
+        !q || c.nombre.toLowerCase().includes(q) ||
+        (c.desc && c.desc.toLowerCase().includes(q)) ||
+        (c.tipo && c.tipo.toLowerCase().includes(q)));
+      if (palSel >= palFiltrados.length) palSel = Math.max(0, palFiltrados.length - 1);
+
+      if (!palFiltrados.length){
+        palList.innerHTML = '<div class="cmdk-vacio">Sin coincidencias para “' + (palInput.value || '') + '”.</div>';
+        return;
+      }
+      palList.innerHTML = palFiltrados.map((c, i) =>
+        '<button class="cmdk-item ' + (i === palSel ? 'sel' : '') + '" data-i="' + i + '" role="option">' +
+          '<span class="cmdk-ico accent-' + (c.color || 'blue') + '">' + (c.icon || ICONS.chart) + '</span>' +
+          '<span class="cmdk-txt"><span class="cmdk-nom">' + c.nombre + '</span>' +
+            (c.desc ? '<span class="cmdk-desc">' + c.desc + '</span>' : '') + '</span>' +
+          '<span class="cmdk-tag">' + (c.tipo || '') + '</span>' +
+        '</button>').join('');
+      const sel = palList.querySelector('.cmdk-item.sel');
+      if (sel) sel.scrollIntoView({ block:'nearest' });
+    }
+
+    function mover(delta){
+      if (!palFiltrados.length) return;
+      palSel = (palSel + delta + palFiltrados.length) % palFiltrados.length;
+      renderLista();
+    }
+    function ejecutar(i){
+      const c = palFiltrados[i];
+      if (!c) return;
+      cerrarPaleta();
+      setTimeout(() => { try { c.run(); } catch(e){ console.warn(e); } }, 20);
+    }
+    function palTeclas(e){
+      if (e.key === 'ArrowDown'){ e.preventDefault(); mover(1); }
+      else if (e.key === 'ArrowUp'){ e.preventDefault(); mover(-1); }
+      else if (e.key === 'Enter'){ e.preventDefault(); ejecutar(palSel); }
+      else if (e.key === 'Escape'){ e.preventDefault(); cerrarPaleta(); }
+    }
+
+    /* Apertura: Ctrl/Cmd+K siempre; "/" cuando no se está escribiendo.
+       Captura + stopImmediatePropagation para ganarle al Ctrl+K viejo. */
+    document.addEventListener('keydown', function(e){
+      if (document.body.classList.contains('portal-cerrado')) return;   /* en el login, no */
+      const t = e.target || {};
+      const enCampo = /^(input|textarea|select)$/i.test(t.tagName || '') || t.isContentEditable;
+      const comando = (e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K');
+      const slash   = e.key === '/' && !enCampo;
+      if (comando || slash){
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        palAbierta() ? cerrarPaleta() : abrirPaleta();
+      }
+    }, true);
+
+    /* ---------- 3) Ripple al pulsar botones ---------- */
+    document.addEventListener('pointerdown', function(e){
+      const b = e.target.closest && e.target.closest(
+        '.btn-open, .ic-btn-entrar, .ic-btn-cancelar, .portal-btn-entrar, .side-item, .cmdk-item, .visor-btn');
+      if (!b || b.disabled) return;
+      const r = b.getBoundingClientRect();
+      if (!r.width) return;
+      const s = document.createElement('span');
+      s.className = 'rippling';
+      const d = Math.max(r.width, r.height);
+      s.style.width = s.style.height = d + 'px';
+      s.style.left = (e.clientX - r.left - d / 2) + 'px';
+      s.style.top  = (e.clientY - r.top  - d / 2) + 'px';
+      b.appendChild(s);
+      setTimeout(() => s.remove(), 650);
+    }, true);
+
+    /* ---------- 4) Brillo que sigue el cursor en las tarjetas ---------- */
+    const gridEl = document.getElementById('grid');
+    if (gridEl){
+      gridEl.addEventListener('pointermove', function(e){
+        const c = e.target.closest && e.target.closest('.card');
+        if (!c) return;
+        const r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+        c.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+      }, { passive:true });
+    }
+
+    /* ---------- 5) Pista del command palette en el buscador ---------- */
+    const kbd = document.querySelector('.search-kbd');
+    if (kbd) kbd.title = 'Abre el buscador de comandos (Ctrl+K)';
+
+  } catch(err){
+    console.warn('Portal-Plus no se cargó (el portal sigue funcionando):', err);
+  }
+})();

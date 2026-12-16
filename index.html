@@ -3,74 +3,89 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Menú de Dashboards · ALVACO Inteligencia Comercial</title>
+<title>Portal BI · ALVACO Inteligencia Comercial</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&family=Luckiest+Guy&display=swap" rel="stylesheet">
+<!-- Tipografías: Luckiest Guy (títulos) + Roboto (texto) -->
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Roboto:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <!-- Bootstrap 5 (antes de style.css para no pisar tu diseño) -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <!-- Animate.css: animaciones listas por clase -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-<!-- Estilos y lógica del portal en archivos separados: style.css y script.js -->
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=30">
 </head>
 <!-- El portal nace bloqueado: script.js quita la clase al validar la sesión -->
 <body class="portal-cerrado">
 
+<!-- ==================== FONDO ESTILO PS5 (arte del dashboard) ==================== -->
+<div class="ps-bg" id="psBg">
+  <div class="ps-layer" id="psA"><img class="ps-ken" alt=""></div>
+  <div class="ps-layer" id="psB"><img class="ps-ken" alt=""></div>
+</div>
+<div class="ps-scrim"></div>
+<div class="ps-vig"></div>
+<div class="ps-tint" id="psTint"></div>
+
+<!-- ==================== BARRA SUPERIOR ==================== -->
+<header class="topbar">
+  <button class="tb-burger" id="btnMenu" title="Menú" aria-label="Menú"><span></span><span></span><span></span></button>
+  <div class="tb-brand">
+    <img src="img/otto-alvaco.png" alt="ALVACO" class="tb-logo">
+    <div class="tb-brandtxt">
+      <b>ALVACO</b>
+      <span>Portal BI · Inteligencia Comercial</span>
+    </div>
+    <!-- compat: el script no los usa, pero quedan por si acaso -->
+    <span class="tb-name"></span><span class="tb-sep"></span><img class="tb-munelocos" alt="">
+  </div>
+  <div class="search tb-search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <input type="text" id="searchInput" placeholder="Buscar dashboards…" aria-label="Buscar dashboards">
+    <button class="search-clear" id="searchClear" title="Limpiar búsqueda" aria-label="Limpiar búsqueda">✕</button>
+    <kbd class="search-kbd">Ctrl K</kbd>
+    <p class="search-count" id="searchCount"></p>
+  </div>
+  <div class="tb-right">
+    <div class="hero-reloj" aria-label="Hora actual">
+      <span id="relojHora">--:--</span><span class="reloj-seg" id="relojSeg">--</span>
+    </div>
+    <div class="perfil-wrap" id="perfilWrap">
+      <button class="avatar-btn" id="avatarBtn" aria-haspopup="menu" aria-expanded="false" title="Mi cuenta"></button>
+    </div>
+  </div>
+</header>
+
 <div class="app">
-
-  <button class="btn-menu-flotante" id="btnMenu" title="Ocultar / mostrar menú" aria-label="Ocultar o mostrar menú">
-    <img src="img/logo-alvaco-transparente.png" alt="Menú ALVACO">
-  </button>
-
-  <!-- ==================== SIDEBAR ==================== -->
-  <aside class="sidebar">
-    <div class="brand">
-      <div class="brand-text">
-        <h1>ALVACO</h1>
-        <p>Dashboards IC</p>
-      </div>
-    </div>
-
-    <nav class="side-nav" id="sideNav"></nav>
-
-    <div class="side-carousel" id="sideCarousel"></div>
-
-    <div class="side-footer">
-      <img src="img/logo-munelocos-transparente.png" alt="Muñelocos" class="footer-logo">
-    </div>
-  </aside>
-
-  <!-- ==================== MAIN ==================== -->
+  <!-- sidebar en display:contents (compat con el script); solo usamos #sideNav como accesos -->
   <main class="main">
-    <div class="hero animate__animated animate__fadeInDown">
-      <div class="hero-content">
-        <p class="hero-kicker">Comercialización · Inteligencia Comercial</p>
-        <h2>Dashboards</h2>
-        <p class="subtitle" id="heroFecha"> Selecciona el dashboard que necesites para visualizar</p>
-        <div class="hero-chips" id="heroChips"></div>
-      </div>
-      <div class="hero-side">
-        <div class="hero-side-top">
-          <div class="hero-reloj" aria-label="Hora actual">
-            <span id="relojHora">--:--</span><span class="reloj-seg" id="relojSeg">--</span>
-          </div>
-          <!-- Avatar de perfil: script.js dibuja la foto o las iniciales -->
-          <div class="perfil-wrap" id="perfilWrap">
-            <button class="avatar-btn" id="avatarBtn" aria-haspopup="menu" aria-expanded="false" title="Mi cuenta"></button>
-          </div>
-        </div>
-        <div class="search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
-          <input type="text" id="searchInput" placeholder="Buscar dashboards…" aria-label="Buscar dashboards">
-          <button class="search-clear" id="searchClear" title="Limpiar búsqueda" aria-label="Limpiar búsqueda">✕</button>
-          <kbd class="search-kbd">Ctrl K</kbd>
-          <p class="search-count" id="searchCount"></p>
-        </div>
-      </div>
+    <!-- Barra de navegación superior (pestañas + accesos + recientes) -->
+    <div class="menu-bar">
+      <div class="filter-tabs" id="filterTabs"></div>
+      <nav class="side-nav" id="sideNav"></nav>
+      <div class="recientes" id="recientes"></div>
     </div>
 
-    <div class="recientes" id="recientes"></div>
+    <section class="panel-top">
+      <div class="panel-left">
+        <div class="hero-content">
+          <nav class="breadcrumb" aria-label="Ruta">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <span>Comercialización</span><span class="bc-sep">/</span>
+            <span class="bc-current">Inteligencia Comercial</span>
+          </nav>
+          <span class="focus-cat" id="focusCat">Power BI · Inteligencia Comercial</span>
+          <h2 class="focus-title" id="focusTitle">Portal BI</h2>
+          <p class="hero-kicker" id="heroKicker"></p>
+          <p class="focus-desc" id="focusDesc">Selecciona un dashboard para visualizar en Power BI.</p>
+          <p class="focus-desc" id="heroFecha" hidden></p>
+          <button class="focus-cta" id="focusBtn" type="button">
+            <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg>
+            <span>Ver dashboard</span>
+          </button>
+          <div class="hero-chips" id="heroChips"></div>
+        </div>
+      </div>
+    </section>
 
     <!-- Banner del área Inteligencia Comercial (visible solo en la sección IC) -->
     <div class="ic-banner" id="icBanner">
@@ -157,20 +172,25 @@
 <div class="portal-login-overlay" id="portalLoginOverlay" role="dialog" aria-modal="true" aria-labelledby="portalLoginTitulo">
   <div class="portal-login-card animate__animated animate__fadeInUp animate__faster" id="portalLoginCard">
 
-    <!-- Panel de imagen: la foto se define en script.js (PORTAL_LOGIN_IMAGEN) -->
     <aside class="portal-visual" id="portalVisual">
-      <img src="img/logo-alvaco-transparente.png" alt="ALVACO" class="portal-visual-logo">
-      <div class="portal-visual-texto">
-        <h2 id="portalLoginTitulo">Portal de Dashboards</h2>
-        <p>Comercialización · Inteligencia Comercial</p>
+      <div class="portal-visual-head">
+        <img src="img/otto-logo.png" alt="Muñelocos" class="portal-visual-logo">
+        <div class="portal-visual-texto">
+          <h2 id="portalLoginTitulo">Portal de Dashboards</h2>
+          <p>Comercialización · Inteligencia Comercial</p>
+        </div>
       </div>
-      <img src="img/logo-munelocos-transparente.png" alt="Muñelocos" class="portal-visual-marca">
+      <img src="img/encabezado-portal.webp" alt="Muñelocos · Inteligencia Comercial" class="portal-visual-banner">
+      <ul class="portal-feats">
+        <li>Reportes actualizados a diario</li>
+        <li>Acceso seguro por rol: IC y Comercialización</li>
+        <li>Todo tu BI en un solo lugar</li>
+      </ul>
     </aside>
 
-    <!-- Formulario -->
     <section class="portal-form">
-      <h3 id="portalSaludo">Iniciar Sesión</h3>
-      <p class="portal-form-sub">Inicia sesión con tu correo corporativo de ALVACO.</p>
+      <h3 id="portalSaludo">Iniciar sesión</h3>
+      <p class="portal-form-sub">Entra con tu correo corporativo de ALVACO.</p>
 
       <div class="portal-aviso" id="portalAviso"></div>
       <div class="ic-login-error" id="portalLoginError">Correo o contraseña incorrectos.</div>
@@ -206,7 +226,6 @@
 </div>
 
 <!-- ==================== PERFIL: VELO Y PANEL ==================== -->
-<!-- Viven fuera de .app para que el hero no los recorte -->
 <div class="perfil-backdrop" id="perfilBackdrop"></div>
 <div class="perfil-panel" id="perfilPanel" role="menu" aria-labelledby="avatarBtn"></div>
 
@@ -269,7 +288,7 @@
     </div>
     <div class="ic-login-body">
       <ul class="pf-atajos-lista">
-        <li><kbd>Ctrl</kbd><kbd>K</kbd><span>Buscar dashboards</span></li>
+        <li><kbd>Ctrl</kbd><kbd>K</kbd><span>Buscar dashboards y comandos</span></li>
         <li><kbd>Esc</kbd><span>Cerrar el visor, el menú o la búsqueda</span></li>
         <li><kbd>?abrir=tickets</kbd><span>Abrir la app de tickets al cargar</span></li>
         <li><kbd>?abrir=alsuper</kbd><span>Abrir Tickets Alsuper (requiere IC)</span></li>
@@ -359,6 +378,15 @@
   </div>
 </div>
 
+<!-- ==================== TRANSICIÓN DE ENTRADA (estilo PS5) ==================== -->
+<div class="entry-overlay" id="entryTransition" aria-hidden="true">
+  <div class="entry-core">
+    <span class="entry-ring"></span>
+    <img src="img/otto-alvaco.png" alt="" class="entry-logo">
+    <p class="entry-txt">Entrando al portal…</p>
+  </div>
+</div>
+
 <!-- ==================== TOAST BOOTSTRAP ==================== -->
 <div class="toast-container position-fixed bottom-0 end-0 p-3">
   <div id="toastFav" class="toast align-items-center border-0" role="status">
@@ -371,7 +399,6 @@
 
 <!-- ==================== SCRIPTS ==================== -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-<script src="script.js"></script>
+<script src="script.js?v=30"></script>
 </body>
 </html>
