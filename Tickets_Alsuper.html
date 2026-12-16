@@ -216,7 +216,12 @@ img{max-width:100%}
 /* =========================================================
    APP · ESTRUCTURA
    ========================================================= */
-.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh;background:var(--bg)}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh;background:var(--bg);transition:grid-template-columns .35s cubic-bezier(.2,.8,.2,1)}
+.app.side-collapsed{grid-template-columns:0 1fr}
+.app.side-collapsed .side{transform:translateX(-100%);visibility:hidden}
+.side{transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s,background .35s,border-color .35s;overflow-x:hidden}
+.side-close{display:none;margin-left:auto}
+.side-backdrop{display:none}
 .app.enter{animation:appIn .7s cubic-bezier(.2,.8,.2,1)}
 @keyframes appIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
 .side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--line);padding:20px 16px;z-index:20;transition:background .35s,border-color .35s}
@@ -258,7 +263,7 @@ img{max-width:100%}
 .icon-btn .dot{position:absolute;top:7px;right:7px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#C0392B;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 2px var(--surface)}
 .theme-ic{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
 [data-theme="dark"] .theme-ic{transform:rotate(-180deg)}
-.burger{display:none}
+.burger{display:grid}
 
 .content{padding:28px 32px 40px;flex:1;max-width:1440px;width:100%}
 .foot{height:40px;background:#3F60A8;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:11pt}
@@ -652,9 +657,12 @@ img.sp-err{background:var(--red-bg);outline:1px dashed var(--red-b)}
 @media (max-width:1200px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.det{grid-template-columns:1fr}.wiz{grid-template-columns:1fr}.side-help{display:none}.g-main{grid-template-columns:1fr}}
 @media (max-width:900px){
   .app{grid-template-columns:1fr}
-  .side{position:fixed;left:0;top:0;width:280px;transform:translateX(-100%);transition:transform .3s;box-shadow:var(--shadow-l)}
+  .app,.app.side-collapsed{grid-template-columns:1fr}
+  .side,.app.side-collapsed .side{position:fixed;left:0;top:0;width:280px;max-width:86vw;transform:translateX(-100%);visibility:visible;box-shadow:var(--shadow-l);z-index:40}
   .app.nav-open .side{transform:none}
-  .burger{display:grid}
+  .side-close{display:grid}
+  .side-backdrop{display:block;position:fixed;inset:0;z-index:39;background:rgba(12,20,40,.5);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .3s}
+  .app.nav-open .side-backdrop{opacity:1;pointer-events:auto}
   .search{display:none}
   .content{padding:18px 16px 30px}
   .top{padding:0 14px}
@@ -1394,6 +1402,7 @@ const App = (() => {
       $('#login').classList.add('hidden'); Login.stop();
       const app = $('#app'); app.classList.remove('hidden'); app.classList.add('enter');
       shell(); nav(isCli() ? 'inicio' : 'dashboard');
+      try { if (localStorage.getItem('alsuperSide') === '0') app.classList.add('side-collapsed'); } catch (x) {}
       if (SP.on()) sync(true);
       if (fromLogin) toast(`Sesión iniciada como ${u.name}`, 'ok');
     };
@@ -1419,15 +1428,16 @@ const App = (() => {
     if (CONFIG_MODE && !cli) NAV.soporte.push(['conexion', 'swap', 'Conexión SharePoint']);
     $('#app').innerHTML = `
     <aside class="side" id="side">
-      <div class="brand"><div class="brand-mark"><img src="${IMG.otto_t1}" alt=""></div><div><b>TICKETS</b><small>ALVACO · Muñelocos</small></div></div>
+      <div class="brand"><div class="brand-mark"><img src="${IMG.otto_t1}" alt=""></div><div><b>TICKETS</b><small>ALVACO · Muñelocos</small></div><button class="icon-btn side-close" data-a="navClose" aria-label="Cerrar menú">${ic('x')}</button></div>
       <div class="client-card"><img src="${IMG.alsuper}" alt="Alsuper"><span>Cliente</span></div>
       <div class="nav-h">${cli ? 'Mi tienda' : 'Soporte ALVACO'}</div>
       <nav class="nav" id="nav">${NAV[u.role].map(([p, i, l]) => `<a href="#${p}" data-a="nav" data-p="${p}">${ic(i)}<span>${l}</span><span class="badge hidden" data-badge="${p}"></span></a>`).join('')}</nav>
       <div class="side-foot"><button class="me" data-a="usermenu" aria-haspopup="menu">${av(u.id)}<span style="flex:1;min-width:0"><b>${esc(u.name)}</b><small>${u.org === 'als' ? 'Alsuper' : 'ALVACO'} · ${cli ? 'Tienda' : 'Soporte'}</small></span>${ic('down', 'sm')}</button></div>
     </aside>
+    <div class="side-backdrop" data-a="navClose"></div>
     <div class="main">
       <header class="top">
-        <button class="icon-btn burger" data-a="burger" aria-label="Abrir menú">${ic('menu')}</button>
+        <button class="icon-btn burger" data-a="burger" aria-label="Mostrar u ocultar menú" aria-expanded="true">${ic('menu')}</button>
         <div class="crumb" id="crumb"></div>
         <div class="top-actions">
           <span class="mode-pill ${SP.on() ? 'live' : ''}" id="modePill" title="${SP.on() ? 'Los tickets y fotos se guardan en SharePoint' : 'Datos de prueba guardados solo en este navegador'}">${ic(SP.on() ? 'swap' : 'sparkle', 'sm')}<span>${SP.on() ? 'SharePoint' : 'Modo demo'}</span></span>
@@ -2235,7 +2245,13 @@ const App = (() => {
     switch (a) {
       case 'nav': closeMenu(); nav(el.dataset.p); break;
       case 'open': closeMenu(); nav('detalle', id); break;
-      case 'burger': $('#app').classList.toggle('nav-open'); break;
+      case 'burger': {
+        const app = $('#app');
+        if (innerWidth <= 900) app.classList.toggle('nav-open');
+        else { app.classList.toggle('side-collapsed'); try { localStorage.setItem('alsuperSide', app.classList.contains('side-collapsed') ? '0' : '1'); } catch (x) {} }
+        el.setAttribute('aria-expanded', innerWidth <= 900 ? app.classList.contains('nav-open') : !app.classList.contains('side-collapsed'));
+      } break;
+      case 'navClose': $('#app').classList.remove('nav-open'); break;
       case 'theme': setTheme(theme === 'dark' ? 'light' : 'dark'); closeMenu(); break;
       case 'notifs': if ($('.menu')) closeMenu(); else openNotifs(el); break;
       case 'usermenu': if ($('.menu')) closeMenu(); else openUserMenu(el); break;
@@ -2304,7 +2320,7 @@ const App = (() => {
     if (el.id === 'cmpFile') { const c = S.compose[S.route.id]; addPhotos(el.files, c.photos, () => render({calm: true}), 4); }
   }
   function onKey(e) {
-    if (e.key === 'Escape') { closeMenu(); if ($('.lightbox')) $('.lightbox').remove(); else if ($('.overlay')) closeModal(); }
+    if (e.key === 'Escape') { closeMenu(); $('#app') && $('#app').classList.remove('nav-open'); if ($('.lightbox')) $('.lightbox').remove(); else if ($('.overlay')) closeModal(); }
     if (e.target.id === 'composer' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); }
     if (e.key === 'Enter' && e.target.matches('[data-a="open"][tabindex]')) e.target.click();
   }
