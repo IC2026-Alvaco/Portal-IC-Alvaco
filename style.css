@@ -32,7 +32,8 @@ body{
   color:var(--ink);
   background:var(--bg);
   overflow:hidden;
-  height:100vh;
+  height:100vh;      /* respaldo */
+  height:100dvh;     /* alto REAL visible (descuenta la barra del navegador en tablets/TV) */
   display:flex;
   flex-direction:column;
 }
@@ -221,16 +222,19 @@ body.portal-cerrado .ps-tint{filter:blur(6px);pointer-events:none}
 /* ============================================================
    RAIL DE TARJETAS (tiles de colores)
    ============================================================ */
-.grid{flex:1;min-height:0;display:flex;gap:16px;align-items:flex-end;overflow-x:auto;overflow-y:hidden;
-  padding:14px 2px 18px;scrollbar-width:thin}
+/* El rail ocupa el espacio que queda; el alto de las tarjetas se mide con
+   dvh (alto REAL visible) para que nunca se salgan de la pantalla. */
+.grid{flex:1 1 0;min-height:0;display:flex;gap:16px;align-items:flex-end;overflow-x:auto;overflow-y:hidden;
+  padding:12px 2px 14px;scrollbar-width:thin}
 .grid::-webkit-scrollbar{height:8px}
 .grid::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:8px}
 
-.card{position:relative;flex:0 0 clamp(150px,13vw,206px);height:clamp(132px,21vh,196px);border-radius:18px;overflow:hidden;cursor:pointer;
+.card{position:relative;flex:0 0 clamp(150px,13vw,206px);height:clamp(132px,23dvh,200px);
+  border-radius:18px;overflow:hidden;cursor:pointer;
   border:2px solid rgba(255,255,255,.18);box-shadow:0 12px 26px rgba(0,0,0,.45);
   padding:13px;display:flex;flex-direction:column;gap:7px;
   background:linear-gradient(158deg, rgba(255,255,255,.22), rgba(0,0,0,.3)), var(--ac);
-  transition:transform .45s cubic-bezier(.3,.9,.3,1.2),flex-basis .45s,height .45s,border-color .3s,box-shadow .3s;
+  transition:transform .45s cubic-bezier(.3,.9,.3,1.2),flex-basis .45s,border-color .3s,box-shadow .3s;
   animation:tileIn .4s ease backwards}
 @keyframes tileIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 .card.accent-blue  {--ac:var(--c-blue)}
@@ -263,7 +267,7 @@ body.portal-cerrado .ps-tint{filter:blur(6px);pointer-events:none}
 .btn-fav.faved{color:#FFD24A}
 .btn-fav.faved svg{fill:#FFD24A}
 
-.card.activa{flex-basis:clamp(210px,17vw,290px);height:clamp(150px,24vh,232px);transform:translateY(-8px);border-color:#fff;
+.card.activa{flex-basis:clamp(210px,17vw,290px);height:clamp(146px,26dvh,232px);transform:translateY(-8px);border-color:#fff;
   box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 0 4px rgba(255,255,255,.16)}
 .card.activa .card-media{width:120px;height:120px}
 .card.activa h3{font-size:15px}
@@ -529,8 +533,8 @@ body.portal-cerrado .ps-tint{filter:blur(6px);pointer-events:none}
   .portal-visual{order:1;min-height:180px}
   .portal-form{order:2;flex:1 1 auto;margin:0;width:100%}
   .portal-visual-banner{position:relative;right:0;bottom:0;width:100%;margin-top:10px}
-  .grid{align-items:stretch}
-  .card,.card.activa{flex-basis:150px;height:150px;transform:none}
+  .grid{align-items:flex-end}
+  .card,.card.activa{flex-basis:150px;height:clamp(132px,26dvh,170px);transform:none}
 }
 @media (prefers-reduced-motion:reduce){
   .ps-layer,.ps-layer .ps-ken,.card,.portal-visual-banner,.focus-cta{animation:none !important;transition:none !important}
@@ -571,6 +575,6 @@ body.portal-cerrado .ps-tint{filter:blur(6px);pointer-events:none}
   .main{padding:2px 20px 12px}
   .panel-top h2,.focus-title{font-size:clamp(22px,3.6vw,34px)}
   .focus-cta{margin-top:10px;padding:11px 20px}
-  .card{height:clamp(124px,20vh,180px)}
-  .card.activa{height:clamp(140px,22vh,210px)}
+  .card{height:clamp(120px,20dvh,180px)}
+  .card.activa{height:clamp(132px,23dvh,200px)}
 }
