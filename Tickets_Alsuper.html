@@ -220,7 +220,7 @@ img{max-width:100%}
 .app.side-collapsed{grid-template-columns:0 1fr}
 .app.side-collapsed .side{transform:translateX(-100%);visibility:hidden}
 .side{transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s,background .35s,border-color .35s;overflow-x:hidden}
-.side-close{display:none;margin-left:auto}
+.icon-btn.side-close{display:none;margin-left:auto}
 .side-backdrop{display:none}
 .app.enter{animation:appIn .7s cubic-bezier(.2,.8,.2,1)}
 @keyframes appIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
@@ -372,6 +372,12 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .tbl tr.row{cursor:pointer;transition:background .15s}
 .tbl tr.row:hover{background:var(--hover)}
 .tbl tr.row:last-child td{border-bottom:0}
+.tbl tr.g-head td{background:color-mix(in srgb,var(--gc) 16%,var(--surface));color:var(--gc);font-weight:700;font-size:13px;letter-spacing:.6px;text-transform:uppercase;padding:9px 14px;border-left:5px solid var(--gc);border-bottom:1px solid color-mix(in srgb,var(--gc) 25%,transparent)}
+.tbl tr.g-head .g-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gc);margin-right:9px;vertical-align:1px}
+.tbl tr.g-head .g-n{margin-left:10px;background:var(--gc);color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;letter-spacing:0}
+.tbl tr.g-row td{background:color-mix(in srgb,var(--gc) 6%,var(--surface))}
+.tbl tr.g-row td:first-child{border-left:5px solid color-mix(in srgb,var(--gc) 45%,transparent)}
+.tbl tr.g-row:hover td{background:color-mix(in srgb,var(--gc) 12%,var(--surface))}
 .folio{font-weight:700;color:var(--title);font-variant-numeric:tabular-nums;white-space:nowrap}
 .t-title{font-weight:700;color:var(--head)}
 .t-sub{font-size:12.5px;color:var(--text2);display:flex;align-items:center;gap:5px;margin-top:2px}
@@ -444,6 +450,19 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .opt:hover img{transform:scale(1.06) rotate(-3deg)}
 .opt .check{position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .opt.on .check{transform:scale(1)}
+.fam-list{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.fam-list .fam{flex-direction:column;align-items:flex-start;gap:8px;padding:14px}
+.fam-list .fam .e-ic{width:38px;height:38px;border-radius:10px}
+.fam-list .fam small{display:block;line-height:1.3}
+.fam:disabled{opacity:.45;cursor:not-allowed;transform:none;border-color:var(--card-b)}
+.fam-otro .e-ic{background:color-mix(in srgb,var(--purple) 22%,var(--surface))!important;color:var(--purple)!important}
+@media (max-width:1200px){.fam-list{grid-template-columns:repeat(2,1fr)}}
+.fam{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;border:2px solid var(--card-b);background:var(--surface);text-align:left;transition:all .2s}
+.fam:hover{border-color:var(--purple);transform:translateY(-2px)}
+.fam.on{border-color:var(--blue);background:var(--card);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 15%,transparent)}
+.fam .e-ic{width:44px;height:44px;border-radius:12px;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
+.fam b{display:block;font-size:16px;color:var(--head)}
+.fam small{color:var(--text2);font-size:12.5px}
 .eq-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .eq{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:13px;border:1.5px solid var(--card-b);background:var(--surface);text-align:left;transition:all .2s}
 .eq:hover{border-color:var(--purple)}
@@ -459,6 +478,16 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .pp{padding:12px;border-radius:13px;border:1.5px solid var(--card-b);background:var(--surface);text-align:left;transition:all .2s;position:relative;overflow:hidden}
 .pp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pc)}
 .pp:hover{transform:translateY(-2px)}
+.prio-pick.prio-auto{grid-template-columns:repeat(3,1fr)}
+.prio-pick.prio-auto .pp{opacity:.45;cursor:default}
+.prio-pick.prio-auto.manual .pp{opacity:1;cursor:pointer}
+.prio-pick.prio-auto.manual .pp:hover{transform:translateY(-2px)}
+.cat-otros{border-style:dashed;display:inline-flex;align-items:center;gap:6px}
+.prio-pick.prio-auto .pp:hover{transform:none}
+.prio-pick.prio-auto .pp.on{opacity:1;background:color-mix(in srgb,var(--pc) 9%,var(--surface))}
+.cat .cat-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pc);margin-right:7px;vertical-align:1px}
+.inc-info{margin-top:12px;padding:12px 14px;border-radius:12px;border-left:4px solid var(--pc);background:color-mix(in srgb,var(--pc) 8%,var(--surface));display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--text)}
+.inc-info p{margin:0;flex-basis:100%;color:var(--text2)}
 .pp.on{border-color:var(--pc);box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 20%,transparent)}
 .pp b{display:block;color:var(--head)}
 .pp small{display:block;font-size:12px;color:var(--text2);line-height:1.3;margin-top:2px}
@@ -660,7 +689,7 @@ img.sp-err{background:var(--red-bg);outline:1px dashed var(--red-b)}
   .app,.app.side-collapsed{grid-template-columns:1fr}
   .side,.app.side-collapsed .side{position:fixed;left:0;top:0;width:280px;max-width:86vw;transform:translateX(-100%);visibility:visible;box-shadow:var(--shadow-l);z-index:40}
   .app.nav-open .side{transform:none}
-  .side-close{display:grid}
+  .icon-btn.side-close{display:grid}
   .side-backdrop{display:block;position:fixed;inset:0;z-index:39;background:rgba(12,20,40,.5);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .3s}
   .app.nav-open .side-backdrop{opacity:1;pointer-events:auto}
   .search{display:none}
@@ -675,7 +704,8 @@ img.sp-err{background:var(--red-bg);outline:1px dashed var(--red-b)}
   .tbl .hide-m{display:none}
   .summary dl{grid-template-columns:1fr}
 }
-@media (max-width:560px){.g4{grid-template-columns:1fr 1fr}.choice{grid-template-columns:1fr}.kpi .k-val{font-size:26px}}
+.fam-list{}
+@media (max-width:560px){.fam-list{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.choice{grid-template-columns:1fr}.kpi .k-val{font-size:26px}}
 
 /* =========================================================
    MOVIMIENTO REDUCIDO: todo quieto pero completo
@@ -789,12 +819,6 @@ img.sp-err{background:var(--red-bg);outline:1px dashed var(--red-b)}
         </div>
       </div>
 
-      <!-- Accesos de demostración -->
-      <aside class="demo-panel" aria-label="Accesos de demostración">
-        <h3>Accesos de prueba</h3>
-        <p>Toca una cuenta para llenar el formulario.</p>
-        <div id="demoAccs"></div>
-      </aside>
     </div>
   </div>
   <div class="sr-only" aria-live="polite" id="ottoLive"></div>
@@ -964,6 +988,8 @@ const ICONS = {
   printer:'<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
   sparkle:'<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>',
   folder:'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+  ride:'<path d="M4 17h16"/><path d="M6 17l1.5-6h9l1.5 6"/><path d="M10 11V7h3l2 4"/><circle cx="7.5" cy="18.5" r="2"/><circle cx="16.5" cy="18.5" r="2"/>',
+  scale:'<rect x="4" y="3" width="16" height="18" rx="4"/><path d="M8.5 9a4.5 4.5 0 0 1 7 0"/><path d="m12 9 1.5-2"/><path d="M9 16h6"/>',
   swap:'<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>'
 };
 const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
@@ -975,17 +1001,43 @@ const STORES_RAW = `Alsuper Fuentes Mares|Alsuper Lerdo|Alsuper Pacheco|Alsuper 
 const STORES = STORES_RAW.split('|');
 
 /* Equipos simulados por tienda (en producción vendrán del catálogo) */
-const EQ_TYPES = ['Peluchera Muñelocos Classic', 'Peluchera Muñelocos Mini', 'Grúa doble Muñelocos', 'Máquina de destreza', 'Máquina de cápsulas'];
+/* Familias de equipo */
+const FAMILIAS = {
+  pelucheras: {n: 'Pelucheras', d: 'Grúas de peluche', ic: 'claw', tipos: ['Peluchera Muñelocos Classic', 'Peluchera Muñelocos Mini', 'Peluchera Muñelocos Plus', 'Grúa doble Muñelocos']},
+  montables:  {n: 'Montables',  d: 'Kiddie rides',     ic: 'ride', tipos: ['Montable Kiddie Ride · Tren', 'Montable Kiddie Ride · Carrito', 'Montable Kiddie Ride · Caballito']},
+  basculas:   {n: 'Básculas',   d: 'Centros de salud', ic: 'scale', tipos: ['Báscula Centro de Salud']},
+  otro:       {n: 'Otro / no sé cuál', d: 'Lo identificamos nosotros', ic: 'search', tipos: []}
+};
+const famOf = t => t && t.scope === 'equipo' ? ((t.equipo && t.equipo.familia) || 'pelucheras') : null;
 function equiposDe(store) {
   const i = STORES.indexOf(store); if (i < 0) return [];
-  const n = 1 + (i % 3);
-  return Array.from({length: n}, (_, j) => ({code: 'MUN-' + String(1040 + i * 7 + j * 3).padStart(4, '0'), name: EQ_TYPES[(i + j * 2) % EQ_TYPES.length]}));
+  const cuenta = {pelucheras: 1 + (i % 3), montables: 1 + ((i + 1) % 2), basculas: i % 3 === 2 ? 0 : 1};
+  const out = []; let k = 0;
+  Object.entries(cuenta).forEach(([fam, n]) => { for (let j = 0; j < n; j++) { const tp = FAMILIAS[fam].tipos; out.push({code: 'MUN-' + String(1040 + i * 9 + k * 3).padStart(4, '0'), name: tp[(i + j) % tp.length], familia: fam}); k++; } });
+  return out;
 }
 
-const FALLAS = {
-  equipo: ['No acepta monedas o billetes', 'Garra sin fuerza o descalibrada', 'No enciende', 'Sin premios / producto agotado', 'Atasco de premio', 'Pantalla o luces dañadas', 'Vidrio o gabinete dañado', 'Otro'],
-  local: ['Sin energía eléctrica en el espacio', 'Reubicación del equipo', 'Limpieza del área', 'Señalización o letrero', 'Seguridad o vandalismo', 'Queja de clientes', 'Otro']
-};
+/* Clasificación de incidencias ALSUPER (definición de prioridades) */
+const INCIDENCIAS = [
+  {n: 'Equipos fuera de servicio', seg: 'equipo', p: 'critica', area: 'Operaciones', d: 'Máquinas descompuestas o sin funcionamiento.'},
+  {n: 'Fallas mecánicas', seg: 'equipo', p: 'critica', area: 'Operaciones', d: 'Tenazas enredadas, ruidos de fricción y fallas en mecanismos.'},
+  {n: 'Desconexión de equipos', seg: 'equipo', p: 'critica', area: 'Operaciones / Comercial', d: 'Desconexiones realizadas por personal de tienda o terceros.'},
+  {n: 'Falta de abastecimiento', seg: 'equipo', p: 'critica', area: 'Operaciones', d: 'Pelucheras vacías o con mercancía insuficiente.'},
+  {n: 'Restricción de acceso', seg: 'equipo', p: 'alta', area: 'Operación', d: 'Impedimento de ingreso al personal operativo o técnico.'},
+  {n: 'Ubicación de instalación incorrecta', seg: 'equipo', p: 'media', area: 'Operaciones / Comercial', d: 'Equipos colocados fuera de los espacios autorizados.'},
+  {n: 'Obstrucción de equipos', seg: 'equipo', p: 'media', area: 'Operación', d: 'Objetos que afectan la visibilidad o accesibilidad de las máquinas: hidrantes, extintores o temas de seguridad.'},
+  {n: 'Limpieza de equipos', seg: 'equipo', p: 'media', area: 'Operaciones', d: 'Falta de limpieza y mantenimiento superficial de las máquinas.'},
+  {n: 'Fallas en instalaciones eléctricas', seg: 'local', p: 'critica', area: 'Arquitectura / Comercial', d: ''},
+  {n: 'Desprendimiento de elementos', seg: 'local', p: 'critica', area: 'Arquitectura / Comercial', d: ''},
+  {n: 'Deterioro de local', seg: 'local', p: 'alta', area: 'Arquitectura / Comercial', d: ''},
+  {n: 'Marquesinas', seg: 'local', p: 'media', area: 'Arquitectura / Comercial', d: ''},
+  {n: 'Limpieza de locales', seg: 'local', p: 'media', area: 'Operaciones', d: 'Falta de limpieza general del espacio comercial.'}
+];
+const OTROS = 'Otros';
+const incDe = n => INCIDENCIAS.find(x => x.n === n);
+const _incEq = INCIDENCIAS.filter(x => x.seg === 'equipo').map(x => x.n), _incLoc = INCIDENCIAS.filter(x => x.seg === 'local').map(x => x.n);
+const FALLAS_FAM = {pelucheras: _incEq, montables: _incEq, basculas: _incEq, otro: _incEq};
+const FALLAS = {equipo: _incEq, local: _incLoc};
 
 /* Prioridades con tiempos de respuesta y de solución (SLA, horas naturales) */
 const PRIOS = {
@@ -1007,20 +1059,23 @@ const STATUS_ORDER = Object.keys(STATUS);
 const OPEN = s => s !== 'CERRADO';
 
 const USERS = [
-  {id: 'u1', name: 'Mariana López',      ini: 'ML', email: 'mariana.lopez@alsuper.com',   pass: 'Alsuper2026', org: 'als', role: 'cliente', title: 'Gerente de tienda · Alsuper Fuentes Mares', store: 'Alsuper Fuentes Mares'},
-  {id: 'u2', name: 'Jorge Ramírez',      ini: 'JR', email: 'jorge.ramirez@alsuper.com',   pass: 'Alsuper2026', org: 'als', role: 'cliente', title: 'Supervisor de zona · Alsuper', store: null},
-  {id: 'u3', name: 'Julio César Chávez', ini: 'JC', email: 'julio.chavez@alvaco.com.mx',  pass: 'Alvaco2026',  org: 'alv', role: 'soporte', title: 'Soporte · Inteligencia Comercial ALVACO'},
-  {id: 'u4', name: 'David Castillo',     ini: 'DC', email: 'david.castillo@alvaco.com.mx', pass: 'Alvaco2026', org: 'alv', role: 'soporte', title: 'Coordinador de Inteligencia Comercial · ALVACO'}
+  {id: 'u1', name: "Aurora García Navarrete", ini: 'AG', email: 'aurora.garcia@alsuper.com', h: 'ea4411c6a4599c06abda4f51c348020b81635f40631bf316d529a8582a6a17bb', org: 'als', role: 'cliente', admin: false, rol: 'Solicitante', puesto: "Alsuper", title: "Alsuper", store: null},
+  {id: 'u5', name: "Liliana Rincón", ini: 'LR', email: 'liliana.rincon@alvaco.com.mx', h: '88cdb7548c67e28c7670e5ffc517590ad0871ae54b85b2d9c94152cdbfb9563c', org: 'alv', role: 'soporte', admin: true, rol: 'Administradora', puesto: "Directora de Comercialización", title: "Directora de Comercialización · Administradora", store: null},
+  {id: 'u6', name: "Jesús Campos", ini: 'JC', email: 'jcampos@alvaco.com.mx', h: '4319b6017480387cb5d69f535ecfbecf086c6fae02154897ebe82df85e30ca60', org: 'alv', role: 'soporte', admin: true, rol: 'Administrador', puesto: "Director Jurídico e Interino de Comercialización", title: "Director Jurídico e Interino de Comercialización · Administrador", store: null},
+  {id: 'u4', name: "David Castillo", ini: 'DC', email: 'david.castillo@alvaco.com.mx', h: '32d46ce27114426f312e16c0d6fc8c79ab41f93da742d0675b5d2a249e3c9bcb', org: 'alv', role: 'soporte', admin: true, rol: 'Administrador', puesto: "Coordinador de Inteligencia Comercial", title: "Coordinador de Inteligencia Comercial · Administrador", store: null},
+  {id: 'u3', name: "Julio Chávez", ini: 'JC', email: 'julio.chavez@alvaco.com.mx', h: '2b258f9e3de7486497c57c042763d5c77810e9de2e3647338c3ef3e25680e106', org: 'alv', role: 'soporte', admin: true, rol: 'Administrador', puesto: "Ejecutivo de Inteligencia Comercial", title: "Ejecutivo de Inteligencia Comercial · Administrador", store: null},
+  {id: 'u7', name: "Mónica Patiño", ini: 'MP', email: 'monica.vazquez@alvaco.com.mx', h: '584abcbca80eb6a1bedb4757d6b211264b9df70765d78fe910ed708c7f322b1a', org: 'alv', role: 'soporte', admin: false, rol: 'Agente de soporte', puesto: "Coordinadora de Arquitectura", title: "Coordinadora de Arquitectura · Agente de soporte", store: null},
+  {id: 'u8', name: "Maya Hernández", ini: 'MH', email: 'maya.hernandez@alvaco.com.mx', h: '9f27b0cb6ab4d57ba396e89dd7ac0aa390cfa2ea2b810c584458e76348e95b91', org: 'alv', role: 'soporte', admin: false, rol: 'Agente de soporte', puesto: "KAM", title: "KAM · Agente de soporte", store: null},
+  {id: 'u9', name: "Aldo González", ini: 'AG', email: 'alejandro.gonzalez@alvaco.com.mx', h: '77b5e8b5317589ddf0e779659edb40eccc8968b5faca9d1f391428fb29693704', org: 'alv', role: 'soporte', admin: false, rol: 'Agente de soporte', puesto: "Coordinador de KAE's", title: "Coordinador de KAE's · Agente de soporte", store: null},
+  {id: 'u10', name: "Sharoon Zepeda", ini: 'SZ', email: 'sharoon.zepeda@alvaco.com.mx', h: '3db8e5c3b40dc14a89893603a77847186e318f6334ca57ef7ac5dae60bb6d856', org: 'alv', role: 'soporte', admin: false, rol: 'Agente de soporte', puesto: "KAE", title: "KAE · Agente de soporte", store: null}
 ];
-const STAFF = [ /* Personas asignables que no inician sesión en la demo */
-  {id: 't1', name: 'Luis Herrera', ini: 'LH', org: 'alv', title: 'Técnico de campo · Chihuahua'},
-  {id: 't2', name: 'Ana Torres',   ini: 'AT', org: 'alv', title: 'Técnica de campo · Laguna'},
+const STAFF = [
   {id: 'sys', name: 'Otto · Asistente', ini: 'OT', org: 'sys', title: 'Mensajes automáticos'}
 ];
 const PEOPLE = [...USERS, ...STAFF];
 const person = id => PEOPLE.find(p => p.id === id) || {name: '—', ini: '?', org: 'sys', title: ''};
 const firstName = id => person(id).name.split(' ')[0];
-const ASSIGNABLE = ['u3', 'u4', 't1', 't2'];
+const ASSIGNABLE = USERS.filter(u => u.org === 'alv').map(u => u.id);
 const QUICK = ['Recibido, ya lo estamos revisando.', 'Un técnico va en camino.', '¿Nos compartes una foto del equipo?', 'Ya quedó funcionando, ¿lo pueden confirmar?', 'Estamos esperando la refacción.'];
 
 /* =========================================================
@@ -1053,7 +1108,7 @@ function newTicket(o) {
   const t = {
     id: o.folio || 'T' + o.seq, folio: o.folio || 'ALS-' + String(o.seq).padStart(4, '0'), createdAt: o.at, createdBy: o.by,
     store: o.store, scope: o.scope, equipo: o.equipo || null, category: o.category, priority: o.priority,
-    title: o.title, description: o.description, photos: o.photos || [], contact: o.contact || '',
+    title: o.title, description: o.description, area: o.area || (incDe(o.category) || {}).area || '', photos: o.photos || [], contact: o.contact || '',
     status: 'ABIERTO', assignee: null, firstResponseAt: null, resolvedAt: null, closedAt: null,
     respDue: o.at + P.resp * H, solDue: o.at + P.sol * H, visitAt: null, rating: null, reopenCount: 0, messages: []
   };
@@ -1080,29 +1135,29 @@ function seed() {
     });
     T.push(t);
   };
-  mk(119, .4, 'u2', 'Alsuper Chihuahua 2000', 'equipo', 0, 'Pantalla o luces dañadas', 'baja', 'Luces de la marquesina apagadas', 'La máquina funciona, pero la marquesina no prende desde ayer en la tarde.');
+  mk(119, .4, 'u1', 'Alsuper Chihuahua 2000', 'equipo', 0, 'Pantalla o luces dañadas', 'baja', 'Luces de la marquesina apagadas', 'La máquina funciona, pero la marquesina no prende desde ayer en la tarde.');
   mk(118, 1.2, 'u1', 'Alsuper Fuentes Mares', 'equipo', 0, 'Garra sin fuerza o descalibrada', 'alta', 'La garra no sujeta ningún peluche', 'Varios clientes se quejaron: la garra baja pero suelta todo de inmediato.', [['m', .3, 'u1', 'Adjunto el video por WhatsApp a la supervisora, por si lo necesitan.']]);
-  mk(117, 3, 'u2', 'Alsuper Juventud', 'equipo', 1, 'No acepta monedas o billetes', 'critica', 'Se traga las monedas y no da crédito', 'El monedero recibe la moneda pero no suma crédito. Ya van 4 clientes molestos.');
+  mk(117, 3, 'u1', 'Alsuper Juventud', 'equipo', 1, 'No acepta monedas o billetes', 'critica', 'Se traga las monedas y no da crédito', 'El monedero recibe la moneda pero no suma crédito. Ya van 4 clientes molestos.');
   mk(116, 20, 'u1', 'Alsuper Vallarta', 'local', 0, 'Reubicación del equipo', 'media', 'Mover el equipo por remodelación de la entrada', 'La próxima semana se remodela el acceso principal; necesitamos moverlo cerca de cajas.', [
-    ['m', 1.5, 'u3', 'Hola Mariana, recibido. ¿Nos confirmas la fecha exacta de la remodelación?'], ['s', 1.6, 'u3', 'EN_REVISION'], ['m', 3, 'u1', 'Inicia el lunes a las 7:00.'], ['a', 3.2, 'u3', 'u3']]);
-  mk(115, 26, 'u2', 'Alsuper Delicias Sur', 'equipo', 0, 'No enciende', 'alta', 'El equipo no enciende después del apagón', 'Hubo un apagón en la plaza y desde entonces el equipo no prende.', [
-    ['s', .8, 'u4', 'EN_REVISION'], ['a', 1, 'u4', 't1'], ['s', 2, 'u4', 'EN_PROCESO', 'Se programa visita del técnico.'], ['v', 2.1, 'u4', 3], ['m', 2.2, 'u4', 'Luis Herrera pasará hoy. Probablemente sea la fuente de poder.']]);
+    ['m', 1.5, 'u3', 'Hola Aurora, recibido. ¿Nos confirmas la fecha exacta de la remodelación?'], ['s', 1.6, 'u3', 'EN_REVISION'], ['m', 3, 'u1', 'Inicia el lunes a las 7:00.'], ['a', 3.2, 'u3', 'u3']]);
+  mk(115, 26, 'u1', 'Alsuper Delicias Sur', 'equipo', 0, 'No enciende', 'alta', 'El equipo no enciende después del apagón', 'Hubo un apagón en la plaza y desde entonces el equipo no prende.', [
+    ['s', .8, 'u4', 'EN_REVISION'], ['a', 1, 'u4', 'u7'], ['s', 2, 'u4', 'EN_PROCESO', 'Se programa visita del técnico.'], ['v', 2.1, 'u4', 3], ['m', 2.2, 'u4', 'Mónica pasará hoy. Probablemente sea la fuente de poder.']]);
   mk(114, 30, 'u1', 'Alsuper Parral', 'equipo', 0, 'Sin premios / producto agotado', 'media', 'La peluchera se quedó sin peluches', 'Solo quedan 3 peluches en la vitrina.', [
-    ['s', 1, 'u3', 'EN_PROCESO'], ['a', 1.1, 'u3', 't1'], ['s', 4, 'u3', 'EN_ESPERA', 'Esperando surtido del almacén de Chihuahua.']]);
-  mk(113, 40, 'u2', 'Alsuper Las Torres', 'equipo', 0, 'Atasco de premio', 'baja', 'Peluche atorado en la salida', 'Un peluche se quedó atorado en la compuerta de premios.', [
-    ['s', 2, 'u4', 'EN_PROCESO'], ['a', 2.1, 'u4', 't2'], ['m', 30, 'u4', 'Ana Torres liberó la compuerta y ajustó el sensor de premios.'], ['s', 38, 'u4', 'CIERRE_SOLICITADO', 'Se liberó el atasco y se ajustó el sensor.']]);
+    ['s', 1, 'u3', 'EN_PROCESO'], ['a', 1.1, 'u3', 'u7'], ['s', 4, 'u3', 'EN_ESPERA', 'Esperando surtido del almacén de Chihuahua.']]);
+  mk(113, 40, 'u1', 'Alsuper Las Torres', 'equipo', 0, 'Atasco de premio', 'baja', 'Peluche atorado en la salida', 'Un peluche se quedó atorado en la compuerta de premios.', [
+    ['s', 2, 'u4', 'EN_PROCESO'], ['a', 2.1, 'u4', 'u9'], ['m', 30, 'u4', 'Aldo liberó la compuerta y ajustó el sensor de premios.'], ['s', 38, 'u4', 'CIERRE_SOLICITADO', 'Se liberó el atasco y se ajustó el sensor.']]);
   mk(112, 50, 'u1', 'Alsuper Fuentes Mares', 'local', 0, 'Limpieza del área', 'baja', 'Área del equipo con basura acumulada', 'Detrás del equipo se acumula basura y polvo.', [
     ['s', 3, 'u3', 'EN_PROCESO'], ['m', 44, 'u3', 'El promotor limpió el área y se dejó un recordatorio en la ruta semanal.'], ['s', 45, 'u3', 'CIERRE_SOLICITADO', 'Área limpia; se agregó a la ruta semanal.']]);
-  mk(111, 96, 'u2', 'Alsuper Satelite', 'equipo', 0, 'Pantalla o luces dañadas', 'media', 'Pantalla con rayas', 'La pantalla de precios muestra rayas verticales.', [
-    ['s', 1, 'u3', 'EN_PROCESO'], ['a', 1.2, 'u3', 't1'], ['s', 20, 'u3', 'CIERRE_SOLICITADO', 'Se cambió el cable de video.'], ['s', 22, 'u2', 'CERRADO', 'Todo bien, gracias.', 5, 'Muy rápido.']]);
+  mk(111, 96, 'u1', 'Alsuper Satelite', 'equipo', 0, 'Pantalla o luces dañadas', 'media', 'Pantalla con rayas', 'La pantalla de precios muestra rayas verticales.', [
+    ['s', 1, 'u3', 'EN_PROCESO'], ['a', 1.2, 'u3', 'u7'], ['s', 20, 'u3', 'CIERRE_SOLICITADO', 'Se cambió el cable de video.'], ['s', 22, 'u1', 'CERRADO', 'Todo bien, gracias.', 5, 'Muy rápido.']]);
   mk(110, 120, 'u1', 'Alsuper Guadian', 'equipo', 1, 'Vidrio o gabinete dañado', 'alta', 'Vidrio estrellado por un carrito', 'Un carrito golpeó el vidrio lateral.', [
-    ['s', 1.5, 'u4', 'EN_PROCESO'], ['a', 1.6, 'u4', 't2'], ['s', 26, 'u4', 'CIERRE_SOLICITADO', 'Se reemplazó el vidrio.'], ['s', 30, 'u1', 'CERRADO', '', 4, '']]);
-  mk(109, 144, 'u2', 'Alsuper Ramos Arizpe', 'local', 0, 'Sin energía eléctrica en el espacio', 'critica', 'Contacto sin corriente', 'El contacto donde se conecta el equipo no tiene corriente.', [
-    ['s', .5, 'u3', 'EN_PROCESO'], ['s', 6, 'u3', 'CIERRE_SOLICITADO', 'Mantenimiento de la tienda cambió el contacto.'], ['s', 7, 'u2', 'CERRADO', '', 5, 'Excelente seguimiento.']]);
+    ['s', 1.5, 'u4', 'EN_PROCESO'], ['a', 1.6, 'u4', 'u9'], ['s', 26, 'u4', 'CIERRE_SOLICITADO', 'Se reemplazó el vidrio.'], ['s', 30, 'u1', 'CERRADO', '', 4, '']]);
+  mk(109, 144, 'u1', 'Alsuper Ramos Arizpe', 'local', 0, 'Sin energía eléctrica en el espacio', 'critica', 'Contacto sin corriente', 'El contacto donde se conecta el equipo no tiene corriente.', [
+    ['s', .5, 'u3', 'EN_PROCESO'], ['s', 6, 'u3', 'CIERRE_SOLICITADO', 'Mantenimiento de la tienda cambió el contacto.'], ['s', 7, 'u1', 'CERRADO', '', 5, 'Excelente seguimiento.']]);
   mk(108, 192, 'u1', 'Alsuper Fresnillo', 'equipo', 0, 'No acepta monedas o billetes', 'media', 'El billetero rechaza billetes de $20', 'Solo acepta monedas.', [
     ['s', 3, 'u4', 'EN_PROCESO'], ['s', 30, 'u4', 'CIERRE_SOLICITADO', 'Se limpió el billetero.'], ['s', 34, 'u1', 'EN_PROCESO', 'Sigue rechazando billetes.', null, null, true], ['s', 46, 'u4', 'CIERRE_SOLICITADO', 'Se cambió el billetero completo.'], ['s', 50, 'u1', 'CERRADO', '', 3, 'Tardó, pero quedó.']]);
-  mk(107, 216, 'u2', 'Alsuper Nazas', 'equipo', 0, 'Garra sin fuerza o descalibrada', 'baja', 'Garra débil', 'La garra tiene poca fuerza.', [
-    ['s', 2, 'u3', 'EN_PROCESO'], ['s', 20, 'u3', 'CIERRE_SOLICITADO', 'Se calibró la garra.'], ['s', 24, 'u2', 'CERRADO', '', 5, '']]);
+  mk(107, 216, 'u1', 'Alsuper Nazas', 'equipo', 0, 'Garra sin fuerza o descalibrada', 'baja', 'Garra débil', 'La garra tiene poca fuerza.', [
+    ['s', 2, 'u3', 'EN_PROCESO'], ['s', 20, 'u3', 'CIERRE_SOLICITADO', 'Se calibró la garra.'], ['s', 24, 'u1', 'CERRADO', '', 5, '']]);
   mk(106, 288, 'u1', 'Alsuper Calera', 'local', 0, 'Señalización o letrero', 'baja', 'Falta el letrero de instrucciones', 'Se cayó el letrero con las instrucciones de juego.', [
     ['s', 6, 'u4', 'EN_PROCESO'], ['s', 50, 'u4', 'CIERRE_SOLICITADO', 'Se colocó letrero nuevo.'], ['s', 60, 'u1', 'CERRADO', '', 4, '']]);
   db.tickets = T; db.seq = 120; db.seen = {}; USERS.forEach(u => { db.seen[u.id] = now - 5 * H; });
@@ -1119,10 +1174,30 @@ function saveDB() {
   catch (e) { toast('El almacenamiento de la demo está lleno. Restablece los datos de prueba desde tu menú.', 'warn'); return false; }
 }
 
+/* SHA-256 en JS puro (funciona igual en file:// y https) */
+function sha256(str) {
+  const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const b = Array.from(new TextEncoder().encode(str)), l = b.length * 8;
+  b.push(0x80); while (b.length % 64 !== 56) b.push(0);
+  for (let i = 7; i >= 0; i--) b.push(i > 3 ? 0 : (l >>> (i * 8)) & 255);
+  let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const r = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let o = 0; o < b.length; o += 64) {
+    const w = new Array(64);
+    for (let i = 0; i < 16; i++) w[i] = (b[o+4*i] << 24) | (b[o+4*i+1] << 16) | (b[o+4*i+2] << 8) | b[o+4*i+3];
+    for (let i = 16; i < 64; i++) { const s0 = r(w[i-15],7) ^ r(w[i-15],18) ^ (w[i-15] >>> 3), s1 = r(w[i-2],17) ^ r(w[i-2],19) ^ (w[i-2] >>> 10); w[i] = (w[i-16] + s0 + w[i-7] + s1) | 0; }
+    let [a, bb, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) { const t1 = (h + (r(e,6) ^ r(e,11) ^ r(e,25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0, t2 = ((r(a,2) ^ r(a,13) ^ r(a,22)) + ((a & bb) ^ (a & c) ^ (bb & c))) | 0; h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = bb; bb = a; a = (t1 + t2) | 0; }
+    H = H.map((x, i) => (x + [a, bb, c, d, e, f, g, h][i]) | 0);
+  }
+  return H.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
+}
+
 /* Validación de acceso simulada · aislada para conectarla después a Supabase */
 function entrar(correo, contrasena) {
   return new Promise((ok, fail) => setTimeout(() => {
-    const u = USERS.find(x => x.email === String(correo).trim().toLowerCase() && x.pass === contrasena);
+    const em = String(correo).trim().toLowerCase(), h = sha256('alsuper|' + em + '|' + contrasena);
+    const u = USERS.find(x => x.email === em && x.h === h);
     u ? ok(u) : fail(new Error('credenciales'));
   }, 650));
 }
@@ -1347,26 +1422,6 @@ const Login = (() => {
         pass.select();
       }
     });
-    /* Accesos demo: llenan el formulario con efecto de escritura */
-    $('#demoAccs').innerHTML = USERS.map(u => `<button type="button" class="demo-acc" data-u="${u.id}">
-        ${av(u.id)}<span><b>${esc(u.name)} <span class="tag ${u.org}">${u.org === 'als' ? 'Alsuper' : 'ALVACO'}</span></b>
-        <small>${esc(u.role === 'cliente' ? 'Vista de tienda: levanta y sigue reportes' : 'Vista de soporte: atiende y resuelve')}</small>
-        <small>${esc(u.email)} · <code>${esc(u.pass)}</code></small></span></button>`).join('');
-    $('#demoAccs').addEventListener('click', e => {
-      const b = e.target.closest('[data-u]'); if (!b || busy) return;
-      const u = USERS.find(x => x.id === b.dataset.u), my = ++typingFill;
-      email.value = ''; pass.value = ''; err.textContent = '';
-      otto.classList.add('look'); say(`Llenando la cuenta de ${u.name.split(' ')[0]}…`);
-      const type = async (el, txt) => { for (let i = 1; i <= txt.length; i++) { if (my !== typingFill) return false; el.value = txt.slice(0, i); await sleep(REDUCED ? 0 : 18); } return true; };
-      (async () => {
-        if (!await type(email, u.email)) return;
-        otto.classList.remove('look'); otto.classList.add('cover');
-        if (!await type(pass, u.pass)) return;
-        await sleep(200); otto.classList.remove('cover');
-        say('¡Listo! Presiona ENTRAR o la tecla Enter.');
-        btn.focus();
-      })();
-    });
   }
 
   function init() {
@@ -1425,14 +1480,14 @@ const App = (() => {
   function shell() {
     const u = S.me, cli = isCli();
     NAV.soporte = NAV.soporte.filter(x => x[0] !== 'conexion');
-    if (CONFIG_MODE && !cli) NAV.soporte.push(['conexion', 'swap', 'Conexión SharePoint']);
+    if (CONFIG_MODE && !cli && u.admin) NAV.soporte.push(['conexion', 'swap', 'Conexión SharePoint']);
     $('#app').innerHTML = `
     <aside class="side" id="side">
       <div class="brand"><div class="brand-mark"><img src="${IMG.otto_t1}" alt=""></div><div><b>TICKETS</b><small>ALVACO · Muñelocos</small></div><button class="icon-btn side-close" data-a="navClose" aria-label="Cerrar menú">${ic('x')}</button></div>
       <div class="client-card"><img src="${IMG.alsuper}" alt="Alsuper"><span>Cliente</span></div>
-      <div class="nav-h">${cli ? 'Mi tienda' : 'Soporte ALVACO'}</div>
+      <div class="nav-h">${cli ? 'Solicitudes Alsuper' : 'Soporte ALVACO'}</div>
       <nav class="nav" id="nav">${NAV[u.role].map(([p, i, l]) => `<a href="#${p}" data-a="nav" data-p="${p}">${ic(i)}<span>${l}</span><span class="badge hidden" data-badge="${p}"></span></a>`).join('')}</nav>
-      <div class="side-foot"><button class="me" data-a="usermenu" aria-haspopup="menu">${av(u.id)}<span style="flex:1;min-width:0"><b>${esc(u.name)}</b><small>${u.org === 'als' ? 'Alsuper' : 'ALVACO'} · ${cli ? 'Tienda' : 'Soporte'}</small></span>${ic('down', 'sm')}</button></div>
+      <div class="side-foot"><button class="me" data-a="usermenu" aria-haspopup="menu">${av(u.id)}<span style="flex:1;min-width:0"><b>${esc(u.name)}</b><small>${u.org === 'als' ? 'Alsuper' : 'ALVACO'} · ${esc(u.rol)}</small></span>${ic('down', 'sm')}</button></div>
     </aside>
     <div class="side-backdrop" data-a="navClose"></div>
     <div class="main">
@@ -1469,7 +1524,7 @@ const App = (() => {
     c.classList.toggle('calm', !!opt.calm);
     const P = {inicio: pInicio, nuevo: pNuevo, reportes: pLista, bandeja: pLista, detalle: pDetalle, dashboard: pDash, guia: pGuia, conexion: pConexion};
     if (SP.on() && !S.synced && !S.syncErr && !['nuevo', 'guia', 'conexion'].includes(S.route.page)) { c.innerHTML = skeleton(); markNav(); return; }
-    if (S.route.page === 'conexion' && (isCli() || !CONFIG_MODE)) S.route.page = isCli() ? 'inicio' : 'dashboard';
+    if (S.route.page === 'conexion' && (isCli() || !CONFIG_MODE || !S.me.admin)) S.route.page = isCli() ? 'inicio' : 'dashboard';
     c.innerHTML = syncBanner() + (P[S.route.page] || pInicio)();
     markNav(); after(opt);
     if (focused && $('#composer')) { const x = $('#composer'); x.focus(); x.setSelectionRange(x.value.length, x.value.length); }
@@ -1558,44 +1613,54 @@ const App = (() => {
   function filtered() {
     const f = S.f, q = norm(f.q);
     return all().filter(t =>
-      (f.status === 'all' || (f.status === 'late' ? isLate(t) : t.status === f.status)) &&
-      (!f.store || t.store === f.store) && (!f.prio || t.priority === f.prio) &&
+      (f.status === 'all' || (f.status === 'open' ? t.status !== 'CERRADO' : f.status === 'late' ? isLate(t) : t.status === f.status)) &&
+      (!f.store || t.store === f.store) && (!f.prio || t.priority === f.prio) && (!f.fam || (f.fam === 'local' ? t.scope === 'local' : famOf(t) === f.fam)) &&
       (!f.asg || attended(t) === f.asg) && (!f.mine || t.createdBy === S.me.id) &&
       (!q || norm([t.folio, t.title, t.store, t.category, t.equipo?.code, t.equipo?.name].join(' ')).includes(q)));
   }
   function pLista() {
     const cli = isCli(), T = all(), L = filtered(), f = S.f;
-    const cnt = s => s === 'all' ? T.length : s === 'late' ? T.filter(isLate).length : T.filter(t => t.status === s).length;
+    const cnt = s => s === 'all' ? T.length : s === 'open' ? T.filter(t => t.status !== 'CERRADO').length : s === 'late' ? T.filter(isLate).length : T.filter(t => t.status === s).length;
     const chip = (s, n) => `<button class="chip ${f.status === s ? 'on' : ''}" data-a="fstatus" data-s="${s}">${n}<span class="n">${cnt(s)}</span></button>`;
     const kan = S.view === 'tablero';
     return `${ph(cli ? 'Mis reportes' : 'Bandeja de tickets', cli ? 'Consulta el estatus, conversa con ALVACO y cierra tus reportes' : 'Todos los reportes de tiendas Alsuper · cambia estatus, asigna y da seguimiento',
       `<div class="seg" role="group" aria-label="Vista"><button class="${kan ? '' : 'on'}" data-a="view" data-v="tabla">${ic('list', 'sm')}Tabla</button><button class="${kan ? 'on' : ''}" data-a="view" data-v="tablero">${ic('kanban', 'sm')}Tablero</button></div>
        <button class="btn ghost" data-a="csv">${ic('download', 'sm')}Exportar a Excel</button>${cli ? `<button class="btn grad" data-a="nav" data-p="nuevo">${ic('plus', 'sm')}Nuevo reporte</button>` : ''}`)}
     <div class="filters rv" style="--i:1">
-      <div class="chips">${chip('all', 'Todos')}${STATUS_ORDER.map(s => chip(s, STATUS[s].n)).join('')}<button class="chip ${f.status === 'late' ? 'on' : ''}" data-a="fstatus" data-s="late" style="${f.status === 'late' ? '' : 'color:var(--red)'}">${ic('alert', 'sm')}Vencidos<span class="n">${cnt('late')}</span></button></div>
+      <div class="chips">${chip('all', 'Todos')}${chip('open', 'Pendientes (sin cerrados)')}${STATUS_ORDER.map(s => chip(s, STATUS[s].n)).join('')}<button class="chip ${f.status === 'late' ? 'on' : ''}" data-a="fstatus" data-s="late" style="${f.status === 'late' ? '' : 'color:var(--red)'}">${ic('alert', 'sm')}Vencidos<span class="n">${cnt('late')}</span></button></div>
     </div>
     <div class="filters rv" style="--i:2">
       <input class="txt" data-f="q" type="search" placeholder="Buscar folio, falla, equipo…" value="${esc(f.q)}" style="min-width:240px" aria-label="Buscar">
       <select class="sel" data-f="store" aria-label="Tienda"><option value="">Todas las tiendas</option>${STORES.map(s => `<option ${f.store === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
+      <select class="sel" data-f="fam" aria-label="Familia"><option value="">Toda familia</option>${Object.entries(FAMILIAS).map(([k, x]) => `<option value="${k}" ${f.fam === k ? 'selected' : ''}>${x.n}</option>`).join('')}<option value="local" ${f.fam === 'local' ? 'selected' : ''}>Local</option></select>
       <select class="sel" data-f="prio" aria-label="Prioridad"><option value="">Toda prioridad</option>${Object.entries(PRIOS).map(([k, p]) => `<option value="${k}" ${f.prio === k ? 'selected' : ''}>${p.n}</option>`).join('')}</select>
       ${cli ? `<label class="chip ${f.mine ? 'on' : ''}" style="cursor:pointer"><input type="checkbox" data-f="mine" ${f.mine ? 'checked' : ''} class="sr-only">${ic('user', 'sm')}Solo los que yo levanté</label>`
             : `<select class="sel" data-f="asg" aria-label="Atendido por"><option value="">Cualquier responsable</option>${ASSIGNABLE.map(id => `<option value="${id}" ${f.asg === id ? 'selected' : ''}>${esc(person(id).name)}</option>`).join('')}</select>`}
-      ${(f.q || f.store || f.prio || f.asg || f.mine || f.status !== 'all') ? `<button class="btn ghost sm" data-a="fclear">${ic('x', 'sm')}Limpiar</button>` : ''}
+      ${(f.q || f.store || f.prio || f.fam || f.asg || f.mine || f.status !== 'all') ? `<button class="btn ghost sm" data-a="fclear">${ic('x', 'sm')}Limpiar</button>` : ''}
       <span class="muted" style="margin-left:auto;font-size:13.5px">${L.length} de ${T.length} reportes</span>
     </div>
     ${kan ? kanban(L) : table(L)}`;
   }
+  const GRUPOS = [['critica', 'Crítica', '#C0392B'], ['alta', 'Alta', '#E97132'], ['media', 'Media', '#3F60A8'], ['baja', 'Baja', '#7B61C4']];
   function table(L) {
     if (!L.length) return `<div class="tbl-wrap rv">${empty(IMG.otto_lupa, 'Sin resultados', 'Prueba con otro filtro o búsqueda.', `<button class="btn ghost sm" data-a="fclear">Limpiar filtros</button>`)}</div>`;
     return `<div class="tbl-wrap rv" style="--i:3"><table class="tbl"><thead><tr><th>Folio</th><th>Reporte</th><th class="hide-m">Alcance</th><th>Prioridad</th><th>Estatus</th><th>Tiempo (SLA)</th><th class="hide-m">Atendido por</th><th class="hide-m">Actualizado</th></tr></thead><tbody>
-      ${L.map(t => { const a = attended(t); return `<tr class="row" data-a="open" data-id="${t.id}" tabindex="0">
+      ${(() => {
+        const secs = GRUPOS.map(([k, n, c]) => ({n: 'Prioridad ' + n, c, L: L.filter(t => t.status !== 'CERRADO' && t.priority === k)}))
+          .filter(g => g.L.length || g.n !== 'Prioridad Baja');
+        secs.push({n: 'Resueltos', c: '#1E7E34', L: L.filter(t => t.status === 'CERRADO'), done: true});
+        return secs.filter(g => g.L.length).map(g => `<tr class="g-head" style="--gc:${g.c}"><td colspan="8"><span class="g-dot"></span>${g.n}<span class="g-n">${g.L.length}</span></td></tr>` + g.L.map(t => row(t, g.c)).join('')).join('');
+      })()}
+      </tbody></table></div>`;
+  }
+  function row(t, gc) {
+      { const a = attended(t); return `<tr class="row g-row" style="--gc:${gc}" data-a="open" data-id="${t.id}" tabindex="0">
         <td class="folio">${t.folio}</td>
         <td><div class="t-title">${esc(t.title)}</div><div class="t-sub">${ic('store', 'sm')}${esc(t.store)}${t.messages.some(m => m.photos && m.photos.length) || t.photos.length ? ' · ' + ic('image', 'sm') : ''}</div></td>
-        <td class="hide-m"><div class="t-sub" style="margin:0">${ic(t.scope === 'equipo' ? 'claw' : 'building', 'sm')}${t.scope === 'equipo' ? esc(t.equipo ? t.equipo.code : 'Equipo') : 'Local'}</div><div class="t-sub">${esc(t.category)}</div></td>
+        <td class="hide-m"><div class="t-sub" style="margin:0">${ic(t.scope === 'equipo' ? FAMILIAS[famOf(t)].ic : 'building', 'sm')}${t.scope === 'equipo' ? FAMILIAS[famOf(t)].n + ' · ' + esc(t.equipo ? t.equipo.code : '') : 'Local'}</div><div class="t-sub">${esc(t.category)}</div></td>
         <td>${prio(t.priority)}</td><td>${pill(t.status)}</td><td>${slaChip(t)}</td>
         <td class="hide-m">${a ? `<span class="who-cell">${av(a, 1)}${esc(person(a).name)}</span>` : '<span class="muted">Sin asignar</span>'}</td>
-        <td class="hide-m muted" style="white-space:nowrap">${rel(t.updatedAt)}</td></tr>`; }).join('')}
-      </tbody></table></div>`;
+        <td class="hide-m muted" style="white-space:nowrap">${rel(t.updatedAt)}</td></tr>`; }
   }
   function kanban(L) {
     const drag = !isCli();
@@ -1627,13 +1692,25 @@ const App = (() => {
   }
 
   /* ==================== PÁGINA: NUEVO REPORTE (asistente) ==================== */
-  const newWiz = () => ({step: 1, dir: 1, store: S.me.store || '', q: S.me.store || '', scope: '', eq: null, eqOther: '', category: '', priority: 'media', title: '', description: '', photos: [], contact: ''});
+  const newWiz = () => ({step: 1, dir: 1, store: S.me.store || '', q: S.me.store || '', scope: '', familia: '', eq: null, eqOther: '', category: '', priority: 'media', title: '', description: '', photos: [], contact: ''});
   const WSTEPS = ['Tienda', 'Equipo o local', 'Detalle', 'Revisa y envía'];
+  function prioBox(w) {
+    const otros = w.category === OTROS;
+    return `<div style="margin-top:20px"><span class="lbl">Prioridad <small>${otros ? 'elige el nivel de prioridad' : 'se asigna automáticamente según el tipo de incidencia'}</small></span>
+        <div class="prio-pick prio-auto ${otros ? 'manual' : ''}">${Object.entries(PRIOS).filter(([k]) => k !== 'baja').map(([k, p]) => otros
+          ? `<button type="button" class="pp ${w.priority === k ? 'on' : ''}" style="--pc:${p.c}" data-a="pickPrio" data-v="${k}" data-pk="${k}"><b>${p.n}</b><small>${p.d}</small><small>Resp. ${p.resp} h · Sol. ${p.sol} h</small></button>`
+          : `<div class="pp ${w.priority === k && w.category ? 'on' : ''}" style="--pc:${p.c}" data-pk="${k}"><b>${p.n}</b><small>Resp. ${p.resp} h · Sol. ${p.sol} h</small></div>`).join('')}</div></div>`;
+  }
+  function incInfo(c) {
+    if (c === OTROS) return `<div class="inc-info" style="--pc:var(--purple)"><span>Escribe abajo un <b>título</b> que describa la incidencia y elige su <b>nivel de prioridad</b>.</span></div>`;
+    const x = incDe(c); if (!x) return '';
+    return `<div class="inc-info" style="--pc:${PRIOS[x.p].c}">${x.d ? `<p>${esc(x.d)}</p>` : ''}<span>Prioridad <b>${PRIOS[x.p].n}</b></span><span>Área responsable sugerida: <b>${esc(x.area)}</b></span></div>`;
+  }
   function wizValid(n) {
     const w = S.wiz;
     if (n === 1) return !!w.store;
-    if (n === 2) return w.scope === 'local' || (w.scope === 'equipo' && !!w.eq);
-    if (n === 3) return !!w.category && w.description.trim().length >= 10;
+    if (n === 2) return w.scope === 'local' || (w.scope === 'equipo' && !!w.familia && !!w.eq);
+    if (n === 3) return !!w.category && w.description.trim().length >= 10 && (w.category !== OTROS || (!!w.title.trim() && !!PRIOS[w.priority]));
     return true;
   }
   function pNuevo() {
@@ -1674,20 +1751,21 @@ const App = (() => {
       return `<div class="${cls}">
       <span class="lbl">¿El reporte es por un equipo o por el local? <small>${esc(w.store)}</small></span>
       <div class="choice">
-        <button type="button" class="opt ${w.scope === 'equipo' ? 'on' : ''}" data-a="scope" data-v="equipo"><span class="o-ic">${ic('claw', 'lg')}</span><b>Un equipo</b><span>Una máquina falla: no enciende, no acepta monedas, la garra no agarra…</span><img src="${IMG.otto_t3}" alt=""><span class="check">${ic('check', 'sm')}</span></button>
+        <button type="button" class="opt ${w.scope === 'equipo' ? 'on' : ''}" data-a="scope" data-v="equipo"><span class="o-ic">${ic('claw', 'lg')}</span><b>Un equipo</b><span>Una peluchera, un montable o una báscula falla…</span><img src="${IMG.otto_t3}" alt=""><span class="check">${ic('check', 'sm')}</span></button>
         <button type="button" class="opt ${w.scope === 'local' ? 'on' : ''}" data-a="scope" data-v="local"><span class="o-ic">${ic('building', 'lg')}</span><b>El local</b><span>El espacio: sin luz, reubicación, limpieza, letreros, seguridad…</span><img src="${IMG.otto_midiendo}" alt=""><span class="check">${ic('check', 'sm')}</span></button>
       </div>
-      ${w.scope === 'equipo' ? `<div style="margin-top:22px" class="wiz-pane"><span class="lbl">¿Cuál equipo? <small>${eqs.length} en esta tienda</small></span>
-        <div class="eq-list">${eqs.map(e => `<button type="button" class="eq ${w.eq === e.code ? 'on' : ''}" data-a="pickEq" data-v="${e.code}"><span class="e-ic">${ic('claw')}</span><span><b>${esc(e.name)}</b><small>${e.code}</small></span></button>`).join('')}
-          <button type="button" class="eq ${w.eq === 'otro' ? 'on' : ''}" data-a="pickEq" data-v="otro"><span class="e-ic">${ic('search')}</span><span><b>Otro / no sé cuál</b><small>Lo identificamos nosotros</small></span></button></div>
-        ${w.eq === 'otro' ? `<input class="txt" style="margin-top:10px;width:100%" data-m="eqOther" value="${esc(w.eqOther)}" placeholder="Si lo ves, escribe el código o descríbelo (opcional)">` : ''}</div>` : ''}</div>`;
+      ${w.scope === 'equipo' ? `<div style="margin-top:22px" class="wiz-pane"><span class="lbl">¿Qué tipo de equipo? <small>${eqs.length} equipos en esta tienda</small></span>
+        <div class="fam-list">${Object.entries(FAMILIAS).map(([k, f]) => { const otro = k === 'otro', n = eqs.filter(e => e.familia === k).length; return `<button type="button" class="fam ${otro ? 'fam-otro' : ''} ${w.familia === k ? 'on' : ''}" data-a="pickFam" data-v="${k}" ${!otro && !n ? 'disabled' : ''}><span class="e-ic">${ic(f.ic)}</span><span><b>${f.n}</b><small>${otro ? f.d : f.d + ' · ' + (n ? n + ' en tienda' : 'ninguno en tienda')}</small></span></button>`; }).join('')}</div>
+        ${w.familia === 'otro' ? `<input class="txt" style="margin-top:14px;width:100%" data-m="eqOther" value="${esc(w.eqOther)}" placeholder="Si lo ves, escribe el código o descríbelo (opcional)">`
+        : w.familia ? `<div class="wiz-pane" style="margin-top:18px"><span class="lbl">¿Cuál ${FAMILIAS[w.familia].n.toLowerCase().replace(/s$/, '')}?</span>
+        <div class="eq-list">${eqs.filter(e => e.familia === w.familia).map(e => `<button type="button" class="eq ${w.eq === e.code ? 'on' : ''}" data-a="pickEq" data-v="${e.code}"><span class="e-ic">${ic(FAMILIAS[e.familia].ic)}</span><span><b>${esc(e.name)}</b><small>${e.code}</small></span></button>`).join('')}</div></div>` : ''}</div>` : ''}</div>`;
     }
     if (w.step === 3) return `<div class="${cls}">
-      <span class="lbl">Tipo de falla</span>
-      <div class="cat-chips">${FALLAS[w.scope].map(c => `<button type="button" class="cat ${w.category === c ? 'on' : ''}" data-a="pickCat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>
-      <div style="margin-top:20px"><span class="lbl">Prioridad <small>define los tiempos de respuesta</small></span>
-        <div class="prio-pick">${Object.entries(PRIOS).map(([k, p]) => `<button type="button" class="pp ${w.priority === k ? 'on' : ''}" style="--pc:${p.c}" data-a="pickPrio" data-v="${k}"><b>${p.n}</b><small>${p.d}</small><small>Resp. ${p.resp} h · Sol. ${p.sol} h</small></button>`).join('')}</div></div>
-      <div style="margin-top:20px"><label class="lbl" for="wTitle">Título corto <small>opcional</small></label><input id="wTitle" class="txt" style="width:100%" data-m="title" maxlength="80" value="${esc(w.title)}" placeholder="${esc(w.category || 'Ej. La garra no sujeta los peluches')}"></div>
+      <span class="lbl">Tipo de incidencia <small>${w.scope === 'equipo' ? 'Operación de equipos' : 'Desperfectos de locales'}</small></span>
+      <div class="cat-chips">${[...(w.scope === 'equipo' ? FALLAS.equipo : FALLAS.local), OTROS].map(c => c === OTROS ? `<button type="button" class="cat cat-otros ${w.category === c ? 'on' : ''}" style="--pc:var(--text2)" data-a="pickCat" data-v="${OTROS}">${ic('plus', 'sm')}Otros</button>` : `<button type="button" class="cat ${w.category === c ? 'on' : ''}" style="--pc:${PRIOS[incDe(c).p].c}" data-a="pickCat" data-v="${esc(c)}" title="${esc(incDe(c).d)}"><i class="cat-dot"></i>${esc(c)}</button>`).join('')}</div>
+      <div id="incInfo">${incInfo(w.category)}</div>
+      <div id="prioBox">${prioBox(w)}</div>
+      <div style="margin-top:20px"><label class="lbl" for="wTitle">Título corto <small id="titleReq">${w.category === OTROS ? 'obligatorio · escribe de qué se trata' : 'opcional'}</small></label><input id="wTitle" class="txt" style="width:100%" data-m="title" maxlength="80" value="${esc(w.title)}" placeholder="${esc(w.category || 'Ej. La garra no sujeta los peluches')}"></div>
       <div style="margin-top:16px"><label class="lbl" for="wDesc">¿Qué está pasando?</label><textarea id="wDesc" class="ta" data-m="description" maxlength="600" placeholder="Describe la falla: desde cuándo, qué ves, si afecta a clientes…">${esc(w.description)}</textarea>
         <div class="help" id="descHelp">${w.description.trim().length < 10 ? 'Escribe al menos 10 caracteres.' : w.description.length + ' / 600'}</div></div>
       <div style="margin-top:16px"><span class="lbl">Fotos <small>hasta 5 · se comprimen automáticamente</small></span>
@@ -1695,11 +1773,12 @@ const App = (() => {
         <div class="thumbs" id="thumbs">${thumbs(w.photos, 'wiz')}</div></div>
       <div style="margin-top:16px"><label class="lbl" for="wContact">Teléfono de contacto en tienda <small>opcional</small></label><input id="wContact" class="txt" style="width:260px" data-m="contact" value="${esc(w.contact)}" inputmode="tel" placeholder="614 000 0000"></div></div>`;
     const eq = w.scope === 'equipo' ? (w.eq === 'otro' ? (w.eqOther || 'Por identificar') : (() => { const e = equiposDe(w.store).find(x => x.code === w.eq); return e ? `${e.name} · ${e.code}` : ''; })()) : '—';
+    const famTxt = w.scope === 'equipo' && w.familia ? `${FAMILIAS[w.familia].n} (${FAMILIAS[w.familia].d})` : '';
     const P = PRIOS[w.priority];
     return `<div class="${cls} summary">
       <div class="conclu" style="margin-bottom:18px"><img src="${IMG.otto_cuaderno}" alt=""><span>Revisa tu reporte. Si todo está bien, envíalo y te damos tu folio.</span></div>
-      <dl><dt>Tienda</dt><dd>${esc(w.store)}</dd><dt>Alcance</dt><dd>${w.scope === 'equipo' ? 'Un equipo' : 'El local'}</dd><dt>Equipo</dt><dd>${esc(eq)}</dd>
-        <dt>Tipo de falla</dt><dd>${esc(w.category)}</dd><dt>Prioridad</dt><dd>${prio(w.priority)}</dd>
+      <dl><dt>Tienda</dt><dd>${esc(w.store)}</dd><dt>Alcance</dt><dd>${w.scope === 'equipo' ? 'Un equipo' : 'El local'}</dd>${famTxt ? `<dt>Familia</dt><dd>${famTxt}</dd>` : ''}<dt>Equipo</dt><dd>${esc(eq)}</dd>
+        <dt>Tipo de incidencia</dt><dd>${esc(w.category)}</dd><dt>Prioridad</dt><dd>${prio(w.priority)} <span class="muted" style="font-size:13px">· ${w.category === OTROS ? 'elegida por ti' : 'automática'}</span></dd>${incDe(w.category) ? `<dt>Área responsable</dt><dd>${esc(incDe(w.category).area)}</dd>` : ''}
         <dt>Tiempos (SLA)</dt><dd>Primera respuesta en ${P.resp} h · solución en ${P.sol} h</dd>
         <dt>Título</dt><dd>${esc(w.title || w.category)}</dd><dt>Descripción</dt><dd style="font-weight:500;white-space:pre-wrap">${esc(w.description)}</dd>
         ${w.contact ? `<dt>Contacto</dt><dd>${esc(w.contact)}</dd>` : ''}<dt>Fotos</dt><dd>${w.photos.length ? `<div class="thumbs" style="margin:0">${thumbs(w.photos)}</div>` : '<span class="muted">Sin fotos</span>'}</dd></dl></div>`;
@@ -1754,7 +1833,7 @@ const App = (() => {
   }
   async function sendReport() {
     const w = S.wiz, remote = SP.on(), seq = remote ? 0 : db.seq++;
-    const e = w.scope === 'equipo' ? (w.eq === 'otro' ? {code: 'Por identificar', name: w.eqOther || 'Equipo por identificar'} : equiposDe(w.store).find(x => x.code === w.eq)) : null;
+    const e = w.scope === 'equipo' ? (w.eq === 'otro' ? {code: 'Por identificar', name: w.eqOther || 'Equipo por identificar', familia: w.familia} : equiposDe(w.store).find(x => x.code === w.eq)) : null;
     const t = newTicket({seq, folio: remote ? 'ALS-0000' : nextFolioLocal(db.tickets), at: Date.now(), by: S.me.id, store: w.store, scope: w.scope, equipo: e, category: w.category, priority: w.priority, title: (w.title || w.category).trim(), description: w.description.trim(), photos: remote ? [] : w.photos, contact: w.contact});
     if (remote) {
       modal(`<div class="success"><img src="${IMG.otto_t3}" alt=""><h2>Enviando…</h2><p class="muted" id="upMsg">Guardando tu reporte en SharePoint</p><div class="slabar" style="max-width:300px;margin:14px auto 0"><i id="upBar" style="width:5%;transition:width .3s"></i></div></div>`);
@@ -1817,7 +1896,7 @@ const App = (() => {
     return `<button class="back rv" data-a="nav" data-p="${cli ? 'reportes' : 'bandeja'}">${ic('left', 'sm')}Volver a ${cli ? 'mis reportes' : 'la bandeja'}</button>
     <div class="det-head rv">
       <div style="flex:1;min-width:260px"><div class="folio-big">${t.folio}</div><h2>${esc(t.title)}</h2>
-        <div class="meta">${pill(t.status, 1)}${prio(t.priority)}<span class="t-sub" style="margin:0">${ic('store', 'sm')}${esc(t.store)}</span><span class="t-sub" style="margin:0">${ic(t.scope === 'equipo' ? 'claw' : 'building', 'sm')}${t.scope === 'equipo' ? esc(t.equipo ? t.equipo.name + ' · ' + t.equipo.code : 'Equipo') : 'Local'}</span>${t.reopenCount ? `<span class="pill nodot" style="--c:var(--orange)">${ic('refresh', 'sm')}Reabierto ${t.reopenCount}×</span>` : ''}</div></div>
+        <div class="meta">${pill(t.status, 1)}${prio(t.priority)}<span class="t-sub" style="margin:0">${ic('store', 'sm')}${esc(t.store)}</span><span class="t-sub" style="margin:0">${ic(t.scope === 'equipo' ? FAMILIAS[famOf(t)].ic : 'building', 'sm')}${t.scope === 'equipo' ? esc(t.equipo ? t.equipo.name + ' · ' + t.equipo.code : 'Equipo') : 'Local'}</span>${t.reopenCount ? `<span class="pill nodot" style="--c:var(--orange)">${ic('refresh', 'sm')}Reabierto ${t.reopenCount}×</span>` : ''}</div></div>
       <div style="display:flex;gap:8px"><button class="btn ghost sm" data-a="print" data-id="${t.id}">${ic('printer', 'sm')}Constancia</button></div>
     </div>
     <div class="sla-cards rv" style="--i:1">
@@ -1840,8 +1919,8 @@ const App = (() => {
         ${actionsHTML(t)}
         <div class="card white stripe rv info" style="--i:4"><h3>${ic('tag')}Información</h3><dl>
           <dt>Tienda</dt><dd>${esc(t.store)}</dd><dt>Alcance</dt><dd>${t.scope === 'equipo' ? 'Equipo' : 'Local'}</dd>
-          ${t.equipo ? `<dt>Equipo</dt><dd>${esc(t.equipo.name)}<br><span class="muted">${esc(t.equipo.code)}</span></dd>` : ''}
-          <dt>Tipo de falla</dt><dd>${esc(t.category)}</dd><dt>Levantó</dt><dd>${esc(person(t.createdBy).name)}</dd>
+          ${t.scope === 'equipo' ? `<dt>Familia</dt><dd>${FAMILIAS[famOf(t)].n} <span class="muted">· ${FAMILIAS[famOf(t)].d}</span></dd>` : ''}${t.equipo ? `<dt>Equipo</dt><dd>${esc(t.equipo.name)}<br><span class="muted">${esc(t.equipo.code)}</span></dd>` : ''}
+          <dt>Tipo de incidencia</dt><dd>${esc(t.category)}</dd>${t.area ? `<dt>Área responsable</dt><dd>${esc(t.area)}</dd>` : ''}<dt>Levantó</dt><dd>${esc(person(t.createdBy).name)}</dd>
           <dt>Fecha</dt><dd>${fmtDT(t.createdAt)}</dd><dt>Atendido por</dt><dd>${attended(t) ? esc(person(attended(t)).name) : '<span class="muted">Sin asignar</span>'}</dd>
           ${t.contact ? `<dt>Contacto</dt><dd>${esc(t.contact)}</dd>` : ''}
           ${t.rating ? `<dt>Calificación</dt><dd><span class="star-read">${ic('star').repeat(t.rating)}</span>${t.ratingComment ? `<br><span class="muted" style="font-weight:500">“${esc(t.ratingComment)}”</span>` : ''}</dd>` : ''}
@@ -1900,8 +1979,8 @@ const App = (() => {
       <span class="lbl" style="margin-top:4px">Cambiar estatus</span>
       <div class="chips">${st.map(s => `<button class="chip ${t.status === s ? 'on' : ''}" data-a="supStatus" data-id="${t.id}" data-v="${s}" ${t.status === s ? 'disabled' : ''}>${STATUS[s].n}</button>`).join('')}</div>
       <button class="btn grad" data-a="supStatus" data-id="${t.id}" data-v="CIERRE_SOLICITADO">${ic('flag', 'sm')}Solicitar cierre a Alsuper</button>`}
-      <label class="lbl" for="asg" style="margin-top:16px">Asignado a</label>
-      <select class="sel" id="asg" data-a2="assign" data-id="${t.id}" style="width:100%"><option value="">Sin asignar</option>${ASSIGNABLE.map(id => `<option value="${id}" ${t.assignee === id ? 'selected' : ''}>${esc(person(id).name)} · ${esc(person(id).title.split('·')[0].trim())}</option>`).join('')}</select>
+      <label class="lbl" for="asg" style="margin-top:16px">Asignado a${S.me.admin ? '' : ' <small>(puedes tomarlo tú; reasignar lo hace un administrador)</small>'}</label>
+      <select class="sel" id="asg" data-a2="assign" data-id="${t.id}" style="width:100%"><option value="">Sin asignar</option>${ASSIGNABLE.filter(id => S.me.admin || id === S.me.id || id === t.assignee).map(id => `<option value="${id}" ${t.assignee === id ? 'selected' : ''}>${esc(person(id).name)} · ${esc(person(id).puesto)}</option>`).join('')}</select>
       <label class="lbl" for="visit" style="margin-top:14px">Visita programada</label>
       <input class="txt" type="datetime-local" id="visit" style="width:100%" value="${t.visitAt ? toLocalInput(t.visitAt) : ''}"><button class="btn ghost sm" data-a="saveVisit" data-id="${t.id}">${ic('calendar', 'sm')}Guardar visita</button></div>`;
   }
@@ -2046,7 +2125,7 @@ const App = (() => {
   /* ---------- Constancia imprimible y exportación ---------- */
   function printTicket(t) {
     const w = open('', '_blank'); if (!w) { toast('Permite ventanas emergentes para imprimir.', 'warn'); return; }
-    const rows = [['Folio', t.folio], ['Estatus', STATUS[t.status].n], ['Tienda', t.store], ['Alcance', t.scope === 'equipo' ? 'Equipo' : 'Local'], ['Equipo', t.equipo ? t.equipo.name + ' · ' + t.equipo.code : '—'], ['Tipo de falla', t.category], ['Prioridad', PRIOS[t.priority].n], ['Levantó', person(t.createdBy).name], ['Fecha', fmtDT(t.createdAt)], ['Primera respuesta', t.firstResponseAt ? fmtDT(t.firstResponseAt) : '—'], ['Solicitud de cierre', fmtDT(t.resolvedAt)], ['Cierre', fmtDT(t.closedAt)], ['Atendido por', attended(t) ? person(attended(t)).name : '—'], ['Calificación', t.rating ? '★'.repeat(t.rating) : '—']];
+    const rows = [['Folio', t.folio], ['Estatus', STATUS[t.status].n], ['Tienda', t.store], ['Alcance', t.scope === 'equipo' ? 'Equipo' : 'Local'], ['Familia', t.scope === 'equipo' ? FAMILIAS[famOf(t)].n : '—'], ['Equipo', t.equipo ? t.equipo.name + ' · ' + t.equipo.code : '—'], ['Tipo de incidencia', t.category], ['Prioridad', PRIOS[t.priority].n], ['Levantó', person(t.createdBy).name], ['Fecha', fmtDT(t.createdAt)], ['Primera respuesta', t.firstResponseAt ? fmtDT(t.firstResponseAt) : '—'], ['Solicitud de cierre', fmtDT(t.resolvedAt)], ['Cierre', fmtDT(t.closedAt)], ['Atendido por', attended(t) ? person(attended(t)).name : '—'], ['Calificación', t.rating ? '★'.repeat(t.rating) : '—']];
     w.document.write(`<!DOCTYPE html><html lang="es-MX"><head><meta charset="utf-8"><title>${t.folio}</title><style>body{font-family:Arial Narrow,Arial,sans-serif;color:#333;margin:1.25cm}h1{color:#3F60A8;font-size:28px;margin:0;text-transform:uppercase;letter-spacing:1px}.rule{height:3pt;background:#3F60A8;margin:8px 0 18px}td{padding:7px 10px;border-bottom:1px solid #D5DEF0;font-size:14px}td:first-child{color:#595959;width:180px}.box{background:#F2F5FB;border:1px solid #D5DEF0;border-radius:10px;padding:12px;margin-top:16px;white-space:pre-wrap}.foot{position:fixed;left:0;right:0;bottom:0;background:#3F60A8;color:#fff;padding:8px 1.25cm;font-size:11pt;display:flex;justify-content:space-between}img{height:40px}</style></head><body>
       <div style="display:flex;justify-content:space-between;align-items:center"><h1>Constancia de ticket</h1><img src="${IMG.alsuper}" alt="Alsuper"></div><div class="rule"></div>
       <table>${rows.map(r => `<tr><td>${r[0]}</td><td><b>${esc(r[1])}</b></td></tr>`).join('')}</table>
@@ -2057,8 +2136,8 @@ const App = (() => {
   }
   function exportCSV() {
     const L = filtered(), q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-    const head = ['Folio', 'Fecha', 'Tienda', 'Alcance', 'Equipo', 'Tipo de falla', 'Prioridad', 'Estatus', 'Atendido por', 'SLA respuesta', 'SLA solución', 'Cierre', 'Calificación'];
-    const rows = L.map(t => [t.folio, fmtDT(t.createdAt), t.store, t.scope, t.equipo ? t.equipo.code : '', t.category, PRIOS[t.priority].n, STATUS[t.status].n, attended(t) ? person(attended(t)).name : '', slaResp(t).label, slaSol(t).label, fmtDT(t.closedAt), t.rating || '']);
+    const head = ['Folio', 'Fecha', 'Tienda', 'Alcance', 'Familia', 'Equipo', 'Tipo de incidencia', 'Área responsable', 'Prioridad', 'Estatus', 'Atendido por', 'SLA respuesta', 'SLA solución', 'Cierre', 'Calificación'];
+    const rows = L.map(t => [t.folio, fmtDT(t.createdAt), t.store, t.scope, t.scope === 'equipo' ? FAMILIAS[famOf(t)].n : '', t.equipo ? t.equipo.code : '', t.category, t.area || '', PRIOS[t.priority].n, STATUS[t.status].n, attended(t) ? person(attended(t)).name : '', slaResp(t).label, slaSol(t).label, fmtDT(t.closedAt), t.rating || '']);
     const csv = '﻿' + [head, ...rows].map(r => r.map(q).join(',')).join('\r\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
     a.download = 'tickets-alsuper.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -2230,7 +2309,7 @@ const App = (() => {
     db.seen[S.me.id] = Date.now(); saveDB(); markNav();
   }
   function openUserMenu(btn) {
-    menu(btn, `<div class="mh">Cambiar de usuario (demo)</div>${USERS.filter(u => u.id !== S.me.id).map(u => `<button class="mi" data-a="switch" data-u="${u.id}">${av(u.id, 1)}<span><b>${esc(u.name)}</b><br><small class="muted">${u.org === 'als' ? 'Alsuper · Tienda' : 'ALVACO · Soporte'}</small></span></button>`).join('')}
+    menu(btn, `<div class="mh">${esc(S.me.name)}</div><p class="muted" style="margin:0 12px 8px;font-size:13px">${esc(S.me.puesto)}<br>${esc(S.me.email)}</p>
       <div class="mh">Opciones</div><button class="mi" data-a="theme">${ic(theme === 'dark' ? 'sun' : 'moon', 'sm')}Modo ${theme === 'dark' ? 'claro' : 'oscuro'}</button>
       ${SP.on() ? `<button class="mi" data-a="retrySync">${ic('refresh', 'sm')}Actualizar desde SharePoint</button>` : `<button class="mi" data-a="resetDemo">${ic('refresh', 'sm')}Restablecer datos de prueba</button>`}<button class="mi" data-a="logout">${ic('logout', 'sm')}Cerrar sesión</button>`, 'up');
   }
@@ -2269,16 +2348,22 @@ const App = (() => {
       case 'wizBack': if (S.wiz.step > 1) { S.wiz.step--; S.wiz.dir = -1; rerenderWiz(); } break;
       case 'wizSend': sendReport(); break;
       case 'pickStore': pickStore(el.dataset.s); break;
-      case 'scope': if (S.wiz.scope !== el.dataset.v) { S.wiz.scope = el.dataset.v; S.wiz.category = ''; S.wiz.eq = null; } if (S.wiz.scope === 'local') { S.wiz.step = 3; } rerenderWiz(); break;
+      case 'pickFam': if (S.wiz.familia !== el.dataset.v) { S.wiz.familia = el.dataset.v; S.wiz.eq = el.dataset.v === 'otro' ? 'otro' : null; S.wiz.category = ''; S.wiz.title = ''; } rerenderWiz(); break;
+      case 'scope': if (S.wiz.scope !== el.dataset.v) { S.wiz.scope = el.dataset.v; S.wiz.category = ''; S.wiz.title = ''; S.wiz.eq = null; S.wiz.familia = ''; } if (S.wiz.scope === 'local') { S.wiz.step = 3; } rerenderWiz(); break;
       case 'pickEq': S.wiz.eq = el.dataset.v; if (el.dataset.v !== 'otro') { S.wiz.step = 3; S.wiz.dir = 1; } rerenderWiz(); break;
       case 'pickCat': {
         const w = S.wiz, prev = w.category;
         w.category = el.dataset.v; $$('.cat').forEach(c => c.classList.toggle('on', c === el));
+        const otros = w.category === OTROS;
+        if (otros) { if (prev !== OTROS) w.priority = ''; } else w.priority = incDe(w.category).p;
+        $('#prioBox').innerHTML = prioBox(w); $('#incInfo').innerHTML = incInfo(w.category);
+        $('#titleReq').textContent = otros ? 'obligatorio · escribe de qué se trata' : 'opcional';
         /* El título se llena solo con la falla elegida, salvo que la persona ya haya escrito uno propio */
-        if (!w.title.trim() || w.title === prev) { w.title = el.dataset.v; const ti = $('#wTitle'); ti.value = w.title; ti.classList.remove('flash'); void ti.offsetWidth; ti.classList.add('flash'); }
+        if (otros) { if (w.title === prev) { w.title = ''; $('#wTitle').value = ''; } setTimeout(() => $('#wTitle').focus(), 50); }
+        else if (!w.title.trim() || w.title === prev) { w.title = el.dataset.v; const ti = $('#wTitle'); ti.value = w.title; ti.classList.remove('flash'); void ti.offsetWidth; ti.classList.add('flash'); }
         updNext();
       } break;
-      case 'pickPrio': S.wiz.priority = el.dataset.v; $$('.pp').forEach(c => c.classList.toggle('on', c === el)); break;
+      case 'pickPrio': S.wiz.priority = el.dataset.v; $$('.pp').forEach(c => c.classList.toggle('on', c === el)); updNext(); break;
       case 'rmPhoto': { const arr = el.dataset.k === 'wiz' ? S.wiz.photos : S.compose[S.route.id].photos; arr.splice(+el.dataset.i, 1); if (el.dataset.k === 'wiz') $('#thumbs').innerHTML = thumbs(arr, 'wiz'); else render({calm: true}); } break;
       case 'closeModal': closeModal(); if (el.dataset.then === 'open') nav('detalle', el.dataset.id); if (el.dataset.then === 'nuevo') { S.wiz = newWiz(); nav('nuevo'); } break;
       case 'send': sendMsg(); break;
@@ -2306,6 +2391,7 @@ const App = (() => {
     const el = e.target;
     if (el.dataset.m && S.route.page === 'nuevo' && S.wiz) {
       S.wiz[el.dataset.m] = el.value;
+      if (el.dataset.m === 'title' && S.wiz.category === OTROS) updNext();
       if (el.dataset.m === 'description') { const n = el.value.trim().length; $('#descHelp').textContent = n < 10 ? 'Escribe al menos 10 caracteres.' : el.value.length + ' / 600'; }
       updNext();
     }
