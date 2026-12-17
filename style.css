@@ -32,6 +32,9 @@ body{
   color:var(--ink);
   background:var(--bg);
   overflow:hidden;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
 }
 button{font-family:inherit}
 img{display:block}
@@ -53,8 +56,7 @@ img{display:block}
   transition:opacity .95s cubic-bezier(.4,0,.2,1)}
 .ps-layer.show{opacity:1}
 .ps-layer .ps-ken{position:absolute;top:-6%;left:-6%;width:112%;height:112%;
-  object-fit:cover;object-position:68% 38%;filter:saturate(1.16) contrast(1.06) brightness(1.03);
-  animation:ps-drift 24s ease-in-out infinite alternate}
+  object-fit:cover;object-position:68% 38%;filter:saturate(1.16) contrast(1.06) brightness(1.03)}
 @keyframes ps-drift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.1) translate(-2.2%,-1.5%)}}
 .ps-layer.enter{animation:ps-enter 1.05s cubic-bezier(.19,.64,.3,1)}
 @keyframes ps-enter{
@@ -82,7 +84,7 @@ body.portal-cerrado .ps-tint{filter:blur(6px);pointer-events:none}
 /* ============================================================
    BARRA SUPERIOR
    ============================================================ */
-.topbar{position:relative;z-index:6;display:flex;align-items:center;gap:14px;
+.topbar{position:relative;z-index:6;flex:0 0 auto;display:flex;align-items:center;gap:14px;
   padding:16px 30px}
 .tb-burger{display:none;flex-direction:column;justify-content:center;gap:4px;width:42px;height:40px;
   padding:0 11px;cursor:pointer;background:var(--glass);border:1px solid var(--line);border-radius:12px}
@@ -121,7 +123,7 @@ body.portal-cerrado .ps-tint{filter:blur(6px);pointer-events:none}
 /* ============================================================
    LAYOUT PRINCIPAL
    ============================================================ */
-.app{position:relative;z-index:5;height:calc(100vh - 118px);display:flex;flex-direction:column}
+.app{position:relative;z-index:5;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 .sidebar{display:contents}          /* ya no hay sidebar vertical */
 .main{flex:1;min-height:0;display:flex;flex-direction:column;padding:2px 30px 18px;overflow:hidden}
 
@@ -155,7 +157,7 @@ body.portal-cerrado .ps-tint{filter:blur(6px);pointer-events:none}
 .breadcrumb svg{width:14px;height:14px}
 .breadcrumb .bc-current{color:var(--dim)}
 .hero-kicker{display:none}
-.panel-top h2,.focus-title{font-size:44px;line-height:1.02;margin:2px 0 8px;
+.panel-top h2,.focus-title{font-size:clamp(26px,3.4vw,48px);line-height:1.02;margin:2px 0 8px;
   text-shadow:0 8px 30px rgba(0,0,0,.6)}
 .subtitle,.focus-desc{font-size:15px;color:var(--dim);max-width:560px;line-height:1.5;
   text-shadow:0 2px 10px rgba(0,0,0,.5)}
@@ -224,7 +226,7 @@ body.portal-cerrado .ps-tint{filter:blur(6px);pointer-events:none}
 .grid::-webkit-scrollbar{height:8px}
 .grid::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:8px}
 
-.card{position:relative;flex:0 0 172px;height:172px;border-radius:18px;overflow:hidden;cursor:pointer;
+.card{position:relative;flex:0 0 clamp(158px,13vw,208px);height:clamp(158px,15vw,200px);border-radius:18px;overflow:hidden;cursor:pointer;
   border:2px solid rgba(255,255,255,.18);box-shadow:0 12px 26px rgba(0,0,0,.45);
   padding:13px;display:flex;flex-direction:column;gap:7px;
   background:linear-gradient(158deg, rgba(255,255,255,.22), rgba(0,0,0,.3)), var(--ac);
@@ -261,7 +263,7 @@ body.portal-cerrado .ps-tint{filter:blur(6px);pointer-events:none}
 .btn-fav.faved{color:#FFD24A}
 .btn-fav.faved svg{fill:#FFD24A}
 
-.card.activa{flex-basis:238px;height:208px;transform:translateY(-10px);border-color:#fff;
+.card.activa{flex-basis:clamp(220px,18vw,300px);height:clamp(196px,18vw,250px);transform:translateY(-10px);border-color:#fff;
   box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 0 4px rgba(255,255,255,.16)}
 .card.activa .card-media{width:120px;height:120px}
 .card.activa h3{font-size:15px}
@@ -532,4 +534,34 @@ body.portal-cerrado .ps-tint{filter:blur(6px);pointer-events:none}
 }
 @media (prefers-reduced-motion:reduce){
   .ps-layer,.ps-layer .ps-ken,.card,.portal-visual-banner,.focus-cta{animation:none !important;transition:none !important}
+}
+
+/* ============================================================
+   MODO LIGERO — tablets, pantallas táctiles y equipos lentos
+   Quita el desenfoque "glass" (lo más pesado para la GPU) y
+   aligera animaciones. Los fondos se vuelven más sólidos para
+   que todo siga legible sin blur.
+   ============================================================ */
+@media (pointer:coarse), (max-width:1200px){
+  .tb-search,.side-item,.filter-tabs,.ic-login-card,.ic-login-overlay,
+  .portal-form,.perfil-panel,.cmdk-box,.cmdk-overlay,.visor-topbar,
+  .ic-banner,.chip,.reciente-chip,.entry-overlay{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+
+  .ps-tint{display:none}                     /* capa de mezcla costosa */
+  .ps-layer.enter{animation:none}            /* sin zoom de entrada del fondo */
+  .portal-visual-banner{animation:none}      /* sin flotación */
+  body.portal-cerrado .app,body.portal-cerrado .topbar,
+  body.portal-cerrado .ps-bg,body.portal-cerrado .ps-scrim,
+  body.portal-cerrado .ps-vig{filter:none !important}   /* no desenfocar todo detrás del login */
+
+  /* fondos más sólidos (ya sin blur) */
+  .tb-search{background:rgba(12,10,28,.9)}
+  .filter-tabs{background:rgba(12,10,28,.9)}
+  .side-item{background:rgba(9,7,20,.92)}
+  .ic-login-card,.perfil-panel,.cmdk-box,.portal-form{background:rgba(14,12,32,.97)}
+  .visor-topbar{background:rgba(12,10,28,.92)}
+  .ic-banner{background:rgba(16,14,34,.95)}
+
+  /* transiciones de tarjetas más cortas */
+  .card{transition:transform .22s ease,flex-basis .22s ease,height .22s ease,border-color .2s}
 }

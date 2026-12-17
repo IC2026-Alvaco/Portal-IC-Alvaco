@@ -165,7 +165,7 @@ const DASHBOARDS = [
     /* ══════════ PARA TODOS · Power BI · EN PRUEBA ══════════
        Visible para todo Comercialización. Quita "prueba: true"
        cuando el reporte quede validado.                      */
-    nombre: "Master",
+    nombre: "Promedio Master Final",
     descripcion: "Promedio de ingresos por equipo — modelo Master_Final. Versión en prueba: las cifras pueden ajustarse.",
     categoria: "Ingresos",
     color: "blue",
@@ -1424,6 +1424,9 @@ function construirTabs(){
 /* Colores de acento por dashboard (hex) para fondo, foco y visor */
 const COLOR_HEX  = {blue:'#3B82F6',teal:'#22B8D6',green:'#27AE60',amber:'#F5A623',purple:'#6C5CE0',red:'#EF5A5A'};
 const COLOR_HEX2 = {blue:'#1E3A8A',teal:'#155E75',green:'#166534',amber:'#B45309',purple:'#4C1D95',red:'#9B2C2C'};
+/* ¿El equipo tiene mouse real? En táctil (tablet) usamos el toque, no el hover,
+   para que no se trabe cambiando el fondo todo el tiempo. */
+const PUEDE_HOVER = !!(window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches);
 
 /* ---- Fondo tipo PS5: crossfade entre dos capas ---- */
 let _psFront = null, _psBack = null;
@@ -1555,8 +1558,8 @@ function render(){
         <button class="btn-fav ${esFav ? 'faved' : ''}" title="${esFav ? 'Quitar de favoritos' : 'Agregar a favoritos'}" aria-label="Favorito">${ICONS.starSmall}</button>
       </div>`;
 
-    /* Hover: previsualiza en el foco (cambia el fondo y el color) */
-    card.addEventListener('mouseenter', () => marcarActiva(card, d));
+    /* Hover: previsualiza en el foco (solo en equipos con mouse) */
+    if (PUEDE_HOVER) card.addEventListener('mouseenter', () => marcarActiva(card, d));
     /* Clic: si ya está activa, abre; si no, la enfoca (1er toque) */
     card.addEventListener('click', (ev) => {
       if (ev.target.closest('.btn-fav')) return;
