@@ -1129,6 +1129,16 @@ body.dfitb .fsm select,body.dfitb .fclr{height:38px}
 .dash.fit.grow .card{overflow:visible!important}
 .dash.fit.grow .kch,.dash.fit.grow .htw,.dash.fit.grow .c-reg .hbs,.dash.fit.grow .c-mix .dwrap,.dash.fit.grow .c-fase .pw{overflow:visible!important;flex:0 0 auto!important;max-height:none!important}
 .dash.fit.grow .c-kae,.dash.fit.grow .c-mix,.dash.fit.grow .c-fase{min-height:300px!important}
+.crotot{margin-left:auto;font:600 13px var(--fh);color:var(--mute)}
+.crot .crn{display:inline-flex;align-items:center;gap:5px;margin-right:12px;font:700 13.5px var(--fh);color:var(--head)}.crot .crn i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.crot .crok{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+.sbtn.crodel{color:#C0262D;border-color:#F3C2C4;background:#FFF5F5;display:inline-flex;align-items:center;gap:6px}.sbtn.crodel:hover{background:#C0262D;color:#fff;border-color:#C0262D}
+.crot tr:hover td{background:#F8FAFE}
+.sbtn.pri.cfdel{background:linear-gradient(135deg,#C0262D,#E5484D);border-color:#C0262D}
+@media(max-width:700px){.crot{min-width:0!important}.crot thead{display:none}.crot,.crot tbody,.crot tr,.crot td{display:block;width:100%}
+  .crot tr{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:#fff}.crot td{border:0!important;padding:4px 0!important}
+  .crot td:nth-child(2) small,.crot td:nth-child(4) small,.crot td:nth-child(5) small{display:inline;margin-left:6px}.crot td.ar{text-align:left;display:flex;justify-content:space-between;align-items:center;padding-top:8px!important}
+  .ahead .crotot{width:100%;margin-left:0}}
 </style>
 </head>
 <body>
@@ -1141,6 +1151,7 @@ body.dfitb .fsm select,body.dfitb .fclr{height:38px}
     <button type="button" id="allBtn" data-view="all" title="Todos los movimientos"><span data-ic="list"></span><em>Todos</em></button>
     <span class="rsep"></span>
     <button type="button" data-upload title="Cargar el Excel del cronograma o de asignación de cuentas"><em>Cargar Excel</em></button>
+    <button type="button" data-view="cro" id="croBtn" hidden title="Cronogramas semanales cargados (solo administradores)"><span data-ic="layers"></span><em>Cronogramas</em></button>
     <button type="button" data-view="acc" id="accBtn" hidden title="Accesos de usuarios (solo administradores)"><span data-ic="user"></span><em>Accesos</em></button>
     <button type="button" id="repBtn" title="Descargar reporte en Excel (solo administradores)"><span data-ic="download"></span><em>Reporte Excel</em></button>
   </nav>
@@ -1179,6 +1190,7 @@ body.dfitb .fsm select,body.dfitb .fclr{height:38px}
   <section class="late" id="vLate" hidden aria-label="Movimientos vencidos"></section>
   <section class="late" id="vAll" hidden aria-label="Todos los movimientos"></section>
   <section class="acc" id="vAcc" hidden aria-label="Accesos de usuarios"></section>
+  <section class="acc" id="vCro" hidden aria-label="Cronogramas cargados"></section>
   <section class="seg" id="vSeg" hidden aria-label="Seguimiento a ejecutivos"></section>
   <section class="cal" id="vCal" hidden aria-label="Calendario de instalaciones">
     <div class="calperm" id="calPerm"></div>
@@ -1270,7 +1282,7 @@ const fmtT=s=>s?`${fmt(s)} · ${s.slice(11,16)}`:'—';
 const cap1=t=>t?t[0].toUpperCase()+t.slice(1):t;
 const uniq=a=>[...new Set(a.filter(Boolean))];
 
-const P={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/>',truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 9.38a1 1 0 0 0-.78-.38H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',hand:'<path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
+const P={trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',layers:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/>',truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 9.38a1 1 0 0 0-.78-.38H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',hand:'<path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
 calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
 ok:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
 late:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
@@ -1381,7 +1393,7 @@ async function fetchAll(q){let out=[],from=0;for(;;){const {data,error}=await q(
 async function dbLoad(){const c=DB.cli;
   const SO=await fetchAll(()=>c.from('solicitudes').select('*')).catch(()=>[]);
   const [cr,mv,pe,ps,ci,ac,co,ca,rg,eq,us]=await Promise.all([
-    fetchAll(()=>c.from('cronogramas').select('id,archivo,subido_en').order('id')),
+    fetchAll(()=>c.from('cronogramas').select('id,archivo,subido_por,subido_en').order('id')),
     fetchAll(()=>c.from('movimientos').select('*,movimiento_equipos(*)').order('id')),
     fetchAll(()=>c.from('permisos').select('*')),
     fetchAll(()=>c.from('permiso_seguimientos').select('*').order('creado_en')),
@@ -1393,7 +1405,7 @@ async function dbLoad(){const c=DB.cli;
     fetchAll(()=>c.from('equipos').select('*')),
     fetchAll(()=>c.from('usuarios').select('id,nombre,rol'))]);
   const U={};us.forEach(u=>U[u.id]=u.nombre);const nm=id=>U[id]||'—';
-  const CR={};cr.forEach(x=>CR[x.id]=x.archivo);const RG={};rg.forEach(r=>RG[r.id]=r);const EQ={};eq.forEach(e=>EQ[e.id]=e);
+  const CR={};cr.forEach(x=>CR[x.id]=x.archivo);DB.cronos=cr.map(x=>({...x,por:x.subido_por?nm(x.subido_por):''}));const RG={};rg.forEach(r=>RG[r.id]=r);const EQ={};eq.forEach(e=>EQ[e.id]=e);
   const map={};ca.forEach(x=>{const r=RG[x.region_id],e=r&&EQ[r.equipo_id];if(!r)return;map[x.nombre_norm]={c:x.nombre,reg:r.nombre,ej:[e&&e.kam_id?nm(e.kam_id):'Vacante',e&&e.kae_id?nm(e.kae_id):'Vacante'],eq:x.equipos_asignados}});
   S.asig={map,file:{name:'Supabase',n:ca.length}};ejCache={};
   const by=(arr,k='movimiento_id')=>{const m={};arr.forEach(x=>(m[x[k]]=m[x[k]]||[]).push(x));return m};
@@ -1477,7 +1489,7 @@ function renderFilters(){
   renderLists();
   $('#fEj').innerHTML='<option value="">Todos los KAE</option>'+KAES().map(p=>`<option${p===fEj?' selected':''}>${esc(p)}</option>`).join('')+`<option value="__sin"${fEj==='__sin'?' selected':''}>Sin asignar</option>`;
   $('#fEj').hidden=!(isAdm()||isCoord());$('#repBtn').hidden=!isAdm();if(!isAdm())fEj='';
-  document.body.classList.toggle('ro',isDir());$('[data-upload]').hidden=!isAdmin()&&(DB.on||isDir());$('#accBtn').hidden=!isAdmin();if(view==='acc'&&!isAdmin())setView('dash');
+  document.body.classList.toggle('ro',isDir());$('[data-upload]').hidden=!isAdmin()&&(DB.on||isDir());$('#accBtn').hidden=!isAdmin();$('#croBtn').hidden=!isAdmin();if((view==='acc'||view==='cro')&&!isAdmin())setView('dash');
   const iniN=n=>String(n).split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
   $('#uAv').textContent=iniN(S.me);$('#uName').textContent=S.me.split(' ')[0];
   if(DB.on&&DB.me){$('#upop').innerHTML=`<div class="uh"><span class="av lg">${esc(iniN(S.me))}</span><div><b>${esc(S.me)}</b><small>${ROLTXT[rolMe()]||''}</small></div></div><form class="ucp" id="ucp"><small>Cambiar mi contraseña</small><div><input type="password" id="ucpPw" minlength="6" required placeholder="Nueva contraseña" autocomplete="new-password"><button type="submit" class="sbtn pri">Guardar</button></div></form><div class="ul"><button type="button" class="uo" data-chpw><span class="av">${ic('key',14)}</span><span>Cambiar contraseña</span></button><button type="button" class="uo" data-logout><span class="av">${ic('x',14)}</span><span>Cerrar sesión</span></button></div>`;return}
@@ -1732,16 +1744,16 @@ function solEjHTML(i){const se=i.solEj,edit=solEdit||(!se&&solYes);
   else if(se)body=`<div class="sqr"><p>${esc(se.txt)}</p><small>${esc(se.por)} · ${esc(fmtT(se.fecha))} · <button type="button" class="undo" data-act="solEdit">Editar</button></small></div>`;
   return `<div class="box sqbox${se?' ok':''}">${head}${body}</div>`}
 /* ---------- Confirmación "¿Deseas guardar tu información?" ---------- */
-let cfmFn=null;
+let cfmFn=null,cfmNo='';
 function confirmSave(titulo,filas,onYes,tono){const box=$('#cfm .cfm');
   box.className='cfm '+(tono||'');
   box.innerHTML=`<div class="cfm-h"><span class="cfm-i">${ic('doc',22)}</span><div><b id="cfmT">¿Deseas guardar tu información?</b><small>${esc(titulo)}</small></div></div>
   <div class="cfm-b"><p>Revisa que los datos estén correctos. Se guardarán con tu nombre y la fecha y hora de hoy.</p>
   <dl>${filas.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v||'—')}</dd>`).join('')}<dt>Registra</dt><dd>${esc(S.me)}</dd><dt>Fecha y hora</dt><dd>${esc(fmtT(stamp()))}</dd></dl></div>
   <div class="cfm-f"><button type="button" class="sbtn" data-cf="no">No, regresar a editar</button><button type="button" class="sbtn pri" data-cf="si">Sí, guardar mi información</button></div>`;
-  cfmFn=onYes;$('#cfm').hidden=false;box.querySelector('[data-cf=si]').focus()}
+  cfmFn=onYes;cfmNo='';$('#cfm').hidden=false;box.querySelector('[data-cf=si]').focus()}
 $('#cfm').addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(!b){if(e.target.id==='cfm'){$('#cfm').hidden=true}return}
-  $('#cfm').hidden=true;if(b.dataset.cf==='si'&&cfmFn){const f=cfmFn;cfmFn=null;f()}else toast('No se guardó. Puedes seguir editando.')});
+  $('#cfm').hidden=true;if(b.dataset.cf==='si'&&cfmFn){const f=cfmFn;cfmFn=null;f()}else toast(cfmNo||'No se guardó. Puedes seguir editando.')});
 /* ---------- Avisos de vencidos ---------- */
 function renderAlerts(){const L=lateList(),n=L.length;$('#alN').hidden=!n;$('#alN').textContent=n;
   const b=$('#alerta');b.hidden=!n;if(n){const sc=view==='dash'?(dCr===null?(CRONOS(S.inst.filter(i=>mine(i)))[0]||''):dCr):'',A=sc?L.filter(i=>i.crono===sc):L,W=k=>A.filter(i=>!k||tipoK(i)===k).reduce((m,i)=>m+wgt(i),0),tot=W('');
@@ -1882,9 +1894,9 @@ async function descargarReporte(){if(!isAdm())return toast('Solo los administrad
 /* ---------- Dashboard ---------- */
 let view='dash',dW=weekStart(ymd(today()));
 function setView(v){view=v;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
-  $('.top').classList.toggle('compact',v!=='cal');$('#vDash').hidden=v!=='dash';$('#vCal').hidden=v!=='cal';$('#vSeg').hidden=v!=='seg';$('#vPerm').hidden=v!=='perm';$('#vAcc').hidden=v!=='acc';$('#vLate').hidden=v!=='late';$('#vAll').hidden=v!=='all';$('.bar').classList.toggle('latemode',v==='late'||v==='all');$('.bar').classList.toggle('accmode',v==='acc');$('#kpis').hidden=true;
-  $('.bar').classList.toggle('segmode',v==='seg');$('.bar').classList.toggle('permmode',v==='perm');$('#alerta').classList.toggle('hidep',v==='perm'||v==='acc'||v==='late');
-  setTimeout(fitDash,0);$('#h1').textContent=v==='dash'?'Dashboard de instalaciones':v==='seg'?'Seguimiento a ejecutivos':v==='perm'?'Permisos por cronograma':v==='acc'?'Accesos de usuarios':v==='late'?'Movimientos vencidos':v==='all'?'Todos los movimientos':'Cronograma de instalaciones';closeMP();$('#dpop').hidden=true}
+  $('.top').classList.toggle('compact',v!=='cal');$('#vDash').hidden=v!=='dash';$('#vCal').hidden=v!=='cal';$('#vSeg').hidden=v!=='seg';$('#vPerm').hidden=v!=='perm';$('#vAcc').hidden=v!=='acc';$('#vCro').hidden=v!=='cro';$('#vLate').hidden=v!=='late';$('#vAll').hidden=v!=='all';$('.bar').classList.toggle('latemode',v==='late'||v==='all');$('.bar').classList.toggle('accmode',v==='acc'||v==='cro');$('#kpis').hidden=true;
+  $('.bar').classList.toggle('segmode',v==='seg');$('.bar').classList.toggle('permmode',v==='perm');$('#alerta').classList.toggle('hidep',v==='perm'||v==='acc'||v==='cro'||v==='late');
+  setTimeout(fitDash,0);$('#h1').textContent=v==='dash'?'Dashboard de instalaciones':v==='seg'?'Seguimiento a ejecutivos':v==='perm'?'Permisos por cronograma':v==='acc'?'Accesos de usuarios':v==='cro'?'Cronogramas cargados':v==='late'?'Movimientos vencidos':v==='all'?'Todos los movimientos':'Cronograma de instalaciones';closeMP();$('#dpop').hidden=true}
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 /* ---------- Permisos por cronograma ---------- */
 const URG=3;
@@ -2034,7 +2046,7 @@ $('#vDash').addEventListener('click',e=>{const dc=e.target.closest('[data-dcr]')
   const it=e.target.closest('.li[data-id]');if(it)openPanel(it.dataset.id)});
 $('#hpills').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){fSt=g.dataset.go;setView('cal');renderAll()}});
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.view==='seg'&&!isAdm())segSel=S.me;setView(b.dataset.view);renderAll()}));
-function renderAll(){renderTeams();renderTop();renderCal();renderAlerts();renderDash();renderSeg();renderPerm();renderAcc();renderLate();renderAllMov()}
+function renderAll(){renderTeams();renderTop();renderCal();renderAlerts();renderDash();renderSeg();renderPerm();renderAcc();renderCro();renderLate();renderAllMov()}
 /* ---------- Vista de vencidos ---------- */
 const LF={q:'',tipo:'',perm:'',edad:'',crono:'',sort:'dias'};
 const daysLate=i=>-diff(ymd(today()),finOf(i));
@@ -2167,6 +2179,33 @@ function renderAcc(){const v=$('#vAcc');if(!v||v.hidden)return;
   </tbody></table></div></div>
   <div class="acard"><h3>${ic('plus',18)} Dar de alta un usuario</h3><p class="em" style="margin:4px 0 10px">Su cuenta se crea al momento con la <b>contraseña inicial</b>; solo compártele su correo y esa contraseña. Para que un KAM o KAE vea cuentas, también debe estar en su equipo (archivo de asignación).</p>
   <form class="anew" id="accNew"><label>Nombre completo<input id="anNom" required placeholder="Ej. Maya Hernández"></label><label>Correo<input id="anMail" type="email" required placeholder="nombre.apellido@alvaco.com.mx"></label><label>Rol<select id="anRol">${Object.entries(ROLN).map(([k,t])=>`<option value="${k}"${k==='kae'?' selected':''}>${t}</option>`).join('')}</select></label><button type="submit" class="sbtn pri">Dar de alta</button></form></div>`}
+/* ---------- Cronogramas cargados (solo administradores): eliminar o dejar cada reporte semanal ---------- */
+function croList(){const by={};S.inst.forEach(i=>{(by[i.crono]=by[i.crono]||[]).push(i)});
+  const meta=DB.on&&DB.cronos?DB.cronos:Object.keys(by).map(f=>({id:null,archivo:f}));
+  return meta.map(m=>{const a=by[m.archivo]||[];return {...m,a,movs:a.reduce((n,i)=>n+wgt(i),0),fol:a.length,seg:a.filter(i=>i.sol||i.permiso||i.cierre).length,
+    ins:a.filter(i=>tipoK(i)==='ins').reduce((n,i)=>n+wgt(i),0),ret:a.filter(i=>tipoK(i)==='ret').reduce((n,i)=>n+wgt(i),0),cam:a.filter(i=>tipoK(i)==='cam').reduce((n,i)=>n+wgt(i),0)}})
+   .sort((x,y)=>{const o=CRONOS(S.inst);const ix=o.indexOf(x.archivo),iy=o.indexOf(y.archivo);return (ix<0?-1:ix)-(iy<0?-1:iy)||String(y.archivo).localeCompare(String(x.archivo))})}
+function renderCro(){const v=$('#vCro');if(!v||v.hidden)return;
+  if(!isAdmin()){v.innerHTML='<div class="acard"><p class="em">Solo los administradores pueden ver esta sección.</p></div>';return}
+  const L=croList(),tot=L.reduce((n,c)=>n+c.movs,0);
+  v.innerHTML=`<div class="acard"><div class="ahead"><h3>${ic('layers',18)} Reportes semanales cargados</h3><span class="crotot">${L.length} ${L.length===1?'cronograma':'cronogramas'} · ${tot} movimientos</span></div>
+  <p class="em" style="margin:2px 0 10px">Decide cuáles se quedan y cuáles se eliminan. Al eliminar un cronograma se borran sus movimientos y todo su seguimiento (solicitado, permiso, finalizado y comentarios). Los demás cronogramas no se tocan.</p>
+  <div class="atbl"><table class="crot"><thead><tr><th>Cronograma</th><th>Movimientos</th><th>Instalación / Retiro / Cambio</th><th>Con seguimiento</th><th>Cargado</th><th></th></tr></thead><tbody>
+  ${L.map((c,k)=>`<tr><td><b>${esc(cronoLbl(c.archivo))}</b>${k===0?' <span class="ast s1">Más reciente</span>':''}<small>${esc(c.archivo)}</small></td>
+    <td><b>${c.movs}</b><small>${c.fol} ${c.fol===1?'folio':'folios'}</small></td>
+    <td><span class="crn"><i style="--c:#7B61C4"></i>${c.ins}</span><span class="crn"><i style="--c:#E5484D"></i>${c.ret}</span><span class="crn"><i style="--c:#F5A000"></i>${c.cam}</span></td>
+    <td>${c.seg?`<b>${c.seg}</b><small>${c.seg===1?'folio con avance':'folios con avance'}</small>`:'<small>Sin avance</small>'}</td>
+    <td>${c.subido_en?`<small>${esc(fmtT(tsL(c.subido_en)))}</small>`:'<small>—</small>'}${c.por?`<small>${esc(c.por)}</small>`:''}</td>
+    <td class="ar"><span class="ast s1 crok">${ic('check',13)} Se queda</span> <button type="button" class="sbtn crodel" data-crodel="${esc(c.archivo)}">${ic('trash',15)} Eliminar</button></td></tr>`).join('')||'<tr><td colspan="6"><p class="em">Aún no hay cronogramas cargados.</p></td></tr>'}
+  </tbody></table></div></div>`}
+$('#vCro').addEventListener('click',e=>{const b=e.target.closest('[data-crodel]');if(!b||!isAdmin())return;const f=b.dataset.crodel,c=croList().find(x=>x.archivo===f);if(!c)return;
+  confirmSave(`Eliminar ${cronoLbl(f)}`,[['Cronograma',cronoLbl(f)],['Archivo',f],['Se borran',`${c.movs} ${c.movs===1?'movimiento':'movimientos'} (${c.fol} ${c.fol===1?'folio':'folios'})`],['Seguimiento que se pierde',c.seg?`${c.seg} folios con solicitado, permiso o finalizado`:'Ninguno']],()=>croDel(c),'o');
+  const box=$('#cfm .cfm');box.querySelector('#cfmT').textContent='¿Seguro que deseas eliminar este cronograma?';box.querySelector('.cfm-i').innerHTML=ic('trash',22);
+  box.querySelector('.cfm-b p').innerHTML='Esta acción <b>no se puede deshacer</b>. Si lo necesitas después, vuelve a subir su Excel (el seguimiento capturado no regresa).';
+  box.querySelector('[data-cf=no]').textContent='No, dejarlo';const si=box.querySelector('[data-cf=si]');si.textContent='Sí, eliminar';si.classList.add('cfdel');box.querySelector('[data-cf=no]').focus();cfmNo='No se eliminó. El cronograma se queda.'});
+async function croDel(c){const f=c.archivo,reset=()=>{if(dCr===f)dCr=null;if(pCrono===f)pCrono='';if(LF.crono===f)LF.crono='';if(LA.crono===f)LA.crono=''};
+  if(!DB.on){S.inst=S.inst.filter(i=>i.crono!==f);reset();save();renderFilters();renderAll();return toast(`${cronoLbl(f)} eliminado`)}
+  reset();await dbDo(async()=>{const r=await DB.cli.rpc('eliminar_cronograma',{p_id:c.id});if(r.error)throw r.error},`${cronoLbl(f)} eliminado`)}
 async function accDo(fn,msg){try{await fn();toast(msg)}catch(e){toast('No se guardó: '+(e.message||e))}await loadAcc()}
 $('#vAcc').addEventListener('input',e=>{if(e.target.id==='accQ'){accQ=e.target.value;const p=e.target.selectionStart;renderAcc();const n=$('#accQ');n.focus();n.setSelectionRange(p,p)}});
 $('#vAcc').addEventListener('change',e=>{const s=e.target.closest('[data-rol]');if(!s)return;const u=ACC.find(x=>x.id===s.dataset.rol),r=s.value;
