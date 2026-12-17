@@ -579,6 +579,19 @@ body.portal-cerrado .ps-tint{filter:blur(6px);pointer-events:none}
   .card-badges{max-width:100%}
   .btn-fav{width:27px;height:27px}
   .btn-fav svg{width:14px;height:14px}
+
+  /* --- Barra del visor en celular: solo lo esencial, sin encimarse --- */
+  .visor-overlay{padding:8px 8px 10px}
+  .visor-topbar{gap:8px;padding:8px;border-radius:14px}
+  .visor-logo,.visor-kicker,.visor-badge-cat,.visor-pill,
+  .visor-reloj,.visor-zoom{display:none}        /* se quitan para no saturar */
+  .visor-title{flex:1 1 auto;min-width:0}
+  .visor-title>div{min-width:0;overflow:hidden}
+  .visor-title h3{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .visor-btn{width:36px;height:36px}
+  .visor-btn svg{width:16px;height:16px}
+  .visor-body{margin-top:8px}
+  .visor-marco{border-radius:14px}
 }
 @media (prefers-reduced-motion:reduce){
   .ps-layer,.ps-layer .ps-ken,.card,.portal-visual-banner,.focus-cta{animation:none !important;transition:none !important}
