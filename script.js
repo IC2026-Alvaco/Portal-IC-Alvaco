@@ -1560,9 +1560,12 @@ function render(){
 
     /* Hover: previsualiza en el foco (solo en equipos con mouse) */
     if (PUEDE_HOVER) card.addEventListener('mouseenter', () => marcarActiva(card, d));
-    /* Clic: si ya está activa, abre; si no, la enfoca (1er toque) */
+    /* Clic / toque:
+       - Con mouse (hover): 1er clic enfoca, 2º abre (estilo PS5).
+       - En táctil (celular/tablet): un solo toque enfoca y abre. */
     card.addEventListener('click', (ev) => {
       if (ev.target.closest('.btn-fav')) return;
+      if (!PUEDE_HOVER) { marcarActiva(card, d); abrirFoco(); return; }
       if (card.classList.contains('activa')) abrirFoco();
       else marcarActiva(card, d);
     });
