@@ -2016,13 +2016,17 @@ function renderDash(){
    <div class="card c-reg"><h3>${hi('pin','#E30613')}Por región</h3><div class="hbs">${reg}</div><div class="eleg">${['ins','ret','cam'].filter(k=>k!=='cam'||T.cam).map(k=>`<span><i style="background:${TK[k][1]}"></i>${TK[k][0]}</span>`).join('')}</div></div>`;
   fitDash();
 }
-function fitDash(){const d=$('#vDash'),top=$('.top');const on=!d.hidden&&innerWidth>1100&&innerHeight>=560;d.classList.toggle('fit',on);top.classList.toggle('dfit',on);document.body.classList.toggle('dfitb',on);if(d.hidden)return;
+function fitDash(){const d=$('#vDash'),top=$('.top');document.body.style.zoom='';const on=!d.hidden&&innerWidth>1100&&innerHeight>=560;d.classList.toggle('fit',on);top.classList.toggle('dfit',on);document.body.classList.toggle('dfitb',on);if(d.hidden)return;
   d.classList.remove('grow');d.style.height='';d.style.setProperty('--dh',on?Math.max(340,innerHeight-d.getBoundingClientRect().top-14)+'px':'auto');requestAnimationFrame(()=>{if(!on)return;const over=document.documentElement.scrollHeight-innerHeight;if(over>0)d.style.setProperty('--dh',(parseFloat(getComputedStyle(d).height)-over)+'px');
     /* si algo no cabe dentro de una tarjeta, mejor que la página crezca y se vea todo completo */
     clearTimeout(fitDash.t);fitDash.t=setTimeout(()=>{if(!d.classList.contains('fit')||d.classList.contains('grow'))return;const tight=[...d.querySelectorAll('.kch,.htw,.c-reg .hbs,.c-mix .dwrap,.c-fase .pw')].some(x=>x.scrollHeight>x.clientHeight+4);
-      if(tight){d.classList.add('grow');d.style.setProperty('--dh','auto')}},120)});
+      if(tight){d.classList.add('grow');d.style.setProperty('--dh','auto');requestAnimationFrame(()=>zoomDash(d))}},120)});
   d.querySelectorAll('.hbs').forEach(h=>{h.querySelectorAll('.more2').forEach(x=>x.remove());const rows=[...h.querySelectorAll('.hb')];rows.forEach(r=>r.hidden=false);h.classList.toggle('tight',rows.length>4)});
   d.querySelectorAll('.hbs').forEach(h=>{const extra=h.scrollHeight-h.clientHeight;if(extra>1&&d.style.height)d.style.height=(parseFloat(d.style.height)+extra+6)+'px'})}
+/* si aún así no cabe, se escala todo para que quepa completo en la pantalla (TV, laptop) sin bajar */
+function zoomDash(d){if(d.hidden||!d.classList.contains('grow'))return;const b=document.body;b.style.zoom='';const H=document.documentElement.scrollHeight;if(H<=innerHeight+2)return;
+  let z=Math.max(.6,(innerHeight-2)/H);b.style.zoom=z;
+  requestAnimationFrame(()=>{const over=document.documentElement.scrollHeight-innerHeight;if(over>1&&z>.6){z=Math.max(.6,z*innerHeight/(innerHeight+over));b.style.zoom=z}})}
 addEventListener('resize',fitDash);
 if(document.fonts)document.fonts.ready.then(()=>setTimeout(fitDash,50));addEventListener('load',()=>setTimeout(fitDash,50));
 $('#vDash').addEventListener('click',e=>{const dc=e.target.closest('[data-dcr]');if(dc){e.stopPropagation();dCr=dc.dataset.dcr;return renderDash()}if(e.target.closest('[data-al]')){e.stopPropagation();return openAP()}const g=e.target.closest('[data-go]');if(g){fSt=g.dataset.go;setView('cal');return renderAll()}
