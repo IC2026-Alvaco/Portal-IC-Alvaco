@@ -775,11 +775,10 @@ body.visor-abierto .xmas-snow-otto{display:none !important}
   /* Decoración navideña ligera: se queda, pero SIN brillos ni parpadeos
      (lo que cuesta GPU). Quedan como luces/esferas fijas de colores. */
   .xmas-lights .bulb{animation:none;box-shadow:0 1px 2px rgba(0,0,0,.4)}
-  .sleigh-video,.gift-layer{display:none !important}  /* video y regalos: pesados */
-  .sleigh-static{display:block;animation:staticBob 3s ease-in-out infinite}  /* trineo fijo (ligero) */
+  .gift-layer{display:none !important}                /* regalos (JS pesado): off en tablet */
   .xmas-tree-otto .tree-star-drop,.xmas-tree-otto .tree-glow{display:none}   /* árbol fijo */
   .xmas-snow-otto img,.login-otto{animation:none}     /* Ottos quietos, sin animar */
-  @keyframes staticBob{0%,100%{transform:scaleX(-1) translateY(0)}50%{transform:scaleX(-1) translateY(-6px)}}
+  .sleigh-video{animation:none}                       /* el video ya se mueve solo */
   .ps-layer.enter{animation:none}            /* sin zoom de entrada del fondo */
   .portal-visual-banner{animation:none}      /* sin flotación */
   body.portal-cerrado .app,body.portal-cerrado .topbar,

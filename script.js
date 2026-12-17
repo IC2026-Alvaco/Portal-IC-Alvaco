@@ -2213,3 +2213,23 @@ activarTooltips();
     }, 300);
   } catch(e){ /* sin regalos, el portal sigue igual */ }
 })();
+
+/* ============================================================
+   TRINEO: el video se ve en TODOS los dispositivos.
+   Solo si el navegador no puede reproducir WebM con alfa
+   (ej. iPhone/Safari) se cambia a la imagen fija transparente.
+   ============================================================ */
+(function trineoVideoCompat(){
+  try {
+    const vid = document.querySelector('#xmasSleigh .sleigh-video');
+    const img = document.querySelector('#xmasSleigh .sleigh-static');
+    if (!vid || !img) return;
+    const prueba = document.createElement('video');
+    const soportaWebm = !!prueba.canPlayType && prueba.canPlayType('video/webm') !== '';
+    const usarFija = () => { vid.style.display = 'none'; img.style.display = 'block'; };
+    if (!soportaWebm) { usarFija(); return; }       /* iPhone/Safari → imagen fija */
+    vid.addEventListener('error', usarFija);        /* si el video falla por lo que sea */
+    const p = vid.play && vid.play();               /* forzar autoplay en algunos móviles */
+    if (p && p.catch) p.catch(() => {});            /* si el navegador lo bloquea, no pasa nada */
+  } catch(e){ /* sin fallback, el portal sigue igual */ }
+})();
