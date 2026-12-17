@@ -1066,6 +1066,16 @@ body.dfitb .alerta{padding:7px 14px}
 .dash.fit .kbar{height:22px}
 .dash.fit .kcr .av{width:30px;height:30px}
 .dash.fit .kcr .nm b{font-size:13.5px}
+
+.fsm select{height:44px;border:1px solid #D3DAE8;border-radius:12px;background:#F5F7FC;padding:0 10px;font:400 14.5px var(--fb);color:var(--head);width:100%}
+.fs:nth-of-type(5){--dc:#1E88E5}
+.fclr{flex:0 0 auto;align-self:flex-end;height:44px;padding:0 14px;border-radius:12px;border:1px solid #F3C4C4;background:#FFF5F5;color:#B42318;font:700 13px var(--fh);cursor:pointer;white-space:nowrap}
+.fclr:hover{background:#FDE7E7}
+body.dfitb .fsm select,body.dfitb .fclr{height:38px}
+@media(max-height:760px){body.dfitb .fsm select,body.dfitb .fclr{height:34px}}
+.ps3.lock{cursor:not-allowed;background:#F7F8FC!important;border-color:#E3E7F0!important;box-shadow:none!important}
+.ps3.lock .bx{opacity:.5}.ps3.lock .pt3 b{color:#8A94A8}
+@media(max-width:700px){.fsm{flex:1 1 calc(50% - 8px)!important}.fclr{flex:1 1 calc(50% - 8px);height:40px}}
 </style>
 </head>
 <body>
@@ -1075,6 +1085,7 @@ body.dfitb .alerta{padding:7px 14px}
     <button type="button" data-view="dash" class="on" title="Dashboard"><span data-ic="chart"></span><em>Dashboard</em></button>
     <button type="button" data-view="cal" title="Calendario"><span data-ic="calendar"></span><em>Calendario</em></button>
     <button type="button" id="alBtn" data-view="late" title="Movimientos vencidos sin cerrar"><span data-ic="bell"></span><em>Vencidos</em><b class="badge" id="alN" hidden></b></button>
+    <button type="button" id="allBtn" data-view="all" title="Todos los movimientos"><span data-ic="list"></span><em>Todos</em></button>
     <span class="rsep"></span>
     <button type="button" data-upload title="Cargar el Excel del cronograma o de asignación de cuentas"><em>Cargar Excel</em></button>
     <button type="button" data-view="acc" id="accBtn" hidden title="Accesos de usuarios (solo administradores)"><span data-ic="user"></span><em>Accesos</em></button>
@@ -1103,7 +1114,9 @@ body.dfitb .alerta{padding:7px 14px}
     <label class="fs"><span>Cadena</span><input type="search" data-f="cadena" list="dl-cadena" placeholder="Buscar cadena…"></label>
     <label class="fs"><span>Punto de venta</span><input type="search" data-f="plaza" list="dl-plaza" placeholder="Buscar PDV…"></label>
     <datalist id="dl-region"></datalist><datalist id="dl-ciudad"></datalist><datalist id="dl-cadena"></datalist><datalist id="dl-plaza"></datalist>
+    <label class="fs fsm"><span>Movimiento</span><select id="fTipo" aria-label="Tipo de movimiento"><option value="">Todos</option><option value="ins">Instalación</option><option value="ret">Retiro</option><option value="cam">Cambio</option></select></label>
     <select id="fEj" aria-label="Ejecutivo"></select>
+    <button type="button" class="fclr" id="fClr" title="Quitar todos los filtros">Limpiar filtros</button>
     <span id="fchip"></span>
   </div>
 
@@ -1111,12 +1124,13 @@ body.dfitb .alerta{padding:7px 14px}
   <section class="dash" id="vDash" aria-label="Dashboard de instalaciones"></section>
   <section class="perm" id="vPerm" aria-label="Permisos por cronograma"></section>
   <section class="late" id="vLate" hidden aria-label="Movimientos vencidos"></section>
+  <section class="late" id="vAll" hidden aria-label="Todos los movimientos"></section>
   <section class="acc" id="vAcc" hidden aria-label="Accesos de usuarios"></section>
   <section class="seg" id="vSeg" hidden aria-label="Seguimiento a ejecutivos"></section>
   <section class="cal" id="vCal" hidden aria-label="Calendario de instalaciones">
     <div class="scroll"><div class="grid" id="grid"></div></div>
     <div class="agenda" id="agenda"></div>
-    <div class="legend"><span style="--c:var(--c-pend)"><i></i>Instalación</span><span style="--c:var(--c-pret)"><i></i>Retiro</span><span style="--c:var(--c-pcam)"><i></i>Cambio</span><span style="--c:var(--c-ok)"><i></i>Completada (instalada)</span><span style="--c:var(--c-no)"><i></i>No concretada</span><span id="finfo" style="margin-left:auto"></span></div>
+    <div class="legend"><span style="--c:var(--c-pend)"><i></i>Instalación</span><span style="--c:var(--c-pret)"><i></i>Retiro</span><span style="--c:var(--c-pcam)"><i></i>Cambio</span><span id="finfo" style="margin-left:auto"></span></div>
   </section>
 </div>
 
@@ -1388,10 +1402,10 @@ const mv=i=>`<span class="mv">${i.eqIn.length?`<span class="in">+${i.eqIn.length
 /* ---------- Filtros ---------- */
 const mFirst=(y,m)=>ymd(new Date(y,m,1)),mLast=ds=>{const d=parse(ds);return ymd(new Date(d.getFullYear(),d.getMonth()+1,0))},mAdd=(ds,n)=>{const d=parse(ds);return mFirst(d.getFullYear(),d.getMonth()+n)};
 const mName=(ds,o)=>cap1(parse(ds).toLocaleDateString('es-MX',o||{month:'long',year:'numeric'}));
-let ref=ymd(new Date(today().getFullYear(),today().getMonth(),1)),refEnd=ref,fSt='',fEj='';
+let ref=ymd(new Date(today().getFullYear(),today().getMonth(),1)),refEnd=ref,fSt='',fEj='',fTipo='';
 const F={region:'',ciudad:'',cadena:'',plaza:''},FK=['region','ciudad','cadena','plaza'];
 const nrm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-const fOk=(i,skip)=>FK.every(k=>k===skip||!F[k]||nrm(i[k]).includes(nrm(F[k])));
+const fOk=(i,skip)=>(!fTipo||tipoK(i)===fTipo)&&FK.every(k=>k===skip||!F[k]||nrm(i[k]).includes(nrm(F[k])));
 const isRet=i=>/retiro/i.test(i.tipo);
 const inPer=i=>i.realiza<=mLast(refEnd)&&finOf(i)>=ref;
 const ADMINS=['David Castillo','Julio Chávez'],DIRS=['Liliana Rincón','Jesús Campos'];
@@ -1493,14 +1507,15 @@ function renderPanel(){const i=byId(openF);if(!i){closePanel();return}
   const by=x=>`<small>${esc(x.por)} · ${esc(fmtT(x.fecha))}</small>`;
   const kLbl=tipoK(i)==='ret'?'retiro':tipoK(i)==='cam'?'cambio':'instalación';
   const opt=(v,t,sub)=>{const on=k===v;return `<button type="button" class="ck s-${v}${on?' on':''}" data-act="tick" data-v="${v}" role="checkbox" aria-checked="${on}"><span class="bx">${on?ic(v==='ok'?'check':'x',16):''}</span><span class="ckt"><b>${t}</b><small>${on&&c?`Marcado por ${esc(c.por)} · ${esc(fmtT(c.fecha))}`:esc(sub)}</small>${on&&c&&c.comentario?`<em>${esc(c.comentario)}</em>`:''}</span></button>`};
+  const both=!!i.sol&&!!i.permiso;
   const STEPS=[['Solicitado',i.sol?{por:i.sol.por,fecha:i.sol.fecha,nota:i.sol.nota}:null],
     ['Permiso enviado',i.permiso?{por:i.permiso.por,fecha:i.permiso.reg||i.permiso.fecha,nota:i.permiso.txt}:null],
     ['Finalizado',k==='ok'&&c?{por:c.por,fecha:c.fecha,nota:c.comentario}:null]];
   const nDone=STEPS.filter(x=>x[1]).length;
   let chk=`<span class="pcnt">${nDone} de 3</span>`;
-  const steps=`<div class="pst3">${STEPS.map(([t,d],n)=>`<button type="button" class="ps3${d?' on':''}${stepOpen===n?' sel':''}" data-act="step" data-n="${n}" role="checkbox" aria-checked="${!!d}" title="${d?'Clic para quitar la marca':n===2?'Clic para marcar como finalizado':'Clic para marcar y escribir su comentario'}">
+  const steps=`<div class="pst3">${STEPS.map(([t,d],n)=>{const lock=n===2&&!d&&!both;return `<button type="button" class="ps3${d?' on':''}${lock?' lock':''}${stepOpen===n?' sel':''}" data-act="step" data-n="${n}" role="checkbox" aria-checked="${!!d}" title="${d?'Clic para quitar la marca':lock?'Primero completa Solicitado y Permiso enviado':n===2?'Clic para marcar como finalizado':'Clic para marcar y escribir su comentario'}">
       <span class="bx">${d?ic('check',16):''}</span>
-      <span class="pt3"><b>${n+1} · ${t}</b><small>${d?esc(d.por)+' · '+esc(fmtT(d.fecha)):stepOpen===n?'Escribe su comentario abajo ↓':n===2?'Pendiente · clic para marcarlo':'Pendiente · clic para marcar'}</small></span></button>${d&&d.nota&&n<2?`<div class="psn"><span>${ic('msg',13)} ${esc(d.nota)}</span>${!isDir()?`<span class="cact"><button type="button" data-act="cEdit" data-k="${n===0?'sol':'perm'}">Editar</button><button type="button" class="del" data-act="cDel" data-k="${n===0?'sol':'perm'}">Eliminar</button></span>`:''}</div>`:''}`).join('')}</div>`;
+      <span class="pt3"><b>${n+1} · ${t}</b><small>${d?esc(d.por)+' · '+esc(fmtT(d.fecha)):lock?'Se activa al completar Solicitado y Permiso enviado':stepOpen===n?'Escribe su comentario abajo ↓':n===2?'Pendiente · clic para marcarlo':'Pendiente · clic para marcar'}</small></span></button>${d&&d.nota&&n<2?`<div class="psn"><span>${ic('msg',13)} ${esc(d.nota)}</span>${!isDir()?`<span class="cact"><button type="button" data-act="cEdit" data-k="${n===0?'sol':'perm'}">Editar</button><button type="button" class="del" data-act="cDel" data-k="${n===0?'sol':'perm'}">Eliminar</button></span>`:''}</div>`:''}`}).join('')}</div>`;
   const hist=(i.hist||[]).length?`<details class="hist"><summary>Cambios anteriores (${i.hist.length})</summary>${i.hist.slice().reverse().map(h=>`<div><b>${esc(h?(ST[h.estado]||[h.estado])[0]:'Sin estatus')}${h?.proceso?' · '+esc(h.proceso):''}</b>${h?.comentario?' — '+esc(h.comentario):''}${h?'<br>'+esc(h.por)+' · '+esc(fmtT(h.fecha)):''}</div>`).join('')}</details>`:'';
   const nA=i.acerc.length;
   const acer=`<div class="box"><h3>${ic('hand',18)}Acercamientos<span class="cap">${nA} de ${MAXA}</span></h3>
@@ -1603,8 +1618,8 @@ $('#panel').addEventListener('click',e=>{const b=e.target.closest('[data-act]');
     i.coms.push({txt:t,por:S.me,fecha:stamp()});save();renderPanel();return toast('Comentario agregado')}
   if(a==='cancel'){mode='';return renderPanel()}
   if(a==='step'){const n=+b.dataset.n,cur=[!!i.sol,!!i.permiso,st(i)==='ok'];editKey='';if(cur[n]||n===2)stepOpen=-1;
-    if(cur[n]){if(n===2)return unStep(i,2);return confirmSave(`Quitar “${STN[n]}”`,[['Movimiento',`${i.plaza} · Folio ${i.folio}`],['Cambio',`Se quita la marca${(n===0?i.sol?.nota:i.permiso?.txt)?' y su comentario':''}`]],()=>unStep(i,n),'warn')}
-    if(n===2)return doStep(i,2,'');
+    if(cur[n]){if(n===2)return unStep(i,2);if(cur[2])return toast('Primero quita la marca de Finalizado');return confirmSave(`Quitar “${STN[n]}”`,[['Movimiento',`${i.plaza} · Folio ${i.folio}`],['Cambio',`Se quita la marca${(n===0?i.sol?.nota:i.permiso?.txt)?' y su comentario':''}`]],()=>unStep(i,n),'warn')}
+    if(n===2){if(!(cur[0]&&cur[1]))return toast('Finalizado se activa cuando Solicitado y Permiso enviado están marcados');return doStep(i,2,'')}
     stepOpen=stepOpen===n?-1:n;renderPanel();const t=$('#stTxt');if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.focus({preventScroll:true})}return}
   if(a==='cEdit'){editKey=b.dataset.k;stepOpen=-1;renderPanel();const t=$('#ceTxt');if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.focus({preventScroll:true});t.setSelectionRange(t.value.length,t.value.length)}return}
   if(a==='cEditX'){editKey='';return renderPanel()}
@@ -1680,6 +1695,8 @@ function renderAlerts(){const L=lateList(),n=L.length;$('#alN').hidden=!n;$('#al
   const g={};L.forEach(i=>{(g[ejKey(i)]=g[ejKey(i)]||[]).push(i)});const t=ymd(today());
   $('#apop').innerHTML=`<div class="uh al"><span class="av lg">${ic('late',20)}</span><div><b>${n} vencidos sin cerrar</b><small>${isAdm()?'Todas las cadenas, por ejecutivo':'Tus cadenas'}</small></div><button type="button" class="x2" data-x aria-label="Cerrar">${ic('x',16)}</button></div><div class="ul">${n?Object.entries(g).sort((a,b)=>b[1].length-a[1].length).map(([k,a])=>`<small class="ug">${esc(k)} · ${a.length}</small>${a.map(i=>`<button type="button" class="ao s-${st(i)}" data-id="${esc(i.folio)}"><span class="dot"></span><span class="t"><b>${esc(i.plaza)}</b><small>${esc(ST[st(i)][0])} · ${esc(i.cadena)}</small></span><span class="dd">hace ${diff(finOf(i),t)} d</span></button>`).join('')}`).join(''):'<p class="em" style="padding:14px">No hay movimientos vencidos. ¡Todo al día!</p>'}</div>`}
 function openAP(){const p=$('#apop');p.hidden=false;const r=$('#alBtn').getBoundingClientRect();if(innerWidth<=900){p.style.left='8px';p.style.right='8px';p.style.top='auto';p.style.bottom='84px'}else{p.style.left=(r.right+10)+'px';p.style.right='auto';p.style.bottom='auto';p.style.top=Math.max(8,Math.min(r.top,innerHeight-p.offsetHeight-8))+'px'}}
+$('#fTipo').addEventListener('change',e=>{fTipo=e.target.value;renderAll();if(openF)renderPanel()});
+$('#fClr').addEventListener('click',()=>{FK.forEach(k=>F[k]='');document.querySelectorAll('[data-f]').forEach(x=>x.value='');fTipo='';$('#fTipo').value='';if(!$('#fEj').hidden){fEj='';$('#fEj').value=''}renderFilters();renderAll();toast('Filtros limpios')});
 $('#alerta').addEventListener('click',e=>{e.stopPropagation();LF.crono=$('#alerta').dataset.cr||'';setView('late');renderAll()});
 $('#apop').addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('[data-x]'))return $('#apop').hidden=true;const b=e.target.closest('[data-id]');if(b){$('#apop').hidden=true;openPanel(b.dataset.id)}});
 document.addEventListener('click',()=>{if(!$('#apop').hidden)$('#apop').hidden=true});
@@ -1810,9 +1827,9 @@ async function descargarReporte(){if(!isAdm())return toast('Solo los administrad
 /* ---------- Dashboard ---------- */
 let view='dash',dW=weekStart(ymd(today()));
 function setView(v){view=v;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
-  $('.top').classList.toggle('compact',v!=='cal');$('#vDash').hidden=v!=='dash';$('#vCal').hidden=v!=='cal';$('#vSeg').hidden=v!=='seg';$('#vPerm').hidden=v!=='perm';$('#vAcc').hidden=v!=='acc';$('#vLate').hidden=v!=='late';$('.bar').classList.toggle('latemode',v==='late');$('.bar').classList.toggle('accmode',v==='acc');$('#kpis').hidden=true;
+  $('.top').classList.toggle('compact',v!=='cal');$('#vDash').hidden=v!=='dash';$('#vCal').hidden=v!=='cal';$('#vSeg').hidden=v!=='seg';$('#vPerm').hidden=v!=='perm';$('#vAcc').hidden=v!=='acc';$('#vLate').hidden=v!=='late';$('#vAll').hidden=v!=='all';$('.bar').classList.toggle('latemode',v==='late'||v==='all');$('.bar').classList.toggle('accmode',v==='acc');$('#kpis').hidden=true;
   $('.bar').classList.toggle('segmode',v==='seg');$('.bar').classList.toggle('permmode',v==='perm');$('#alerta').classList.toggle('hidep',v==='perm'||v==='acc'||v==='late');
-  setTimeout(fitDash,0);$('#h1').textContent=v==='dash'?'Dashboard de instalaciones':v==='seg'?'Seguimiento a ejecutivos':v==='perm'?'Permisos por cronograma':v==='acc'?'Accesos de usuarios':v==='late'?'Movimientos vencidos':'Cronograma de instalaciones';closeMP();$('#dpop').hidden=true}
+  setTimeout(fitDash,0);$('#h1').textContent=v==='dash'?'Dashboard de instalaciones':v==='seg'?'Seguimiento a ejecutivos':v==='perm'?'Permisos por cronograma':v==='acc'?'Accesos de usuarios':v==='late'?'Movimientos vencidos':v==='all'?'Todos los movimientos':'Cronograma de instalaciones';closeMP();$('#dpop').hidden=true}
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 /* ---------- Permisos por cronograma ---------- */
 const URG=3;
@@ -1955,7 +1972,7 @@ $('#vDash').addEventListener('click',e=>{const dc=e.target.closest('[data-dcr]')
   const it=e.target.closest('.li[data-id]');if(it)openPanel(it.dataset.id)});
 $('#hpills').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){fSt=g.dataset.go;setView('cal');renderAll()}});
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.view==='seg'&&!isAdm())segSel=S.me;setView(b.dataset.view);renderAll()}));
-function renderAll(){renderTeams();renderTop();renderCal();renderAlerts();renderDash();renderSeg();renderPerm();renderAcc();renderLate()}
+function renderAll(){renderTeams();renderTop();renderCal();renderAlerts();renderDash();renderSeg();renderPerm();renderAcc();renderLate();renderAllMov()}
 /* ---------- Vista de vencidos ---------- */
 const LF={q:'',tipo:'',perm:'',edad:'',crono:'',sort:'dias'};
 const daysLate=i=>-diff(ymd(today()),finOf(i));
@@ -1998,6 +2015,49 @@ $('#vLate').addEventListener('click',e=>{const f=e.target.closest('[data-lf]');i
   const r=e.target.closest('tr[data-id]');if(r)openPanel(r.dataset.id)});
 $('#vLate').addEventListener('input',e=>{if(e.target.id==='lQ'){LF.q=e.target.value;const p=e.target.selectionStart;renderLate();const n=$('#lQ');n.focus();n.setSelectionRange(p,p)}});
 $('#vLate').addEventListener('change',e=>{if(e.target.id==='lEdad'){LF.edad=e.target.value;renderLate()}if(e.target.id==='lCr'){LF.crono=e.target.value;renderLate()}});
+/* ---------- Vista: todos los movimientos ---------- */
+const LA={q:'',tipo:'',fase:'',est:'',crono:'',sort:'fecha'};
+const FASE=[['Sin iniciar','#8A94A8'],['Solicitado','#3F60A8'],['Permiso enviado','#D99100'],['Finalizado','#00A651']];
+const faseI=i=>st(i)==='ok'?3:i.permiso?2:i.sol?1:0;
+function renderAllMov(){const v=$('#vAll');if(!v||v.hidden)return;
+  const base=S.inst.filter(i=>mine(i)&&fOk(i)&&(!fEj||kaeOf(i)===(fEj==='__sin'?'Sin asignar':fEj)));
+  const q=nrm(LA.q);
+  const okT=i=>!LA.tipo||tipoK(i)===LA.tipo,okE=i=>!LA.est||(LA.est==='late'?isLate(i):!isLate(i)),
+    okR=i=>(LA.fase===''||faseI(i)===+LA.fase)&&(!LA.crono||i.crono===LA.crono)&&(!q||nrm([i.folio,i.plaza,i.cadena,i.ciudad,i.region,kaeOf(i)].join(' ')).includes(q));
+  const L=base.filter(i=>okT(i)&&okE(i)&&okR(i)),noT=base.filter(i=>okE(i)&&okR(i)),noE=base.filter(i=>okT(i)&&okR(i));
+  const SO={fecha:(a,b)=>(a.realiza||'').localeCompare(b.realiza||''),kae:(a,b)=>kaeOf(a).localeCompare(kaeOf(b),'es')||(a.realiza||'').localeCompare(b.realiza||''),pdv:(a,b)=>a.plaza.localeCompare(b.plaza,'es'),fase:(a,b)=>faseI(a)-faseI(b)};
+  L.sort(SO[LA.sort]||SO.fecha);
+  const ws=a=>a.reduce((n,i)=>n+wgt(i),0),cronos=uniq(base.map(i=>i.crono)).sort((a,b)=>cronoKey(b).localeCompare(cronoKey(a)));
+  const tile=(key,val,n,t,col,icn)=>`<button type="button" class="lt${LA[key]===val?' on':''}" data-la="${key}" data-lv="${val}" style="--c:${col}"><span class="d">${ic(icn,18)}</span><b>${n}</b><span>${t}</span></button>`;
+  const chip=(key,val,t)=>`<button type="button" class="lchip${LA[key]===val?' on':''}" data-la="${key}" data-lv="${val}">${t}</button>`;
+  const ini=n=>String(n).split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  const th=(k,t)=>`<th${k?` data-las="${k}" class="srt${LA.sort===k?' on':''}"`:''}>${t}${k&&LA.sort===k?' ▾':''}</th>`;
+  const any=LA.q||LA.tipo||LA.fase!==''||LA.est||LA.crono;
+  v.innerHTML=`<div class="ltiles">${tile('tipo','',ws(noT),'Movimientos','#1E2A5A','list')}${['ins','ret','cam'].map(k=>tile('tipo',k,ws(noT.filter(i=>tipoK(i)===k)),TK[k][0],TK[k][1],k==='ret'?'truck':k==='cam'?'refresh':'calendar')).join('')}${tile('est','late',ws(noE.filter(isLate)),'Vencidos','#E8505B','late')}</div>
+  <div class="lcard"><div class="lbar">
+    <label class="lsearch">${ic('search',16)}<input type="search" id="aQ" placeholder="Buscar folio, punto de venta, cadena, ciudad o KAE…" value="${esc(LA.q)}"></label>
+    <div class="lgrp"><span>Tipo</span>${chip('tipo','','Todos')}${chip('tipo','ins','Instalación')}${chip('tipo','ret','Retiro')}${chip('tipo','cam','Cambio')}</div>
+    <label class="lsel"><span>Avance</span><select id="aFase"><option value="">Todos</option>${FASE.map(([t],k)=>`<option value="${k}"${LA.fase===String(k)?' selected':''}>${t}</option>`).join('')}</select></label>
+    <label class="lsel"><span>Estado</span><select id="aEst"><option value="">Todos</option><option value="late"${LA.est==='late'?' selected':''}>Vencidos</option><option value="ok"${LA.est==='ok'?' selected':''}>A tiempo</option></select></label>
+    <label class="lsel"><span>Cronograma</span><select id="aCr"><option value="">Todos</option>${cronos.map(f=>`<option value="${esc(f)}"${LA.crono===f?' selected':''}>${esc(cronoLbl(f))}</option>`).join('')}</select></label>
+    ${any?'<button type="button" class="sbtn" id="aClr">Limpiar filtros</button>':''}
+  </div>
+  <div class="lmeta"><b>${ws(L)}</b> de ${ws(base)} movimientos · ${L.length} ${L.length===1?'folio':'folios'}${fEj?` · ${esc(fEj==='__sin'?'Sin asignar':fEj)}`:''} · da clic en uno para abrirlo</div>
+  <div class="ltbl"><table><thead><tr>${th('pdv','Punto de venta')}<th>Tipo</th>${th('fecha','Fecha programada')}${th('fase','Avance')}${th('kae','KAE')}<th>Cronograma</th></tr></thead><tbody>
+  ${L.map(i=>{const k=tipoK(i),f=faseI(i),lt=isLate(i),d=lt?daysLate(i):0;
+    return `<tr data-id="${esc(i.folio)}"><td><b>${esc(i.plaza)}</b><small>Folio ${esc(i.folio)} · ${esc(i.cadena)} · ${esc(i.ciudad||'—')}</small></td>
+    <td><span class="ltp" style="--c:${TK[k][1]}">${k==='ret'?'Retiro':k==='cam'?'Cambio':'Instalación'}</span></td>
+    <td>${esc(fmtR(i))}${lt?`<small class="ld">vencido hace ${d} ${d===1?'día':'días'}</small>`:''}</td>
+    <td><span class="lps" style="--c:${FASE[f][1]}">${FASE[f][0]}</span></td>
+    <td><div class="lk"><span class="av">${esc(ini(kaeOf(i)))}</span>${esc(kaeOf(i))}</div></td>
+    <td><small>${esc(cronoLbl(i.crono))}</small></td></tr>`}).join('')||`<tr><td colspan="6"><div class="lempty">${base.length?'Ningún movimiento coincide con los filtros.':'Aún no hay movimientos cargados.'}</div></td></tr>`}
+  </tbody></table></div></div>`}
+$('#vAll').addEventListener('click',e=>{const f=e.target.closest('[data-la]');if(f){const k=f.dataset.la,val=f.dataset.lv;LA[k]=LA[k]===val&&val?'':val;return renderAllMov()}
+  const s2=e.target.closest('[data-las]');if(s2){LA.sort=s2.dataset.las;return renderAllMov()}
+  if(e.target.id==='aClr'){Object.assign(LA,{q:'',tipo:'',fase:'',est:'',crono:''});return renderAllMov()}
+  const r=e.target.closest('tr[data-id]');if(r)openPanel(r.dataset.id)});
+$('#vAll').addEventListener('input',e=>{if(e.target.id==='aQ'){LA.q=e.target.value;const p=e.target.selectionStart;renderAllMov();const n=$('#aQ');n.focus();n.setSelectionRange(p,p)}});
+$('#vAll').addEventListener('change',e=>{const m={aFase:'fase',aEst:'est',aCr:'crono'}[e.target.id];if(m){LA[m]=e.target.value;renderAllMov()}});
 /* ---------- Accesos (solo administradores) ---------- */
 let ACC=null,accBusy=false,accQ='';
 const ROLN={admin:'Administrador',director:'Consulta (solo lectura)',coordinador:'Coordinador (solo lectura)',kam:'KAM',kae:'KAE'};
