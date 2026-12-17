@@ -1076,6 +1076,53 @@ body.dfitb .fsm select,body.dfitb .fclr{height:38px}
 .ps3.lock{cursor:not-allowed;background:#F7F8FC!important;border-color:#E3E7F0!important;box-shadow:none!important}
 .ps3.lock .bx{opacity:.5}.ps3.lock .pt3 b{color:#8A94A8}
 @media(max-width:700px){.fsm{flex:1 1 calc(50% - 8px)!important}.fclr{flex:1 1 calc(50% - 8px);height:40px}}
+
+/* ===== velocímetro + semáforo ===== */
+.pw{display:grid;grid-template-columns:minmax(150px,1fr) minmax(130px,.9fr) minmax(170px,1fr);gap:14px;align-items:center;flex:1;min-height:0}
+.pwg{position:relative;display:grid;justify-items:center}
+.pwg svg{width:100%;max-width:230px;height:auto;display:block}
+.pwg .gl{font:700 10px var(--fh);fill:#8A94A8}
+.pwv{display:grid;justify-items:center;margin-top:-4px;text-align:center}
+.pwv b{font:700 26px/1 var(--fn)}.pwv span{font:600 11.5px var(--fh);color:var(--mute)}
+.pwx{display:grid;gap:10px;align-content:center}
+.pwn{display:grid;padding:10px 12px;border-radius:14px;background:#FFF5F5;border:1px solid #F6D2D3}
+.pwn b{font:700 40px/1 var(--fn);color:#C62828}.pwn span{font:700 13px var(--fh);color:#7A1F1F}.pwn small{font-size:11.5px;color:var(--mute)}
+.pwp{display:grid;gap:4px}.pwp span{display:flex;align-items:center;gap:6px;font:600 12px var(--fh);color:var(--sub)}
+.pwp i{width:8px;height:8px;border-radius:50%;background:var(--c)}.pwp b{margin-left:auto;color:var(--head)}
+.sem{display:grid;gap:8px;padding:10px;border-radius:18px;background:#1E2A5A;box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
+.sl{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
+.sl i{width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--c) 22%,#1E2A5A);border:2px solid rgba(255,255,255,.08)}
+.sl.on i{background:var(--c);box-shadow:0 0 14px var(--c),0 0 4px var(--c) inset}
+.sl b{display:inline-block;font:700 20px/1 var(--fn);color:#fff;margin-right:6px}.sl span{font:700 12.5px var(--fh);color:#fff}
+.sl small{display:block;font-size:10.5px;color:#AFB9D6}
+.sl:not(.on) b,.sl:not(.on) span{color:#8C97B8}
+/* calendario */
+.calperm{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;margin-bottom:10px;padding:12px 16px;border-radius:18px;background:#fff;border:1px solid #D3DAE8;box-shadow:0 1px 2px rgba(20,30,80,.06),0 10px 24px -12px rgba(20,30,80,.28)}
+.cph{display:grid;gap:2px;align-content:center}.cph b{display:flex;align-items:center;gap:6px;font:700 15px var(--fh);color:var(--head)}.cph small{font-size:12px;color:var(--mute)}
+.pw-cal{grid-template-columns:190px 230px minmax(420px,1fr)}
+.pw-cal .pwg svg{max-width:170px}.pw-cal .pwv b{font-size:22px}
+.pw-cal .sem{grid-template-columns:repeat(3,minmax(0,1fr));padding:8px 10px}
+.pw-cal .pwn b{font-size:32px}
+/* dashboard en una sola pantalla */
+.dash.fit .pw-dash{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:8px 12px;align-content:center}
+.dash.fit .pw-dash .pwg{grid-row:1}.dash.fit .pw-dash .sem{grid-row:1/3;grid-column:2}.dash.fit .pw-dash .pwx{grid-column:1}
+.dash.fit .pw-dash .pwg svg{max-width:190px}
+.dash.fit .pw-dash .pwn{grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:6px 10px}.dash.fit .pw-dash .pwn b{font-size:28px;grid-row:span 2}
+.dash.fit .pw-dash .pwp{display:none}
+@media(max-height:760px){.dash.fit .pw-dash .pwg svg{max-width:150px}.dash.fit .pw-dash .pwv b{font-size:20px}.dash.fit .sl i{width:24px;height:24px}.dash.fit .sl b{font-size:16px}.dash.fit .sl small{display:none}}
+@media(max-width:1100px){.pw,.pw-cal{grid-template-columns:1fr 1fr}.pw .sem,.pw-cal .sem{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}.calperm{grid-template-columns:1fr}}
+@media(max-width:700px){.pw .sem{grid-template-columns:1fr}.pwn b{font-size:32px}}
+
+/* realizados */
+.kcr .nm em.g{font-style:normal;color:#0B7A3B;font-weight:700}
+.dleg .lr{display:block;font:700 11.5px var(--fh);font-style:normal;color:#0B7A3B;margin-top:1px}
+.dl3{font:700 9px var(--fh);fill:#0B7A3B}
+/* cada tarjeta se desliza por dentro si su contenido no cabe */
+.dash.fit .c-mix .dwrap,.dash.fit .c-fase .pw{overflow:auto;min-height:0}
+.dash.fit .c-mix .dleg{overflow:visible}
+.dash.fit .card ::-webkit-scrollbar{width:8px;height:8px}.dash.fit .card ::-webkit-scrollbar-thumb{background:#C9D1E3;border-radius:99px}
+.dash.fit .kch,.dash.fit .htw,.dash.fit .c-reg .hbs{scrollbar-width:thin;scrollbar-color:#C9D1E3 transparent}
+.dash.fit .c-his>.htw,.dash.fit .c-his .htw{flex:1 1 0!important;min-height:0!important;overflow:auto!important;max-height:none!important}
 </style>
 </head>
 <body>
@@ -1128,6 +1175,7 @@ body.dfitb .fsm select,body.dfitb .fclr{height:38px}
   <section class="acc" id="vAcc" hidden aria-label="Accesos de usuarios"></section>
   <section class="seg" id="vSeg" hidden aria-label="Seguimiento a ejecutivos"></section>
   <section class="cal" id="vCal" hidden aria-label="Calendario de instalaciones">
+    <div class="calperm" id="calPerm"></div>
     <div class="scroll"><div class="grid" id="grid"></div></div>
     <div class="agenda" id="agenda"></div>
     <div class="legend"><span style="--c:var(--c-pend)"><i></i>Instalación</span><span style="--c:var(--c-pret)"><i></i>Retiro</span><span style="--c:var(--c-pcam)"><i></i>Cambio</span><span id="finfo" style="margin-left:auto"></span></div>
@@ -1457,6 +1505,7 @@ function dayMap(){const vis=S.inst.filter(pass),m={};
   Object.values(m).forEach(a=>a.sort((x,y)=>RK[st(x)]-RK[st(y)]||x.plaza.localeCompare(y.plaza)));return m}
 function renderCal(){
   const t=ymd(today()),M=dayMap(),one=ref===refEnd;
+  {const cp=$('#calPerm');if(cp)cp.innerHTML=`<div class="cph">${ic('key',16)}<b>Permisos del periodo</b><small>${esc(one?mName(ref):mName(ref,{month:'short'})+' – '+mName(refEnd,{month:'short',year:'numeric'}))}</small></div>`+permWidget(S.inst.filter(i=>mine(i)&&fOk(i)&&inPer(i)&&(!fEj||kaeOf(i)===(fEj==='__sin'?'Sin asignar':fEj))),'pw-cal')}
   $('#mes').innerHTML=(one?mName(ref):`${mName(ref,{month:'short'})} – ${mName(refEnd,{month:'short',year:'numeric'})}`)+ic('chevD',16);
   let html='',m=ref,g=0;
   while(m<=refEnd&&g<24){const r=parse(m),mo=r.getMonth(),mE=mLast(m);
@@ -1930,14 +1979,14 @@ function renderDash(){
   const showCam=T.cam>0;
   const kmx=Math.max(1,...KR.map(([,q])=>q.t)),TKS=['ins','ret','cam'].filter(k=>k!=='cam'||showCam);
   const kae=KR.length?`<div class="kch">${KR.map(([p,q])=>`<div class="kcr${isAdm()&&fEj&&fEj!=='__sin'?' on':''}"${isAdm()?` data-ej="${esc(p==='Sin asignar'?'__sin':p)}" title="Ver solo a ${esc(p)}"`:''}>
-      <span class="nm"><span class="av">${esc(ini2(p))}</span><span><b>${esc(p)}</b>${q.late?`<small><em class="r">${q.late} vencido${q.late===1?'':'s'}</em></small>`:''}</span></span>
+      <span class="nm"><span class="av">${esc(ini2(p))}</span><span><b>${esc(p)}</b><small><em class="g">${q.ok} realizado${q.ok===1?'':'s'}</em>${q.late?` · <em class="r">${q.late} vencido${q.late===1?'':'s'}</em>`:''}</small></span></span>
       <span class="kbar"><span style="width:${q.t/kmx*100}%">${TKS.map(k=>q[k]?`<i style="flex:${q[k]};background:${TK[k][1]}" title="${TK[k][0]}: ${q[k]} (${q[k+'Ok']} hechas)">${q[k]/kmx>.06?q[k]:''}</i>`:'').join('')}</span></span>
       <b class="kt2">${q.t}</b></div>`).join('')}</div>
     <div class="eleg">${TKS.map(k=>`<span><i style="background:${TK[k][1]}"></i>${TK[k][0]}</span>`).join('')}</div>`:'<p class="em">Sin datos</p>';
   /* instalaciones vs retiros */
   let off=0;const R2=46,CIR=2*Math.PI*R2,KS=['ins','ret','cam'].filter(k=>T[k]);
-  const donut=`<svg viewBox="0 0 120 120" class="donut" role="img" aria-label="Instalaciones y retiros">${T.t?KS.map(k=>{const l=T[k]/T.t*CIR,o=off;off+=l;const gap=KS.length>1?1.6:0;return `<circle cx="60" cy="60" r="${R2}" fill="none" stroke="${TK[k][1]}" stroke-width="18" stroke-dasharray="${Math.max(0,l-gap)} ${CIR-l+gap}" stroke-dashoffset="${-o}" transform="rotate(-90 60 60)"><title>${TK[k][0]}: ${T[k]}</title></circle>`}).join(''):`<circle cx="60" cy="60" r="${R2}" fill="none" stroke="#E2E8F0" stroke-width="16"/>`}<text x="60" y="58" text-anchor="middle" class="dn">${T.t}</text><text x="60" y="74" text-anchor="middle" class="dl2">movimientos</text></svg>`;
-  const leg=`<div class="dleg mix">${['ins','ret','cam'].filter(k=>k!=='cam'||T.cam).map(k=>`<button type="button" data-go="${k==='ret'?'pret':'pend'}" style="--c:${TK[k][1]}" title="Ver pendientes en el calendario"><i></i><span class="ln">${TK[k][0]}<span class="lb"><span style="width:${pct(T[k+'Ok'],T[k])}%"></span></span></span><b>${T[k]}</b><small>${pct(T[k],T.t)}%</small></button>`).join('')}</div>`;
+  const donut=`<svg viewBox="0 0 120 120" class="donut" role="img" aria-label="Instalaciones y retiros">${T.t?KS.map(k=>{const l=T[k]/T.t*CIR,o=off;off+=l;const gap=KS.length>1?1.6:0;return `<circle cx="60" cy="60" r="${R2}" fill="none" stroke="${TK[k][1]}" stroke-width="18" stroke-dasharray="${Math.max(0,l-gap)} ${CIR-l+gap}" stroke-dashoffset="${-o}" transform="rotate(-90 60 60)"><title>${TK[k][0]}: ${T[k]}</title></circle>`}).join(''):`<circle cx="60" cy="60" r="${R2}" fill="none" stroke="#E2E8F0" stroke-width="16"/>`}<text x="60" y="54" text-anchor="middle" class="dn">${T.t}</text><text x="60" y="68" text-anchor="middle" class="dl2">movimientos</text><text x="60" y="82" text-anchor="middle" class="dl3">${T.ok} realizados</text></svg>`;
+  const leg=`<div class="dleg mix">${['ins','ret','cam'].filter(k=>k!=='cam'||T.cam).map(k=>`<button type="button" data-go="${k==='ret'?'pret':'pend'}" style="--c:${TK[k][1]}" title="Ver pendientes en el calendario"><i></i><span class="ln">${TK[k][0]}<em class="lr">${T[k+'Ok']} realizado${T[k+'Ok']===1?'':'s'}</em><span class="lb"><span style="width:${pct(T[k+'Ok'],T[k])}%"></span></span></span><b>${T[k]}</b><small>${pct(T[k],T.t)}%</small></button>`).join('')}</div>`;
   /* histórico por cronograma */
   const his=cronos.length?`<div class="htw"><table class="ht2"><thead><tr><th>Cronograma</th><th>Movs.</th><th>Instalaciones</th><th>Retiros</th>${base.some(i=>tipoK(i)==='cam')?'<th>Cambios</th>':''}</tr></thead><tbody>${cronos.map(f=>{const a=base.filter(i=>i.crono===f),q=Q(a),c=base.some(i=>tipoK(i)==='cam');
     return `<tr data-dcr="${esc(f)}" class="${cur===f?'on':''}"><td><b>${esc(cronoLbl(f))}</b><small>${esc(dRange(a))}</small></td><td><b>${q.t}</b></td><td>${q.insOk}<em>/${q.ins}</em></td><td>${q.retOk}<em>/${q.ret}</em></td>${c?`<td>${q.camOk}<em>/${q.cam}</em></td>`:''}</tr>`}).join('')}</tbody></table></div>`:'<p class="em">Aún no hay cronogramas cargados.</p>';
@@ -1956,13 +2005,13 @@ function renderDash(){
    <div class="dsel"><div class="dcrs"><span class="dlbl">Cronograma</span>${chips}</div><div class="dks">${kpis}</div></div>
    <div class="card c-kae"><h3>${hi('user','#3F60A8')}Por ejecutivo (KAE)<small>${esc(quien)} · ${esc(cur?cronoLbl(cur):perLbl)}</small></h3>${kae}</div>
    <div class="card c-mix"><h3>${hi('chart','#7B61C4')}Instalaciones y retiros<small>${T.late?`<button type="button" class="atr on" data-al><b>${T.late}</b> vencidos</button>`:'clic para ver en calendario'}</small></h3><div class="dwrap">${donut}${leg}</div></div>
-   <div class="card c-fase"><h3>${hi('check','#00A651')}Avance del seguimiento<small>cada movimiento cuenta en su fase más reciente · ${esc(cur?cronoLbl(cur):perLbl)}</small></h3>${fase}</div>
+   <div class="card c-fase"><h3>${hi('check','#00A651')}Avance del seguimiento<small>${esc(cur?cronoLbl(cur):perLbl)}</small></h3>${permWidget(L,'pw-dash')}</div>
    <div class="card c-his"><h3>${hi('list','#009B45')}Histórico por cronograma<small>clic en uno para verlo</small></h3>${his}</div>
    <div class="card c-reg"><h3>${hi('pin','#E30613')}Por región</h3><div class="hbs">${reg}</div><div class="eleg">${['ins','ret','cam'].filter(k=>k!=='cam'||T.cam).map(k=>`<span><i style="background:${TK[k][1]}"></i>${TK[k][0]}</span>`).join('')}</div></div>`;
   fitDash();
 }
-function fitDash(){const d=$('#vDash'),top=$('.top');const on=!d.hidden&&innerWidth>1100&&innerHeight>=620;d.classList.toggle('fit',on);top.classList.toggle('dfit',on);document.body.classList.toggle('dfitb',on);if(d.hidden)return;
-  d.style.height='';d.style.setProperty('--dh',on?Math.max(380,innerHeight-d.getBoundingClientRect().top-14)+'px':'auto');requestAnimationFrame(()=>{if(on){const over=document.documentElement.scrollHeight-innerHeight;if(over>0)d.style.setProperty('--dh',(parseFloat(getComputedStyle(d).height)-over)+'px')}});
+function fitDash(){const d=$('#vDash'),top=$('.top');const on=!d.hidden&&innerWidth>1100&&innerHeight>=560;d.classList.toggle('fit',on);top.classList.toggle('dfit',on);document.body.classList.toggle('dfitb',on);if(d.hidden)return;
+  d.style.height='';d.style.setProperty('--dh',on?Math.max(340,innerHeight-d.getBoundingClientRect().top-14)+'px':'auto');requestAnimationFrame(()=>{if(on){const over=document.documentElement.scrollHeight-innerHeight;if(over>0)d.style.setProperty('--dh',(parseFloat(getComputedStyle(d).height)-over)+'px')}});
   d.querySelectorAll('.hbs').forEach(h=>{h.querySelectorAll('.more2').forEach(x=>x.remove());const rows=[...h.querySelectorAll('.hb')];rows.forEach(r=>r.hidden=false);h.classList.toggle('tight',rows.length>4)});
   d.querySelectorAll('.hbs').forEach(h=>{const extra=h.scrollHeight-h.clientHeight;if(extra>1&&d.style.height)d.style.height=(parseFloat(d.style.height)+extra+6)+'px'})}
 addEventListener('resize',fitDash);
@@ -2015,6 +2064,29 @@ $('#vLate').addEventListener('click',e=>{const f=e.target.closest('[data-lf]');i
   const r=e.target.closest('tr[data-id]');if(r)openPanel(r.dataset.id)});
 $('#vLate').addEventListener('input',e=>{if(e.target.id==='lQ'){LF.q=e.target.value;const p=e.target.selectionStart;renderLate();const n=$('#lQ');n.focus();n.setSelectionRange(p,p)}});
 $('#vLate').addEventListener('change',e=>{if(e.target.id==='lEdad'){LF.edad=e.target.value;renderLate()}if(e.target.id==='lCr'){LF.crono=e.target.value;renderLate()}});
+/* ---------- Velocímetro + semáforo de permisos ---------- */
+function permWidget(list,cls){const W=a=>a.reduce((n,i)=>n+wgt(i),0),open=list.filter(i=>!['ok','no'].includes(st(i)));
+  const tot=W(list),sol=W(list.filter(i=>i.sol||i.permiso||st(i)==='ok')),pend=open.filter(i=>!i.sol&&!i.permiso),nP=W(pend);
+  const dl=i=>diff(ymd(today()),i.realiza||ymd(today()));
+  const red=W(pend.filter(i=>dl(i)<=URG)),amb=W(pend.filter(i=>dl(i)>URG&&dl(i)<=7)),grn=W(pend.filter(i=>dl(i)>7));
+  const p=tot?sol/tot:0,P=Math.round(p*100),col=p<.5?'#E5484D':p<.8?'#F5A800':'#00A651';
+  const pt=(a,r)=>[100+r*Math.cos(Math.PI*(1-a)),100-r*Math.sin(Math.PI*(1-a))];
+  const arc=(a0,a1,c)=>{const[x0,y0]=pt(a0,80),[x1,y1]=pt(a1,80);return `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A80 80 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="${c}" stroke-width="16" fill="none" stroke-linecap="butt"/>`};
+  const [nx,ny]=pt(Math.min(.995,Math.max(.005,p)),64);
+  const ph=[['Solicitado',W(list.filter(i=>faseI(i)===1)),'#3F60A8'],['Permiso enviado',W(list.filter(i=>faseI(i)===2)),'#D99100'],['Finalizado',W(list.filter(i=>faseI(i)===3)),'#00A651']];
+  const light=(c,n,t,sub)=>`<div class="sl${n?' on':''}" style="--c:${c}"><i></i><div><b>${n}</b><span>${t}</span><small>${sub}</small></div></div>`;
+  return `<div class="pw ${cls||''}">
+    <div class="pwg"><svg viewBox="0 0 200 118" role="img" aria-label="${P}% de los movimientos ya tienen el permiso solicitado">
+      ${arc(0,.5,'#F7C6C7')}${arc(.5,.8,'#FCE3A6')}${arc(.8,1,'#BFE8CF')}
+      ${p>0?arc(0,Math.min(p,.999),col):''}
+      <line x1="100" y1="100" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#1E2A5A" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="8" fill="#1E2A5A"/>
+      <text x="20" y="116" class="gl">0%</text><text x="180" y="116" class="gl" text-anchor="end">100%</text></svg>
+      <div class="pwv"><b style="color:${col}">${P}%</b><span>con permiso solicitado</span></div></div>
+    <div class="pwx"><div class="pwn"><b>${nP}</b><span>por solicitar permiso</span><small>de ${tot} movimientos</small></div>
+      <div class="pwp">${ph.map(([t,n,c])=>`<span style="--c:${c}"><i></i>${t} <b>${n}</b></span>`).join('')}</div></div>
+    <div class="sem" title="Movimientos que aún no tienen el permiso solicitado, según qué tan cerca está su fecha">
+      ${light('#E5484D',red,'Urgente','vencidos o en ≤'+URG+' días')}${light('#F5A800',amb,'Próximos','en 4 a 7 días')}${light('#00A651',grn,'Con tiempo','en más de 7 días')}</div>
+  </div>`}
 /* ---------- Vista: todos los movimientos ---------- */
 const LA={q:'',tipo:'',fase:'',est:'',crono:'',sort:'fecha'};
 const FASE=[['Sin iniciar','#8A94A8'],['Solicitado','#3F60A8'],['Permiso enviado','#D99100'],['Finalizado','#00A651']];
