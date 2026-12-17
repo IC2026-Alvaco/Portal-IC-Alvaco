@@ -1608,6 +1608,23 @@ const visorFrame   = document.getElementById('visorFrame');
 const visorLoader  = document.getElementById('visorLoader');
 const visorTitle   = document.getElementById('visorTitle');
 
+/* Red de seguridad del visor: en algunas pantallas/tablets el iframe NO dispara
+   el evento 'load' (o tarda muchísimo) y el spinner se quedaría cargando para
+   siempre. Con esto el dashboard se revela igual pasados unos segundos. */
+let visorLoaderTimer = null;
+function revelarVisor(){
+  clearTimeout(visorLoaderTimer);
+  visorLoader.style.display = 'none';
+  visorFrame.classList.add('visible');
+}
+function armarCargaVisor(){
+  clearTimeout(visorLoaderTimer);
+  visorLoader.style.display = 'flex';
+  visorFrame.classList.remove('visible');
+  visorFrame.onload = revelarVisor;
+  visorLoaderTimer = setTimeout(revelarVisor, 4500);  /* respaldo si no llega 'load' */
+}
+
 /* ---------- Zoom del visor (lupa +/−) ---------- */
 let zoomVisor = 1;
 function aplicarZoom(){
@@ -1655,12 +1672,7 @@ function abrirVisor(d){
   document.getElementById('visorLoaderTitulo').textContent = (esApp || esWeb) ? 'Cargando herramienta…' : 'Cargando dashboard…';
   zoomVisor = 1;
   aplicarZoom();
-  visorLoader.style.display = 'flex';
-  visorFrame.classList.remove('visible');
-  visorFrame.onload = () => {
-    visorLoader.style.display = 'none';
-    visorFrame.classList.add('visible');
-  };
+  armarCargaVisor();
   /* Construir URL: los parámetros de paneles solo aplican a Power BI */
   let urlVisor = d.embed;
   if (!esApp && !esWeb) {
@@ -1683,6 +1695,7 @@ function abrirVisor(d){
   document.body.style.overflow = 'hidden';
 }
 function cerrarVisor(){
+  clearTimeout(visorLoaderTimer);
   visorOverlay.classList.remove('visible');
   visorFrame.src = 'about:blank';
   document.body.style.overflow = '';
@@ -1691,8 +1704,7 @@ function cerrarVisor(){
 document.getElementById('visorBack').addEventListener('click', cerrarVisor);
 document.getElementById('visorRefresh').addEventListener('click', () => {
   if (!visorFrame.src || visorFrame.src === 'about:blank') return;
-  visorLoader.style.display = 'flex';
-  visorFrame.classList.remove('visible');
+  armarCargaVisor();
   visorFrame.src = visorFrame.src;
 });
 document.addEventListener('keydown', e => {
