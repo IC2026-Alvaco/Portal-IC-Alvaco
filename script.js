@@ -165,7 +165,7 @@ const DASHBOARDS = [
     /* ══════════ PARA TODOS · Power BI · EN PRUEBA ══════════
        Visible para todo Comercialización. Quita "prueba: true"
        cuando el reporte quede validado.                      */
-    nombre: "Promedio Master Final",
+    nombre: "Master",
     descripcion: "Promedio de ingresos por equipo — modelo Master_Final. Versión en prueba: las cifras pueden ajustarse.",
     categoria: "Ingresos",
     color: "blue",
