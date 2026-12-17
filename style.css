@@ -82,6 +82,162 @@ body.portal-cerrado .ps-scrim,
 body.portal-cerrado .ps-vig,
 body.portal-cerrado .ps-tint{filter:blur(6px);pointer-events:none}
 
+/* Con un dashboard abierto, el visor tapa todo: apagamos el fondo animado PS5
+   y el menú para que los equipos lentos dediquen sus recursos a Power BI
+   (el fondo con imágenes, desenfoque y mezcla de color es lo más pesado). */
+body.visor-abierto .ps-bg,
+body.visor-abierto .ps-scrim,
+body.visor-abierto .ps-vig,
+body.visor-abierto .ps-tint,
+body.visor-abierto .snow,
+body.visor-abierto .app,
+body.visor-abierto .topbar{display:none !important}
+
+/* ============================================================
+   NIEVE NAVIDEÑA
+   Copos ligeros que caen por delante del fondo. Se apagan solos
+   cuando hay un dashboard abierto y en equipos lentos (abajo).
+   ============================================================ */
+.snow{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.snow .flake{position:absolute;top:-6vh;line-height:1;color:#fff;
+  text-shadow:0 1px 5px rgba(0,0,0,.28);
+  animation:snowfall linear infinite;will-change:transform,opacity}
+@keyframes snowfall{
+  0%  {transform:translateY(-6vh) translateX(0)      rotate(0deg);   opacity:0}
+  10% {opacity:.9}
+  90% {opacity:.9}
+  100%{transform:translateY(106vh) translateX(var(--drift,20px)) rotate(360deg); opacity:0}
+}
+
+/* ---- Guirnalda de luces de colores (arriba) ---- */
+.xmas-lights{position:fixed;top:0;left:0;right:0;height:20px;z-index:7;pointer-events:none;
+  display:flex;justify-content:space-between;align-items:flex-start;padding:0 12px;
+  border-top:2px solid rgba(255,255,255,.14)}
+.xmas-lights .bulb{width:9px;height:9px;margin-top:7px;border-radius:50%;
+  box-shadow:0 0 8px 1px currentColor, 0 2px 3px rgba(0,0,0,.4);
+  animation:bulbTwinkle 1.5s ease-in-out infinite alternate}
+@keyframes bulbTwinkle{from{opacity:.35;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+
+/* ============================================================
+   TRINEO DE OTTO CON RENOS
+   Cruza por arriba, galopa, deja estela de luz con brillos,
+   dice "¡Feliz Navidad!" y suelta regalos (los suelta el JS).
+   ============================================================ */
+.xmas-sleigh{position:fixed;top:7%;left:0;z-index:8;pointer-events:none;width:270px;
+  animation:sleighFly 20s linear infinite}
+/* Vuela en un camino ONDULADO (sube y baja como si surcara el cielo) */
+@keyframes sleighFly{
+  0%  {transform:translate(-26vw, 0)}
+  20% {transform:translate(6vw,  -26px)}
+  40% {transform:translate(38vw,  10px)}
+  60% {transform:translate(70vw, -22px)}
+  80% {transform:translate(102vw,  8px)}
+  100%{transform:translate(132vw, 0)}
+}
+/* Video real del trineo (renos galopando) + imagen fija de respaldo.
+   Se refleja (scaleX) para que mire a la derecha y avance de izq. a der. */
+.sleigh-media{position:relative;z-index:2;display:block;width:270px;height:auto;
+  transform:scaleX(-1);filter:drop-shadow(0 12px 18px rgba(0,0,0,.5))}
+.sleigh-static{display:none}                 /* por defecto manda el video */
+/* leve rebote extra al surcar el cielo (encima del movimiento del propio video) */
+.sleigh-video{animation:sleighBob 2.2s ease-in-out infinite}
+@keyframes sleighBob{0%,100%{transform:scaleX(-1) translateY(0)}50%{transform:scaleX(-1) translateY(-8px)}}
+
+/* Estela de luz con brillos, detrás del trineo (lado izquierdo) */
+.sleigh-trail{position:absolute;top:50%;right:150px;width:54vw;height:16px;z-index:1;
+  transform:translateY(-50%);border-radius:999px;filter:blur(1px);
+  background:linear-gradient(270deg,
+    rgba(255,236,150,.9), rgba(140,205,255,.45) 35%, rgba(180,150,255,.2) 65%, transparent 90%)}
+.sleigh-trail::after{content:"";position:absolute;inset:-4px 0;
+  background:
+    radial-gradient(2.5px 2.5px at 15% 40%, #fff, transparent 60%),
+    radial-gradient(2px 2px   at 32% 70%, #ffe9a8, transparent 60%),
+    radial-gradient(2.5px 2.5px at 50% 30%, #cfefff, transparent 60%),
+    radial-gradient(2px 2px   at 68% 60%, #fff, transparent 60%),
+    radial-gradient(2.5px 2.5px at 85% 45%, #ffd6f5, transparent 60%);
+  animation:trailSparkle .7s steps(2) infinite}
+@keyframes trailSparkle{0%{opacity:.45}50%{opacity:1}100%{opacity:.45}}
+
+/* Burbuja "¡Feliz Navidad!" (aparece mientras cruza la pantalla) */
+.sleigh-bubble{position:absolute;top:-16px;left:40px;z-index:3;
+  background:#fff;color:#c0392b;font-family:var(--font-display);font-weight:400;
+  font-size:14px;padding:5px 12px;border-radius:14px;white-space:nowrap;
+  box-shadow:0 6px 14px rgba(0,0,0,.35);transform-origin:left bottom;
+  animation:bubblePop 22s ease-in-out infinite}
+.sleigh-bubble::after{content:"";position:absolute;bottom:-6px;left:20px;
+  border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+@keyframes bubblePop{
+  0%,13%  {opacity:0;transform:scale(.5)}
+  18%,68% {opacity:1;transform:scale(1)}
+  76%,100%{opacity:0;transform:scale(.5)}
+}
+
+/* Regalos que caen y se desvanecen (creados por el JS) */
+.gift-layer{position:fixed;inset:0;z-index:7;pointer-events:none;overflow:hidden}
+.gift{position:fixed;font-size:22px;will-change:transform,opacity;
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));animation:giftFall 2.8s ease-in forwards}
+@keyframes giftFall{
+  0%  {opacity:0;transform:translateY(0) rotate(0deg) scale(.9)}
+  14% {opacity:1}
+  65% {opacity:.95}
+  100%{opacity:0;transform:translateY(44vh) rotate(300deg) scale(.7)}
+}
+/* Polvo de nieve de las patas de los renos */
+.puff{position:fixed;z-index:7;pointer-events:none;color:#fff;line-height:1;
+  text-shadow:0 0 5px rgba(200,230,255,.95);animation:puffUp .78s ease-out forwards}
+@keyframes puffUp{
+  0%  {opacity:.95;transform:translateY(0) translateX(0) scale(.5)}
+  100%{opacity:0;transform:translateY(-20px) translateX(-10px) scale(1.4)}
+}
+
+/* ============================================================
+   OTTO + ÁRBOL (coloca la estrella) · esquina inferior derecha
+   ============================================================ */
+.xmas-tree-otto{position:fixed;right:8px;bottom:2px;z-index:2;pointer-events:none}
+.xmas-tree-otto img{display:block;width:150px;height:auto;
+  filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
+/* estrella que baja y se "coloca" en la punta del árbol (arriba a la derecha) */
+.tree-star-drop{position:absolute;top:0;right:34px;z-index:3;font-size:24px;color:#ffd84a;
+  text-shadow:0 0 6px #ffe9a8;animation:starPlace 5s ease-in-out infinite}
+@keyframes starPlace{
+  0%  {opacity:0;transform:translateY(-46px) scale(.4) rotate(-40deg)}
+  16% {opacity:1}
+  32% {opacity:1;transform:translateY(0) scale(1) rotate(0deg)}
+  42% {transform:translateY(0) scale(1.3) rotate(0deg)}
+  58%,100%{opacity:0;transform:translateY(0) scale(1) rotate(0deg)}
+}
+/* destello al colocarse */
+.tree-glow{position:absolute;top:-6px;right:24px;z-index:2;width:46px;height:46px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,232,150,.95),transparent 68%);
+  opacity:0;animation:treeGlow 5s ease-in-out infinite}
+@keyframes treeGlow{0%,32%{opacity:0}42%{opacity:1}60%,100%{opacity:0}}
+
+/* ---- Otto + muñeco de nieve · esquina inferior izquierda ---- */
+.xmas-snow-otto{position:fixed;left:8px;bottom:2px;z-index:2;pointer-events:none}
+.xmas-snow-otto img{display:block;width:124px;height:auto;
+  filter:drop-shadow(0 10px 16px rgba(0,0,0,.45));animation:ottoBob 3.2s ease-in-out infinite}
+@keyframes ottoBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-1deg)}}
+
+/* ---- Ottos festivos flotando en el login ---- */
+.login-otto{position:fixed;z-index:205;width:120px;height:auto;pointer-events:none;
+  display:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5));animation:ottoFloat 4s ease-in-out infinite}
+body.portal-cerrado .login-otto{display:block}
+.login-otto-1{left:22px;bottom:20px;width:140px;animation-delay:0s}
+.login-otto-2{left:30px;top:24px;width:112px;animation-delay:.8s}
+.login-otto-3{right:26px;bottom:18px;width:128px;animation-delay:1.5s}
+@keyframes ottoFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-12px) rotate(1.5deg)}}
+
+/* Otto en el estado "sin resultados" */
+.empty-otto{width:140px;height:auto;margin:0 auto 10px;display:block;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+
+/* Con un dashboard abierto, nada de decoración (equipo libre para Power BI) */
+body.visor-abierto .xmas-lights,
+body.visor-abierto .xmas-sleigh,
+body.visor-abierto .gift-layer,
+body.visor-abierto .xmas-tree-otto,
+body.visor-abierto .xmas-snow-otto{display:none !important}
+
 /* ============================================================
    BARRA SUPERIOR
    ============================================================ */
@@ -580,6 +736,12 @@ body.portal-cerrado .ps-tint{filter:blur(6px);pointer-events:none}
   .btn-fav{width:27px;height:27px}
   .btn-fav svg{width:14px;height:14px}
 
+  /* En celular los Ottos de esquina y del login estorbarían: se ocultan.
+     Las luces de arriba y el trineo (más chico) sí se quedan. */
+  .xmas-tree-otto,.xmas-snow-otto,.login-otto{display:none}
+  .xmas-sleigh,.sleigh-media{width:185px}
+  .sleigh-trail{right:120px;width:50vw}
+
   /* --- Barra del visor en celular: solo lo esencial, sin encimarse --- */
   .visor-overlay{padding:8px 8px 10px}
   .visor-topbar{gap:8px;padding:8px;border-radius:14px}
@@ -609,6 +771,15 @@ body.portal-cerrado .ps-tint{filter:blur(6px);pointer-events:none}
   .ic-banner,.chip,.reciente-chip,.entry-overlay{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
 
   .ps-tint{display:none}                     /* capa de mezcla costosa */
+  .snow{display:none !important}             /* sin nieve en equipos lentos */
+  /* Decoración navideña ligera: se queda, pero SIN brillos ni parpadeos
+     (lo que cuesta GPU). Quedan como luces/esferas fijas de colores. */
+  .xmas-lights .bulb{animation:none;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+  .sleigh-video,.gift-layer{display:none !important}  /* video y regalos: pesados */
+  .sleigh-static{display:block;animation:staticBob 3s ease-in-out infinite}  /* trineo fijo (ligero) */
+  .xmas-tree-otto .tree-star-drop,.xmas-tree-otto .tree-glow{display:none}   /* árbol fijo */
+  .xmas-snow-otto img,.login-otto{animation:none}     /* Ottos quietos, sin animar */
+  @keyframes staticBob{0%,100%{transform:scaleX(-1) translateY(0)}50%{transform:scaleX(-1) translateY(-6px)}}
   .ps-layer.enter{animation:none}            /* sin zoom de entrada del fondo */
   .portal-visual-banner{animation:none}      /* sin flotación */
   body.portal-cerrado .app,body.portal-cerrado .topbar,
@@ -621,6 +792,7 @@ body.portal-cerrado .ps-tint{filter:blur(6px);pointer-events:none}
   .side-item{background:rgba(9,7,20,.92)}
   .ic-login-card,.perfil-panel,.cmdk-box,.portal-form{background:rgba(14,12,32,.97)}
   .visor-topbar{background:rgba(12,10,28,.92)}
+  .visor-overlay{background:#08070f}   /* sin degradados grandes: más ligero */
   .ic-banner{background:rgba(16,14,34,.95)}
 
   /* transiciones de tarjetas más cortas */

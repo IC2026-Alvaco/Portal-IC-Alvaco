@@ -111,7 +111,7 @@ const DASHBOARDS = [
     categoria: "Ingresos",
     color: "blue",
     embed: "https://app.powerbi.com/reportEmbed?reportId=cd9e2484-22d8-44cc-9efc-04d6cc0aa303&autoAuth=true&ctid=923eb367-abae-4010-9989-b7cf33fb74a7",
-    imagen: "img/ingresos-diarios.webp",
+    imagen: "img/05_otto_dashboard_navidad.webp",
     url: "https://app.powerbi.com/links/sk9uzy9SnS?ctid=923eb367-abae-4010-9989-b7cf33fb74a7&pbi_source=linkShare"
   },
   
@@ -120,7 +120,7 @@ const DASHBOARDS = [
     descripcion: "Instalaciones de equipos.",
     categoria: "Instalaciones",
     color: "green",
-    imagen: "img/altec.webp",
+    imagen: "img/04_otto_maquinas_navidad.webp",
     embed: "https://app.powerbi.com/reportEmbed?reportId=348b2372-52a9-4844-a5b6-300d74b04d15&autoAuth=true&ctid=923eb367-abae-4010-9989-b7cf33fb74a7",
     url: "https://app.powerbi.com/links/CI94RENVAq?ctid=923eb367-abae-4010-9989-b7cf33fb74a7&pbi_source=linkShare"
   },
@@ -129,7 +129,7 @@ const DASHBOARDS = [
     descripcion: "Pipeline: Arquitectura → Dir. Comercial → Ejecutivo → IC.",
     categoria: "Operación",
     color: "amber",
-    imagen: "img/seguimiento-locales.webp",
+    imagen: "img/03_otto_esferas.webp",
     embed: "https://app.powerbi.com/reportEmbed?reportId=96e39bfc-73e5-4fe7-bc95-902ac7e9c95b&autoAuth=true&ctid=923eb367-abae-4010-9989-b7cf33fb74a7",
     url: "https://app.powerbi.com/links/_THlr15aY4?ctid=923eb367-abae-4010-9989-b7cf33fb74a7&pbi_source=linkShare"
   },
@@ -141,7 +141,7 @@ const DASHBOARDS = [
     color: "teal",
     tipo: "web",     /* ← herramienta HTML propia: se abre en el visor sin parámetros de Power BI */
     soloIC: true,    /* ← EXCLUSIVO EQUIPO IC: solo visible dentro del área IC (con sesión) */
-    imagen: "img/otto-laptop.png",
+    imagen: "img/02_otto_estrellas.webp",
     /* El archivo vive JUNTO al portal, en la misma carpeta */
     embed: "Herramientas_Renta_ALVACO.html",
     url: "Herramientas_Renta_ALVACO.html"
@@ -157,7 +157,7 @@ const DASHBOARDS = [
     color: "red",
     tipo: "web",
     soloIC: true,
-    imagen: "img/otto-mapa.png",
+    imagen: "img/06_otto_galletas_jengibre.webp",
     embed: "Reporte_Inventario.html",
     url: "Reporte_Inventario.html"
   },
@@ -170,7 +170,7 @@ const DASHBOARDS = [
     categoria: "Ingresos",
     color: "blue",
     prueba: true,    /* ← muestra la etiqueta "En prueba" en la tarjeta y en el visor */
-    imagen: "img/promedio-master-final.webp",
+    imagen: "img/01_otto_regalo.webp",
     embed: "https://app.powerbi.com/reportEmbed?reportId=59738434-77a1-4a1a-b770-4a5957251913&autoAuth=true&ctid=923eb367-abae-4010-9989-b7cf33fb74a7",
     url: "https://app.powerbi.com/groups/9329f718-3abb-4325-8cfc-f5564b8e6fd2/reports/59738434-77a1-4a1a-b770-4a5957251913/e371878e77fd044f7a49?language=es-MX&experience=power-bi"
   },
@@ -188,7 +188,7 @@ const DASHBOARDS = [
     tipo: "web",
     oculto: true,    /* ← sin tarjeta: solo desde el sidebar o por URL */
     pestana: true,   /* ← se abre en pestaña nueva, no dentro del visor */
-    imagen: "img/otto-alvaco.png",
+    imagen: "img/05_otto_dashboard_navidad.webp",
     embed: "Tablero_TC_Munelocos.html",
     url: "Tablero_TC_Munelocos.html"
   },
@@ -206,7 +206,7 @@ const DASHBOARDS = [
     color: "teal",
     tipo: "web",
     pestana: true,   /* ← se abre en pestaña nueva, a pantalla completa */
-    imagen: "img/cronograma-instalaciones.webp",
+    imagen: "img/01_otto_arbol.webp",
     embed: "Cronograma_Instalaciones_MUNELOCOS.html",
     url:   "Cronograma_Instalaciones_MUNELOCOS.html"
   },
@@ -217,7 +217,7 @@ const DASHBOARDS = [
     categoria: "Ingresos",
     color: "purple",
     soloIC: true,
-    imagen: "img/otto-maquinas.png",
+    imagen: "img/04_otto_maquinas_navidad.webp",
     embed: "https://app.powerbi.com/reportEmbed?reportId=fdec9637-aba1-4a84-a376-53b905a636f9&autoAuth=true&ctid=923eb367-abae-4010-9989-b7cf33fb74a7",
     url: "https://app.powerbi.com/groups/9329f718-3abb-4325-8cfc-f5564b8e6fd2/reports/fdec9637-aba1-4a84-a376-53b905a636f9/3d2c6234636490a08731?language=es-MX&experience=power-bi"
   },
@@ -233,7 +233,7 @@ const DASHBOARDS = [
     tipo: "app",     /* ← app web: el visor no agrega parámetros de Power BI */
     soloIC: true,    /* ← EXCLUSIVO EQUIPO IC: solo dentro del área IC */
     pestana: true,   /* ← se abre en pestaña nueva, a pantalla completa */
-    imagen: "img/otto-logo.png",
+    imagen: "img/03_otto_esferas.webp",
     embed: "https://ic2026-alvaco.github.io/Solicitud-de-Tickets-Comercializaci-n-/",
     url:   "https://ic2026-alvaco.github.io/Solicitud-de-Tickets-Comercializaci-n-/"
   },
@@ -252,7 +252,7 @@ const DASHBOARDS = [
     tipo: "web",
     soloIC: true,    /* ← EXCLUSIVO EQUIPO IC: solo dentro del área IC */
     pestana: true,   /* ← se abre en pestaña nueva, a pantalla completa */
-    imagen: "img/otto-mapa.png",
+    imagen: "img/06_otto_galletas_jengibre.webp",
     embed: "Tickets_Alsuper.html",
     url:   "Tickets_Alsuper.html"
   },
@@ -262,7 +262,7 @@ const DASHBOARDS = [
     categoria: "Ingresos",
     color: "red",
     soloIC: true,
-    imagen: "img/otto-maquinas.png",
+    imagen: "img/04_otto_maquinas_navidad.webp",
     embed: "https://app.powerbi.com/reportEmbed?reportId=c89958f5-bfbe-4950-a686-8974525da509&autoAuth=true&ctid=923eb367-abae-4010-9989-b7cf33fb74a7",
     url: "https://app.powerbi.com/links/GdfBrn1uXa?ctid=923eb367-abae-4010-9989-b7cf33fb74a7&pbi_source=linkShare"
   },
@@ -287,11 +287,11 @@ const DASHBOARDS = [
 /* ---------- Imágenes del carrusel del sidebar ---------- */
 const CARRUSEL_IMAGENES = [
   "img/otto-trofeo.png",
-  "img/otto-maquinas.png",
-  "img/otto-laptop.png",
-  "img/otto-alvaco.png",
-  "img/otto-mapa.png",
-  "img/otto-logo.png"
+  "img/04_otto_maquinas_navidad.webp",
+  "img/02_otto_estrellas.webp",
+  "img/05_otto_dashboard_navidad.webp",
+  "img/06_otto_galletas_jengibre.webp",
+  "img/03_otto_esferas.webp"
 ];
 const CARRUSEL_MS = 4000;
 
@@ -382,7 +382,7 @@ const PORTAL_HORAS_SESION = 12;
    sola (tipo "cover"), así que funciona mejor en vertical o
    cuadrada, mínimo 900 px de alto. Déjalo en "" para usar solo
    el degradado azul-teal de ALVACO.                           */
-const PORTAL_LOGIN_IMAGEN = "img/otto-laptop.png";
+const PORTAL_LOGIN_IMAGEN = "img/02_otto_estrellas.webp";
 
 /* ---------- 2) ÁREA IC: segundo candado ----------
    Solo estos correos ven las tarjetas con soloIC: true.       */
@@ -1437,7 +1437,7 @@ function psInit(){
 function setFondo(d){
   if (!_psFront) psInit();
   if (!_psFront || !_psBack) return;
-  const url = (d && d.imagen) ? d.imagen : 'img/encabezado-portal.webp';
+  const url = (d && d.imagen) ? d.imagen : 'img/04_otto_maquinas_navidad.webp';
   const img = _psBack.querySelector('.ps-ken');
   if (img.getAttribute('src') === url && _psBack.classList.contains('show')) return;
   img.src = url;
@@ -1696,12 +1696,14 @@ function abrirVisor(d){
   void marco.offsetWidth; /* reinicia la animación */
   marco.classList.add('animate__animated', 'animate__zoomIn', 'animate__faster');
   document.body.style.overflow = 'hidden';
+  document.body.classList.add('visor-abierto');   /* apaga el fondo pesado detrás */
 }
 function cerrarVisor(){
   clearTimeout(visorLoaderTimer);
   visorOverlay.classList.remove('visible');
   visorFrame.src = 'about:blank';
   document.body.style.overflow = '';
+  document.body.classList.remove('visor-abierto');   /* restaura el fondo */
   if (document.fullscreenElement) document.exitFullscreen();
 }
 document.getElementById('visorBack').addEventListener('click', cerrarVisor);
@@ -2096,4 +2098,118 @@ activarTooltips();
   } catch(err){
     console.warn('Portal-Plus no se cargó (el portal sigue funcionando):', err);
   }
+})();
+
+/* ============================================================
+   NIEVE NAVIDEÑA (solo en equipos capaces)
+   No se crea ni un copo en tablets/táctiles ni si el usuario
+   pidió menos animación, para no afectar el rendimiento.
+   ============================================================ */
+(function nieveNavidena(){
+  try {
+    const mm = window.matchMedia;
+    const capaz = mm && mm('(hover:hover) and (pointer:fine)').matches && window.innerWidth > 1200;
+    const menosMovimiento = mm && mm('(prefers-reduced-motion:reduce)').matches;
+    const cont = document.getElementById('snow');
+    if (!cont || !capaz || menosMovimiento) return;   /* no hay nieve en equipos lentos */
+
+    const COPOS = ['❄','❅','❆','✻','✼','❉','❋','✦','✺','∗','•'];
+    const N = 30;
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < N; i++){
+      const f = document.createElement('span');
+      f.className = 'flake';
+      f.textContent = COPOS[(Math.random() * COPOS.length) | 0];
+      const size = 8 + Math.random() * 16;           /* 8–24px */
+      const dur  = 9 + Math.random() * 11;           /* 9–20s  */
+      f.style.left           = (Math.random() * 100) + 'vw';
+      f.style.fontSize       = size.toFixed(1) + 'px';
+      f.style.opacity        = (0.5 + Math.random() * 0.5).toFixed(2);
+      f.style.animationDuration = dur.toFixed(1) + 's';
+      f.style.animationDelay    = (-Math.random() * dur).toFixed(1) + 's';
+      f.style.setProperty('--drift', (Math.random() * 80 - 40).toFixed(0) + 'px');
+      frag.appendChild(f);
+    }
+    cont.appendChild(frag);
+  } catch(e){ /* si algo falla, el portal sigue igual, solo sin nieve */ }
+})();
+
+/* ============================================================
+   LUCES NAVIDEÑAS (guirnalda superior)
+   Focos de colores que titilan. Son muy ligeros; en equipos
+   lentos el CSS les quita el brillo y el parpadeo (quedan fijos).
+   ============================================================ */
+(function lucesNavidenas(){
+  try {
+    const cont = document.getElementById('xmasLights');
+    if (!cont) return;
+    const COLORES = ['#ff4d4d', '#ffd24a', '#4ad17c', '#4aa8ff', '#d46aff', '#ff8a3d'];
+    const ancho = window.innerWidth;
+    const N = Math.max(14, Math.min(46, Math.round(ancho / 44)));  /* según el ancho */
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < N; i++){
+      const b = document.createElement('span');
+      b.className = 'bulb';
+      const c = COLORES[i % COLORES.length];
+      b.style.color = c;
+      b.style.background = c;
+      b.style.animationDelay = (-(Math.random() * 1.8)).toFixed(2) + 's';
+      frag.appendChild(b);
+    }
+    cont.appendChild(frag);
+  } catch(e){ /* sin luces, el portal sigue igual */ }
+})();
+
+/* ============================================================
+   REGALOS QUE SUELTA EL TRINEO
+   Mientras el trineo de Otto cruza la pantalla, deja caer
+   regalitos que giran y se desvanecen. Solo en equipos capaces
+   y nunca con un dashboard abierto (para no robar recursos).
+   ============================================================ */
+(function regalosDelTrineo(){
+  try {
+    const mm = window.matchMedia;
+    const capaz = mm && mm('(hover:hover) and (pointer:fine)').matches && window.innerWidth > 1200;
+    const menosMov = mm && mm('(prefers-reduced-motion:reduce)').matches;
+    const sleighImg = document.querySelector('#xmasSleigh .sleigh-video');
+    const capa = document.getElementById('giftLayer');
+    if (!capaz || menosMov || !sleighImg || !capa) return;
+
+    const enPantalla = () => {
+      if (document.body.classList.contains('visor-abierto')) return null;
+      const r = sleighImg.getBoundingClientRect();
+      const cx = r.left + r.width * 0.5;
+      return (cx < -40 || cx > window.innerWidth + 40) ? null : r;
+    };
+
+    /* Regalos que caen y se desvanecen */
+    const REGALOS = ['🎁', '🎁', '🎀', '🧧', '⭐'];
+    setInterval(() => {
+      const r = enPantalla(); if (!r) return;
+      const cx = r.left + r.width * 0.42;
+      const g = document.createElement('span');
+      g.className = 'gift';
+      g.textContent = REGALOS[(Math.random() * REGALOS.length) | 0];
+      g.style.left = (cx + (Math.random() * 30 - 15)) + 'px';
+      g.style.top  = (r.bottom - 8) + 'px';
+      g.style.fontSize = (16 + Math.random() * 10).toFixed(0) + 'px';
+      capa.appendChild(g);
+      setTimeout(() => g.remove(), 2900);
+    }, 950);
+
+    /* Polvo de nieve que salta en las patas de los renos (al frente = derecha) */
+    const PUFFS = ['❄', '✦', '•', '*'];
+    setInterval(() => {
+      const r = enPantalla(); if (!r) return;
+      const px = r.left + r.width * (0.78 + Math.random() * 0.14);  /* zona de los renos */
+      const pf = document.createElement('span');
+      pf.className = 'puff';
+      pf.textContent = PUFFS[(Math.random() * PUFFS.length) | 0];
+      pf.style.left = px + 'px';
+      pf.style.top  = (r.bottom - 10 + Math.random() * 10) + 'px';
+      pf.style.fontSize = (8 + Math.random() * 6).toFixed(0) + 'px';
+      capa.appendChild(pf);
+      setTimeout(() => pf.remove(), 780);
+    }, 300);
+  } catch(e){ /* sin regalos, el portal sigue igual */ }
 })();

@@ -17,7 +17,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <!-- Animate.css: animaciones listas por clase -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="style.css?v=49">
 </head>
 <!-- El portal nace bloqueado: script.js quita la clase al validar la sesión -->
 <body class="portal-cerrado">
@@ -31,11 +31,43 @@
 <div class="ps-vig"></div>
 <div class="ps-tint" id="psTint"></div>
 
+<!-- ==================== DECORACIÓN NAVIDEÑA ==================== -->
+<!-- Nieve (se apaga en equipos lentos) -->
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<!-- Guirnalda de luces de colores (arriba) -->
+<div class="xmas-lights" id="xmasLights" aria-hidden="true"></div>
+
+<!-- Capa para los regalos que suelta el trineo (caen y se desvanecen) -->
+<div class="gift-layer" id="giftLayer" aria-hidden="true"></div>
+
+<!-- Trineo de Otto con renos: cruza arriba, deja estela de luz y dice "¡Feliz Navidad!" -->
+<div class="xmas-sleigh" id="xmasSleigh" aria-hidden="true">
+  <div class="sleigh-trail"></div>
+  <div class="sleigh-bubble">¡Feliz Navidad!</div>
+  <!-- Trineo real (video 3D con renos galopando) + imagen fija de respaldo -->
+  <video class="sleigh-media sleigh-video" src="img/otto-trineo.webm?v=49"
+         autoplay loop muted playsinline></video>
+  <img class="sleigh-media sleigh-static" src="img/otto-trineo.png?v=49" alt="">
+</div>
+
+<!-- Otto colocando la estrella en el árbol (esquina inferior derecha) -->
+<div class="xmas-tree-otto" aria-hidden="true">
+  <span class="tree-glow"></span>
+  <span class="tree-star-drop">★</span>
+  <img src="img/01_otto_arbol.webp" alt="">
+</div>
+
+<!-- Otto con muñeco de nieve (esquina inferior izquierda) -->
+<div class="xmas-snow-otto" aria-hidden="true">
+  <img src="img/05_otto_muneco_nieve.webp" alt="">
+</div>
+
 <!-- ==================== BARRA SUPERIOR ==================== -->
 <header class="topbar">
   <button class="tb-burger" id="btnMenu" title="Menú" aria-label="Menú"><span></span><span></span><span></span></button>
   <div class="tb-brand">
-    <img src="img/otto-alvaco.png" alt="ALVACO" class="tb-logo">
+    <img src="img/03_alvaco_navidad.webp" alt="ALVACO" class="tb-logo">
     <div class="tb-brandtxt">
       <b>ALVACO</b>
       <span>Portal BI · Inteligencia Comercial</span>
@@ -115,6 +147,7 @@
     <div class="grid" id="grid"></div>
 
     <div class="empty-state" id="emptyState">
+      <img src="img/05_otto_dashboard_navidad.webp" alt="" class="empty-otto">
       <h3>Sin resultados</h3>
       <p>No hay dashboards que coincidan con tu búsqueda o filtro.</p>
     </div>
@@ -175,17 +208,21 @@
 
 <!-- ==================== LOGIN GENERAL DEL PORTAL ==================== -->
 <div class="portal-login-overlay" id="portalLoginOverlay" role="dialog" aria-modal="true" aria-labelledby="portalLoginTitulo">
+  <!-- Ottos festivos flotando (decoración del login) -->
+  <img src="img/03_otto_esferas.webp" alt="" class="login-otto login-otto-1">
+  <img src="img/02_otto_estrellas.webp" alt="" class="login-otto login-otto-2">
+  <img src="img/06_otto_galletas_jengibre.webp" alt="" class="login-otto login-otto-3">
   <div class="portal-login-card animate__animated animate__fadeInUp animate__faster" id="portalLoginCard">
 
     <aside class="portal-visual" id="portalVisual">
       <div class="portal-visual-head">
-        <img src="img/otto-logo.png" alt="Muñelocos" class="portal-visual-logo">
+        <img src="img/02_munelocos_navidad.webp" alt="Muñelocos" class="portal-visual-logo">
         <div class="portal-visual-texto">
           <h2 id="portalLoginTitulo">Portal de Dashboards</h2>
           <p>Comercialización · Inteligencia Comercial</p>
         </div>
       </div>
-      <img src="img/encabezado-portal.webp" alt="Muñelocos · Inteligencia Comercial" class="portal-visual-banner">
+      <img src="img/04_otto_maquinas_navidad.webp" alt="Muñelocos · Inteligencia Comercial" class="portal-visual-banner">
       <ul class="portal-feats">
         <li>Reportes actualizados a diario</li>
         <li>Acceso seguro por rol: IC y Comercialización</li>
@@ -387,7 +424,7 @@
 <div class="entry-overlay" id="entryTransition" aria-hidden="true">
   <div class="entry-core">
     <span class="entry-ring"></span>
-    <img src="img/otto-alvaco.png" alt="" class="entry-logo">
+    <img src="img/01_otto_regalo.webp" alt="" class="entry-logo">
     <p class="entry-txt">Entrando al portal…</p>
   </div>
 </div>
@@ -404,6 +441,6 @@
 
 <!-- ==================== SCRIPTS ==================== -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="script.js?v=40"></script>
+<script src="script.js?v=49"></script>
 </body>
 </html>
