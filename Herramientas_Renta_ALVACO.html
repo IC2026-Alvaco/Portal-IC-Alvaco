@@ -444,7 +444,7 @@ table.main tfoot td.txt{text-align:left;font-family:'Archivo';font-stretch:85%}
     <section class="card">
       <h2>1 · Pega los datos del reporte</h2>
       <textarea id="pcPaste" placeholder="Copia desde Excel las columnas A–V (Region, Ciudad, Cadena, Plaza, Familia … %Margen del Ingreso) con o sin encabezados, y pégalas aquí."></textarea>
-      <div class="hint">Contratos de renta a porcentaje puro (sin renta fija): la renta de cada equipo = Ingreso × %. Usa <code>Familia</code> (E), <code>Codigo</code> (H), <code>Fx Ingreso Prom</code> (M) y <code>Fx Costo Producto Ave</code> (R).</div>
+      <div class="hint">Contratos de renta a porcentaje puro (sin renta fija): la renta de cada equipo = Ingreso × % <b>+ gasto de mantenimiento ($)</b> si aplica. El mantenimiento capturado como total se prorratea con <code>Fx Renta Prom</code> (O). Usa <code>Familia</code> (E), <code>Codigo</code> (H), <code>Fx Ingreso Prom</code> (M) y <code>Fx Costo Producto Ave</code> (R).</div>
       <div class="err" id="pcErr"></div>
     </section>
 
@@ -464,12 +464,26 @@ table.main tfoot td.txt{text-align:left;font-family:'Archivo';font-stretch:85%}
           <label>Nuevo % de renta</label>
           <input id="pcNueva" type="number" step="0.1" min="0" placeholder="32">
         </div>
+        <div class="field" style="grid-column:1/-1;border-top:1px dashed var(--line);padding-top:10px;margin-top:2px">
+          <label style="color:var(--navy)">🔧 Gasto de mantenimiento (monto fijo en $, no %)</label>
+        </div>
+        <div class="field">
+          <label>¿Cómo capturas el mantenimiento?</label>
+          <select id="pcMantBase">
+            <option value="total">Total de la negociación (se prorratea)</option>
+            <option value="equipo">Por equipo (cada equipo paga ese monto)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label id="pcLMant">Mantenimiento mensual total ($)</label>
+          <input id="pcMant" type="number" step="0.01" min="0" placeholder="vacío = sin mantenimiento">
+        </div>
       </div>
 
       <div class="fambox" id="pcFamBox">
-        <div class="famhint">Pega primero los datos y presiona <b>Detectar familias</b>. Captura el % actual y el nuevo % de cada familia.</div>
+        <div class="famhint">Pega primero los datos y presiona <b>Detectar familias</b>. Captura el % actual y el nuevo % de cada familia y, si aplica, su <b>gasto de mantenimiento en $</b> (total de la familia o por equipo).</div>
         <table class="famtbl">
-          <thead><tr><th>Familia</th><th>% actual</th><th>Nuevo %</th></tr></thead>
+          <thead><tr><th>Familia</th><th>% actual</th><th>Nuevo %</th><th>Mant. es</th><th>Mantenimiento $</th></tr></thead>
           <tbody id="pcFamRows"></tbody>
         </table>
       </div>
@@ -514,15 +528,15 @@ table.main tfoot td.txt{text-align:left;font-family:'Archivo';font-stretch:85%}
         <thead>
           <tr class="band">
             <th class="b-id" colspan="7">Identificación del equipo</th>
-            <th class="b-ant sep" colspan="6">Renta Actual</th>
-            <th class="b-nva sep" colspan="6">Renta Nueva</th>
+            <th class="b-ant sep" colspan="7">Renta Actual</th>
+            <th class="b-nva sep" colspan="7">Renta Nueva</th>
           </tr>
           <tr class="tot" id="pcRSuma"></tr>
           <tr class="tot prom" id="pcRProm"></tr>
           <tr class="cols">
             <th class="txt">Cadena</th><th class="txt">Plaza</th><th class="txt">Ciudad</th><th class="txt">Producto</th><th class="txt">Modelo</th><th class="txt">Código</th><th>Ingreso prom.</th>
-            <th class="sep">Renta</th><th>% Renta</th><th>Costo de P.</th><th>% Costo</th><th>Margen</th><th>% Margen</th>
-            <th class="sep">Renta</th><th>% Renta</th><th>Incremento</th><th>Costo de P.</th><th>Margen</th><th>% Margen</th>
+            <th class="sep">Renta (c/mant.)</th><th>Mant.</th><th>% Renta</th><th>Costo de P.</th><th>% Costo</th><th>Margen</th><th>% Margen</th>
+            <th class="sep">Renta (c/mant.)</th><th>Mant.</th><th>% Renta</th><th>Incremento</th><th>Costo de P.</th><th>Margen</th><th>% Margen</th>
           </tr>
         </thead>
         <tbody id="pcTbody"></tbody>
@@ -1652,6 +1666,10 @@ TABS.forEach(([b,t]) => { $$(b).onclick = () => TABS.forEach(([b2,t2]) => {
     $$('pcDetect').style.display = sc==='fam' ? 'inline-block' : 'none';
     if(sc==='fam' && !$$('pcFamRows').children.length) detectFams();
   }
+  $$('pcMantBase').addEventListener('change', () => {
+    $$('pcLMant').textContent = $$('pcMantBase').value==='equipo' ? 'Mantenimiento mensual por equipo ($)' : 'Mantenimiento mensual total ($)';
+    if(calcRows.length) compute();
+  });
   $$('pcSGlobal').onclick = () => setScope('global');
   $$('pcSFam').onclick = () => setScope('fam');
 
@@ -1662,7 +1680,9 @@ TABS.forEach(([b,t]) => { $$(b).onclick = () => TABS.forEach(([b2,t2]) => {
     const prev = {};
     fams.forEach(f => prev[f] = {
       a: document.querySelector(`#pcFamRows [data-fam-a="${CSS.escape(f)}"]`)?.value || '',
-      n: document.querySelector(`#pcFamRows [data-fam-n="${CSS.escape(f)}"]`)?.value || ''
+      n: document.querySelector(`#pcFamRows [data-fam-n="${CSS.escape(f)}"]`)?.value || '',
+      m: document.querySelector(`#pcFamRows [data-fam-m="${CSS.escape(f)}"]`)?.value || '',
+      b: document.querySelector(`#pcFamRows [data-fam-b="${CSS.escape(f)}"]`)?.value || 'total'
     });
     const counts = {};
     rows.forEach(r => counts[r.familia] = (counts[r.familia]||0)+1);
@@ -1672,6 +1692,11 @@ TABS.forEach(([b,t]) => { $$(b).onclick = () => TABS.forEach(([b2,t2]) => {
         <td class="fam">${esc(f)} <span class="cnt">(${counts[f]} eq.)</span></td>
         <td><input type="number" step="0.1" min="0" data-fam-a="${esc(f)}" value="${prev[f]?.a||''}" placeholder="% actual"></td>
         <td><input type="number" step="0.1" min="0" data-fam-n="${esc(f)}" value="${prev[f]?.n||''}" placeholder="nuevo %"></td>
+        <td><select data-fam-b="${esc(f)}">
+          <option value="total"${(prev[f]?.b||'total')==='total'?' selected':''}>Total familia</option>
+          <option value="equipo"${prev[f]?.b==='equipo'?' selected':''}>Por equipo</option>
+        </select></td>
+        <td><input type="number" step="0.01" min="0" data-fam-m="${esc(f)}" value="${prev[f]?.m||''}" placeholder="vacío = sin mant."></td>
       </tr>`).join('');
     toast(fams.length+' familia(s) detectada(s)');
   }
@@ -1686,30 +1711,39 @@ TABS.forEach(([b,t]) => { $$(b).onclick = () => TABS.forEach(([b2,t2]) => {
     if(scope==='global'){
       const a = num($$('pcActual').value), nv = num($$('pcNueva').value);
       if(a==null || nv==null){ err.textContent='Captura el % de renta actual y el nuevo %.'; err.style.display='block'; return; }
-      params['__ALL__'] = {za: a/100, zn: nv/100};
+      params['__ALL__'] = {za: a/100, zn: nv/100, m: num($$('pcMant').value)||0, mb: $$('pcMantBase').value};
     } else {
       if(!$$('pcFamRows').children.length) detectFams();
       let missing = [];
       [...new Set(rows.map(r=>r.familia))].forEach(f => {
         const a = num(document.querySelector(`#pcFamRows [data-fam-a="${CSS.escape(f)}"]`)?.value);
         const nv = num(document.querySelector(`#pcFamRows [data-fam-n="${CSS.escape(f)}"]`)?.value);
+        const m = num(document.querySelector(`#pcFamRows [data-fam-m="${CSS.escape(f)}"]`)?.value)||0;
+        const mb = document.querySelector(`#pcFamRows [data-fam-b="${CSS.escape(f)}"]`)?.value || 'total';
         if(a==null || nv==null) missing.push(f);
-        params[f] = {za: a==null?null:a/100, zn: nv==null?null:nv/100};
+        params[f] = {za: a==null?null:a/100, zn: nv==null?null:nv/100, m, mb};
       });
       if(missing.length){ err.textContent='Falta capturar % actual y/o nuevo de: '+missing.join(', '); err.style.display='block'; return; }
     }
 
     PARAMS = params;
     const gk = r => scope==='global' ? '__ALL__' : r.familia;
+    // Pesos para prorratear el mantenimiento capturado como total (por Fx Renta Prom; si no hay, partes iguales)
+    const sums = {}, cnts = {};
+    rows.forEach(r => { const k=gk(r); sums[k]=(sums[k]||0)+Math.max(r.rentaSis,0); cnts[k]=(cnts[k]||0)+1; });
 
     calcRows = rows.map(r => {
       const P = params[gk(r)];
-      const rentaAnt = r.ingreso*P.za;
-      const rentaNva = r.ingreso*P.zn;
+      const k = gk(r);
+      const peso = sums[k]>0 ? Math.max(r.rentaSis,0)/sums[k] : 1/cnts[k];
+      const mant = P.mb==='equipo' ? (P.m||0) : (P.m||0)*peso;   // gasto de mantenimiento $ por equipo
+      const pctAnt = r.ingreso*P.za, pctNva = r.ingreso*P.zn;   // renta por porcentaje
+      const rentaAnt = pctAnt + mant;
+      const rentaNva = pctNva + mant;
       const mAnt = r.ingreso - r.costo - rentaAnt;
       const mNva = r.ingreso - r.costo - rentaNva;
-      return {...r, rentaAnt, rentaNva,
-        pAnt: P.za, pNva: P.zn, pCosto: r.costo/r.ingreso,
+      return {...r, peso, mant, pctAnt, pctNva, rentaAnt, rentaNva,
+        pAnt: rentaAnt/r.ingreso, pNva: rentaNva/r.ingreso, pCosto: r.costo/r.ingreso,
         mAnt, mNva, mpAnt: mAnt/r.ingreso, mpNva: mNva/r.ingreso,
         inc: rentaAnt>0 ? (rentaNva-rentaAnt)/rentaAnt : null,
         zPct: P.za, nzPct: P.zn};
@@ -1724,15 +1758,17 @@ TABS.forEach(([b,t]) => { $$(b).onclick = () => TABS.forEach(([b2,t2]) => {
     const S = (arr,k) => arr.reduce((a,r)=>a+r[k],0);
     const ing=S(vis,'ingreso')||1, cos=S(vis,'costo'), rA=S(vis,'rentaAnt'), rN=S(vis,'rentaNva'), mA=S(vis,'mAnt'), mN=S(vis,'mNva');
     const dR = rN-rA, incG = rA>0 ? dR/rA : null;
+    const mt = S(vis,'mant'), conMant = mt>0;
+    const txtMant = conMant ? ' · incl. '+fmt$0(mt)+' mant.' : '';
     const zo = vis.reduce((a,r)=>a+r.ingreso*r.zPct,0)/ing;
     const zn = vis.reduce((a,r)=>a+r.ingreso*r.nzPct,0)/ing;
     const pts = (zn-zo)*100;
     const enRiesgo = vis.filter(r=>r.mNva<0).length;
 
     $$('pcKAntR').textContent = fmt$(rA);
-    $$('pcKAntRs').textContent = fmtP(rA/ing)+' del ingreso';
+    $$('pcKAntRs').textContent = fmtP(rA/ing)+' del ingreso'+txtMant;
     $$('pcKNvaR').textContent = fmt$(rN);
-    $$('pcKNvaRs').textContent = fmtP(rN/ing)+' del ingreso';
+    $$('pcKNvaRs').textContent = fmtP(rN/ing)+' del ingreso'+txtMant;
     $$('pcKInc').textContent = (pts>=0?'+':'')+pts.toLocaleString('es-MX',{maximumFractionDigits:1})+' pts';
     $$('pcKInc').className = 'val '+(pts>0?'neg':'pos');
     $$('pcKIncSub').textContent = fmtP(zo)+' → '+fmtP(zn)+(incG!=null&&isFinite(incG)?' ('+(incG>=0?'+':'')+fmtP(incG)+' de incremento)':'');
@@ -1758,18 +1794,18 @@ TABS.forEach(([b,t]) => { $$(b).onclick = () => TABS.forEach(([b2,t2]) => {
 
     $$('pcRSuma').innerHTML = `
       <td class="txt" colspan="6">SUMA</td><td class="fB">${fmt$0(ing)}</td>
-      <td class="fB sep">${fmt$0(rA)}</td><td class="fO">${fmtP(rA/ing)}</td>
+      <td class="fB sep">${fmt$0(rA)}</td><td class="fB">${fmt$0(mt)}</td><td class="fO">${fmtP(rA/ing)}</td>
       <td class="fB">${fmt$0(cos)}</td><td class="fO">${fmtP(cos/ing)}</td>
       <td class="fR">${fmt$0(mA)}</td><td class="fO">${fmtP(mA/ing)}</td>
-      <td class="fB sep">${fmt$0(rN)}</td><td class="fO">${fmtP(rN/ing)}</td>
+      <td class="fB sep">${fmt$0(rN)}</td><td class="fB">${fmt$0(mt)}</td><td class="fO">${fmtP(rN/ing)}</td>
       <td class="fO">${incG!=null&&isFinite(incG)?(incG>=0?'+':'')+fmtP(incG):'—'}</td>
       <td class="fB">${fmt$0(cos)}</td><td class="fR">${fmt$0(mN)}</td><td class="fO">${fmtP(mN/ing)}</td>`;
     $$('pcRProm').innerHTML = `
       <td class="txt" colspan="6">PROMEDIO</td><td class="fO">${fmt$0(ing/n)}</td>
-      <td class="fO sep">${fmt$0(rA/n)}</td><td class="fO">${fmtP(rA/ing)}</td>
+      <td class="fO sep">${fmt$0(rA/n)}</td><td class="fO">${fmt$0(mt/n)}</td><td class="fO">${fmtP(rA/ing)}</td>
       <td class="fO">${fmt$0(cos/n)}</td><td class="fO">${fmtP(cos/ing)}</td>
       <td class="fO">${fmt$0(mA/n)}</td><td class="fO">${fmtP(mA/ing)}</td>
-      <td class="fO sep">${fmt$0(rN/n)}</td><td class="fO">${fmtP(rN/ing)}</td>
+      <td class="fO sep">${fmt$0(rN/n)}</td><td class="fO">${fmt$0(mt/n)}</td><td class="fO">${fmtP(rN/ing)}</td>
       <td class="fO">${incG!=null&&isFinite(incG)?(incG>=0?'+':'')+fmtP(incG):'—'}</td>
       <td class="fO">${fmt$0(cos/n)}</td><td class="fO">${fmt$0(mN/n)}</td><td class="fO">${fmtP(mN/ing)}</td>`;
 
@@ -1777,10 +1813,10 @@ TABS.forEach(([b,t]) => { $$(b).onclick = () => TABS.forEach(([b2,t2]) => {
       <tr>
         <td class="txt">${esc(r.cadena)}</td><td class="txt">${esc(r.plaza)}</td><td class="txt">${esc(r.ciudad)}</td>
         <td class="txt">${esc(r.producto)}</td><td class="txt">${esc(r.modelo)}</td><td class="txt">${esc(r.codigo)}</td><td>${fmt$(r.ingreso)}</td>
-        <td class="sep">${fmt$(r.rentaAnt)}</td><td>${fmtP(r.pAnt)}</td>
+        <td class="sep">${fmt$(r.rentaAnt)}</td><td>${fmt$(r.mant)}</td><td>${fmtP(r.pAnt)}</td>
         <td>${fmt$(r.costo)}</td><td>${fmtP(r.pCosto)}</td>
         <td class="${r.mAnt<0?'negm':''}">${fmt$(r.mAnt)}</td><td class="${r.mAnt<0?'negm':''}">${fmtP(r.mpAnt)}</td>
-        <td class="sep">${fmt$(r.rentaNva)}</td><td>${fmtP(r.pNva)}</td>
+        <td class="sep">${fmt$(r.rentaNva)}</td><td>${fmt$(r.mant)}</td><td>${fmtP(r.pNva)}</td>
         <td class="inc">${r.inc!=null&&isFinite(r.inc)?(r.inc>=0?'+':'')+fmtP(r.inc):'—'}</td>
         <td>${fmt$(r.costo)}</td>
         <td class="${r.mNva<0?'negm':''}">${fmt$(r.mNva)}</td><td class="${r.mNva<0?'negm':''}">${fmtP(r.mpNva)}</td>
@@ -1789,10 +1825,10 @@ TABS.forEach(([b,t]) => { $$(b).onclick = () => TABS.forEach(([b2,t2]) => {
     $$('pcTfoot').innerHTML = `
       <tr>
         <td class="txt" colspan="6">TOTAL (${vis.length})</td><td>${fmt$(ing)}</td>
-        <td class="sep">${fmt$(rA)}</td><td>${fmtP(rA/ing)}</td>
+        <td class="sep">${fmt$(rA)}</td><td>${fmt$(mt)}</td><td>${fmtP(rA/ing)}</td>
         <td>${fmt$(cos)}</td><td>${fmtP(cos/ing)}</td>
         <td class="${mA<0?'neg':''}">${fmt$(mA)}</td><td>${fmtP(mA/ing)}</td>
-        <td class="sep">${fmt$(rN)}</td><td>${fmtP(rN/ing)}</td>
+        <td class="sep">${fmt$(rN)}</td><td>${fmt$(mt)}</td><td>${fmtP(rN/ing)}</td>
         <td>${incG!=null&&isFinite(incG)?(incG>=0?'+':'')+fmtP(incG):'—'}</td>
         <td>${fmt$(cos)}</td>
         <td class="${mN<0?'neg':''}">${fmt$(mN)}</td><td>${fmtP(mN/ing)}</td>
@@ -1803,7 +1839,7 @@ TABS.forEach(([b,t]) => { $$(b).onclick = () => TABS.forEach(([b2,t2]) => {
     $$('pcSnap').style.display = 'inline-block';
     $$('pcExec').style.display = 'inline-block';
 
-    AGG = {vis, ing, cos, rA, rN, mA, mN, zo, zn, incG, n: vis.length, enRiesgo};
+    AGG = {vis, ing, cos, rA, rN, mA, mN, zo, zn, incG, mt, conMant, n: vis.length, enRiesgo};
     $$('pcExecView').innerHTML = buildPcExec();
   }
 
@@ -1827,32 +1863,38 @@ TABS.forEach(([b,t]) => { $$(b).onclick = () => TABS.forEach(([b2,t2]) => {
       {t:'Impacto en margen', v:fmtP(mpA)+' → '+fmtP(mpN), s:sgn(dM)+'/mes · '+sgn(dM*12)+'/año',
        tone: dM>=0 ? 'tGreen' : (caidaFuerte ? 'tRed' : 'tAmber')}
     ];
+    const cm = A.conMant, plusM = cm ? ' + '+fmt$0(A.mt)+' mant.' : '';
     const actual = [
-      ['Tipo de renta', scope==='fam' ? 'Porcentaje · % por familia' : 'Porcentaje ('+fmtP(A.zo)+' de los ingresos)','hl'],
+      ['Tipo de renta', scope==='fam' ? 'Porcentaje · % por familia'+(cm?' + mant.':'') : 'Porcentaje ('+fmtP(A.zo)+' de los ingresos'+plusM+')','hl'],
       ['Ingreso total mensual', fmt$0(ing)],
       ['Ingreso promedio por equipo', fmt$0(prom)],
-      ['Renta pagada actual', fmt$0(A.rA)],
+      ...(cm ? [['Renta por porcentaje', fmt$0(A.rA-A.mt)], ['Gasto de mantenimiento', fmt$0(A.mt)]] : []),
+      ['Renta pagada actual'+(cm?' (con mant.)':''), fmt$0(A.rA)],
       ['Renta / ingresos', fmtP(A.rA/ing)],
       ['Margen comercial actual', fmt$0(A.mA)+' · '+fmtP(mpA),'hl']
     ];
     const prop = [
-      ['Tipo de renta', scope==='fam' ? 'Porcentaje · nuevos % por familia' : 'Porcentaje ('+fmtP(A.zn)+' de los ingresos)','hl'],
-      ['Nueva renta total', fmt$0(A.rN)+(A.incG!=null&&isFinite(A.incG)?' ('+(A.incG>=0?'+':'')+fmtP(A.incG)+')':'')],
+      ['Tipo de renta', scope==='fam' ? 'Porcentaje · nuevos % por familia'+(cm?' + mant.':'') : 'Porcentaje ('+fmtP(A.zn)+' de los ingresos'+plusM+')','hl'],
+      ...(cm ? [['Nueva renta por porcentaje', fmt$0(A.rN-A.mt)], ['Gasto de mantenimiento', fmt$0(A.mt)]] : []),
+      ['Nueva renta total'+(cm?' (con mant.)':''), fmt$0(A.rN)+(A.incG!=null&&isFinite(A.incG)?' ('+(A.incG>=0?'+':'')+fmtP(A.incG)+')':'')],
       ['Incremento mensual', sgn(dR)],
       ['Incremento anual', sgn(dR*12)],
       ['Nueva renta / ingresos', fmtP(A.rN/ing)],
       ['Nuevo margen comercial', fmt$0(A.mN)+' · '+fmtP(mpN),'hl']
     ];
     const conclusion = (n===1?'El equipo genera ':'Los '+n+' equipos generan ')+'<b>'+fmt$0(ing)+'</b> mensuales. '+
-      'Actualmente '+(n===1?'paga ':'pagan ')+'<b>'+fmt$0(A.rA)+'</b> de renta a porcentaje, equivalente al <b>'+fmtP(A.rA/ing)+'</b> de los ingresos, dejando un margen comercial de <b>'+fmt$0(A.mA)+' / '+fmtP(mpA)+'</b>. '+
+      'Actualmente '+(n===1?'paga ':'pagan ')+'<b>'+fmt$0(A.rA)+'</b> de renta a porcentaje'+(A.conMant?' (incluye <b>'+fmt$0(A.mt)+'</b> de mantenimiento)':'')+', equivalente al <b>'+fmtP(A.rA/ing)+'</b> de los ingresos, dejando un margen comercial de <b>'+fmt$0(A.mA)+' / '+fmtP(mpA)+'</b>. '+
       'Con el nuevo porcentaje, la renta '+(dR>=0?'subiría':'bajaría')+' a <b>'+fmt$0(A.rN)+' / '+fmtP(A.rN/ing)+'</b> de los ingresos y el margen '+(dM>=0?'subiría':'bajaría')+' a <b>'+fmt$0(A.mN)+' / '+fmtP(mpN)+'</b>, con un impacto de <b>'+sgn(dM)+' mensuales / '+sgn(dM*12)+' anuales</b>.';
 
     let escenario;
     if(scope==='fam' && PARAMS){
-      const det = Object.keys(PARAMS).sort().map(f => esc(f)+': '+fmtP(PARAMS[f].za)+' → '+fmtP(PARAMS[f].zn)).join('  ·  ');
+      const det = Object.keys(PARAMS).sort().map(f => { const P = PARAMS[f];
+        return esc(f)+': '+fmtP(P.za)+' → '+fmtP(P.zn)+(P.m>0?' + '+fmt$0(P.m)+' mant.'+(P.mb==='equipo'?' por equipo':' total'):''); }).join('  ·  ');
       escenario = 'Renta a Porcentaje · Aumento por familia — '+det;
     } else {
-      escenario = 'Renta a Porcentaje · Aumento de porcentaje: '+fmtP(A.zo)+' → '+fmtP(A.zn)+' ('+(pts>=0?'+':'')+pts.toLocaleString('es-MX',{maximumFractionDigits:1})+' pts)';
+      const P = PARAMS && PARAMS['__ALL__'];
+      escenario = 'Renta a Porcentaje · Aumento de porcentaje: '+fmtP(A.zo)+' → '+fmtP(A.zn)+' ('+(pts>=0?'+':'')+pts.toLocaleString('es-MX',{maximumFractionDigits:1})+' pts)'
+        +(P && P.m>0 ? ' · Mantenimiento '+fmt$0(P.m)+(P.mb==='equipo'?' por equipo':' total')+'/mes' : '');
     }
 
     return execHTML({
@@ -1866,8 +1908,8 @@ TABS.forEach(([b,t]) => { $$(b).onclick = () => TABS.forEach(([b2,t2]) => {
   $$('pcSnap').onclick = () => { if(!calcRows.length){ toast('Primero calcula un escenario.'); return; } copyAsImage($$('pcTwrap'), 'renta_porcentaje_actual_vs_nueva.png'); };
 
   $$('pcCsv').onclick = () => {
-    const H = ['Familia','Region','Ciudad','Cadena','Plaza','Producto','Modelo','Codigo','Ingreso Prom','Costo Prom','% Actual','Renta Actual','Margen Actual','% Margen Actual','Nuevo %','Renta Nueva','% Incremento','Margen Nvo','% Margen Nvo'];
-    const L = calcRows.map(r=>[r.familia,r.region,r.ciudad,r.cadena,r.plaza,r.producto,r.modelo,r.codigo,r.ingreso,r.costo,r.pAnt,r.rentaAnt,r.mAnt,r.mpAnt,r.pNva,r.rentaNva,r.inc,r.mNva,r.mpNva]
+    const H = ['Familia','Region','Ciudad','Cadena','Plaza','Producto','Modelo','Codigo','Ingreso Prom','Costo Prom','Mantenimiento','% Actual','Renta por % Actual','Renta Actual (c/mant)','% Renta Actual','Margen Actual','% Margen Actual','Nuevo %','Renta por % Nva','Renta Nueva (c/mant)','% Renta Nva','% Incremento','Margen Nvo','% Margen Nvo'];
+    const L = calcRows.map(r=>[r.familia,r.region,r.ciudad,r.cadena,r.plaza,r.producto,r.modelo,r.codigo,r.ingreso,r.costo,r.mant,r.zPct,r.pctAnt,r.rentaAnt,r.pAnt,r.mAnt,r.mpAnt,r.nzPct,r.pctNva,r.rentaNva,r.pNva,r.inc,r.mNva,r.mpNva]
       .map(v=>typeof v==='string'?'"'+v.replace(/"/g,'""')+'"':v).join(','));
     downloadCsv(H, L, 'renta_porcentaje_'+scope+'.csv');
   };
