@@ -528,15 +528,15 @@ table.main tfoot td.txt{text-align:left;font-family:'Archivo';font-stretch:85%}
         <thead>
           <tr class="band">
             <th class="b-id" colspan="7">Identificación del equipo</th>
-            <th class="b-ant sep" colspan="7">Renta Actual</th>
-            <th class="b-nva sep" colspan="7">Renta Nueva</th>
+            <th class="b-ant sep" colspan="8">Renta Actual</th>
+            <th class="b-nva sep" colspan="8">Renta Nueva</th>
           </tr>
           <tr class="tot" id="pcRSuma"></tr>
           <tr class="tot prom" id="pcRProm"></tr>
           <tr class="cols">
             <th class="txt">Cadena</th><th class="txt">Plaza</th><th class="txt">Ciudad</th><th class="txt">Producto</th><th class="txt">Modelo</th><th class="txt">Código</th><th>Ingreso prom.</th>
-            <th class="sep">Renta (c/mant.)</th><th>Mant.</th><th>% Renta</th><th>Costo de P.</th><th>% Costo</th><th>Margen</th><th>% Margen</th>
-            <th class="sep">Renta (c/mant.)</th><th>Mant.</th><th>% Renta</th><th>Incremento</th><th>Costo de P.</th><th>Margen</th><th>% Margen</th>
+            <th class="sep">Renta por %</th><th>+ Mant.</th><th>= Renta total</th><th>% Renta</th><th>Costo de P.</th><th>% Costo</th><th>Margen</th><th>% Margen</th>
+            <th class="sep">Renta por %</th><th>+ Mant.</th><th>= Renta total</th><th>% Renta</th><th>Incremento</th><th>Costo de P.</th><th>Margen</th><th>% Margen</th>
           </tr>
         </thead>
         <tbody id="pcTbody"></tbody>
@@ -1794,18 +1794,18 @@ TABS.forEach(([b,t]) => { $$(b).onclick = () => TABS.forEach(([b2,t2]) => {
 
     $$('pcRSuma').innerHTML = `
       <td class="txt" colspan="6">SUMA</td><td class="fB">${fmt$0(ing)}</td>
-      <td class="fB sep">${fmt$0(rA)}</td><td class="fB">${fmt$0(mt)}</td><td class="fO">${fmtP(rA/ing)}</td>
+      <td class="fB sep">${fmt$0(rA-mt)}</td><td class="fB">${fmt$0(mt)}</td><td class="fB">${fmt$0(rA)}</td><td class="fO">${fmtP(rA/ing)}</td>
       <td class="fB">${fmt$0(cos)}</td><td class="fO">${fmtP(cos/ing)}</td>
       <td class="fR">${fmt$0(mA)}</td><td class="fO">${fmtP(mA/ing)}</td>
-      <td class="fB sep">${fmt$0(rN)}</td><td class="fB">${fmt$0(mt)}</td><td class="fO">${fmtP(rN/ing)}</td>
+      <td class="fB sep">${fmt$0(rN-mt)}</td><td class="fB">${fmt$0(mt)}</td><td class="fB">${fmt$0(rN)}</td><td class="fO">${fmtP(rN/ing)}</td>
       <td class="fO">${incG!=null&&isFinite(incG)?(incG>=0?'+':'')+fmtP(incG):'—'}</td>
       <td class="fB">${fmt$0(cos)}</td><td class="fR">${fmt$0(mN)}</td><td class="fO">${fmtP(mN/ing)}</td>`;
     $$('pcRProm').innerHTML = `
       <td class="txt" colspan="6">PROMEDIO</td><td class="fO">${fmt$0(ing/n)}</td>
-      <td class="fO sep">${fmt$0(rA/n)}</td><td class="fO">${fmt$0(mt/n)}</td><td class="fO">${fmtP(rA/ing)}</td>
+      <td class="fO sep">${fmt$0((rA-mt)/n)}</td><td class="fO">${fmt$0(mt/n)}</td><td class="fO">${fmt$0(rA/n)}</td><td class="fO">${fmtP(rA/ing)}</td>
       <td class="fO">${fmt$0(cos/n)}</td><td class="fO">${fmtP(cos/ing)}</td>
       <td class="fO">${fmt$0(mA/n)}</td><td class="fO">${fmtP(mA/ing)}</td>
-      <td class="fO sep">${fmt$0(rN/n)}</td><td class="fO">${fmt$0(mt/n)}</td><td class="fO">${fmtP(rN/ing)}</td>
+      <td class="fO sep">${fmt$0((rN-mt)/n)}</td><td class="fO">${fmt$0(mt/n)}</td><td class="fO">${fmt$0(rN/n)}</td><td class="fO">${fmtP(rN/ing)}</td>
       <td class="fO">${incG!=null&&isFinite(incG)?(incG>=0?'+':'')+fmtP(incG):'—'}</td>
       <td class="fO">${fmt$0(cos/n)}</td><td class="fO">${fmt$0(mN/n)}</td><td class="fO">${fmtP(mN/ing)}</td>`;
 
@@ -1813,10 +1813,10 @@ TABS.forEach(([b,t]) => { $$(b).onclick = () => TABS.forEach(([b2,t2]) => {
       <tr>
         <td class="txt">${esc(r.cadena)}</td><td class="txt">${esc(r.plaza)}</td><td class="txt">${esc(r.ciudad)}</td>
         <td class="txt">${esc(r.producto)}</td><td class="txt">${esc(r.modelo)}</td><td class="txt">${esc(r.codigo)}</td><td>${fmt$(r.ingreso)}</td>
-        <td class="sep">${fmt$(r.rentaAnt)}</td><td>${fmt$(r.mant)}</td><td>${fmtP(r.pAnt)}</td>
+        <td class="sep">${fmt$(r.pctAnt)}</td><td>${fmt$(r.mant)}</td><td class="inc">${fmt$(r.rentaAnt)}</td><td>${fmtP(r.pAnt)}</td>
         <td>${fmt$(r.costo)}</td><td>${fmtP(r.pCosto)}</td>
         <td class="${r.mAnt<0?'negm':''}">${fmt$(r.mAnt)}</td><td class="${r.mAnt<0?'negm':''}">${fmtP(r.mpAnt)}</td>
-        <td class="sep">${fmt$(r.rentaNva)}</td><td>${fmt$(r.mant)}</td><td>${fmtP(r.pNva)}</td>
+        <td class="sep">${fmt$(r.pctNva)}</td><td>${fmt$(r.mant)}</td><td class="inc">${fmt$(r.rentaNva)}</td><td>${fmtP(r.pNva)}</td>
         <td class="inc">${r.inc!=null&&isFinite(r.inc)?(r.inc>=0?'+':'')+fmtP(r.inc):'—'}</td>
         <td>${fmt$(r.costo)}</td>
         <td class="${r.mNva<0?'negm':''}">${fmt$(r.mNva)}</td><td class="${r.mNva<0?'negm':''}">${fmtP(r.mpNva)}</td>
@@ -1825,10 +1825,10 @@ TABS.forEach(([b,t]) => { $$(b).onclick = () => TABS.forEach(([b2,t2]) => {
     $$('pcTfoot').innerHTML = `
       <tr>
         <td class="txt" colspan="6">TOTAL (${vis.length})</td><td>${fmt$(ing)}</td>
-        <td class="sep">${fmt$(rA)}</td><td>${fmt$(mt)}</td><td>${fmtP(rA/ing)}</td>
+        <td class="sep">${fmt$(rA-mt)}</td><td>${fmt$(mt)}</td><td>${fmt$(rA)}</td><td>${fmtP(rA/ing)}</td>
         <td>${fmt$(cos)}</td><td>${fmtP(cos/ing)}</td>
         <td class="${mA<0?'neg':''}">${fmt$(mA)}</td><td>${fmtP(mA/ing)}</td>
-        <td class="sep">${fmt$(rN)}</td><td>${fmt$(mt)}</td><td>${fmtP(rN/ing)}</td>
+        <td class="sep">${fmt$(rN-mt)}</td><td>${fmt$(mt)}</td><td>${fmt$(rN)}</td><td>${fmtP(rN/ing)}</td>
         <td>${incG!=null&&isFinite(incG)?(incG>=0?'+':'')+fmtP(incG):'—'}</td>
         <td>${fmt$(cos)}</td>
         <td class="${mN<0?'neg':''}">${fmt$(mN)}</td><td>${fmtP(mN/ing)}</td>
