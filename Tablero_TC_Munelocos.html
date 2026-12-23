@@ -2420,7 +2420,10 @@ function asigList(){return (state&&state.asig&&state.asig.l&&state.asig.l.length
 // Cadenas que aparecen con más de un ejecutivo (ej. Abilia) NO se asignan hasta que se corrobore en el archivo de asignación.
 function asigBuild(){var L=asigList();if(asigIdx&&asigSrc===L)return;asigSrc=L;asigIdx={};var dup={};
   L.forEach(function(x){var k=asigNorm(x[0]);if(!k)return;var e=asigNombres(x).join('/').toUpperCase();if(asigIdx[k]&&asigNombres(asigIdx[k]).join('/').toUpperCase()!==e)dup[k]=1;else if(!asigIdx[k])asigIdx[k]=x;});
-  Object.keys(dup).forEach(function(k){delete asigIdx[k];});}
+  Object.keys(dup).forEach(function(k){delete asigIdx[k];});
+  ASIG_FIX.forEach(function(x){var k=asigNorm(x[0]);if(k)asigIdx[k]=x;});}
+// Correcciones indicadas por Comercialización (se aplican aunque se cargue otro archivo de asignación)
+var ASIG_FIX=[["CAABSA Desarrollos","","XIMENA PÉREZ","LESLIE CUELLAR"]];
 function asigOf(cad){asigBuild();var k=asigNorm(cad);return k&&asigIdx[k]?asigIdx[k]:null}
 function asigNombres(a){return [a[2],a[3]].map(txt).filter(Boolean)}
 function setEjec(r){var a=asigOf(r.cadena);r.ejec=a?asigNombres(a).join(' / '):'';r.ejResp=a?(a[2]||''):'';r.ejReg=a?(a[1]||''):'';}
