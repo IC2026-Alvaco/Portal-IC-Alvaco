@@ -238,11 +238,13 @@ const DASHBOARDS = [
     url:   "https://ic2026-alvaco.github.io/Solicitud-de-Tickets-Comercializaci-n-/"
   },
   {
-    /* ══════════ EXCLUSIVO IC · Tickets Alsuper ══════════
+    /* ══════════ ACCESO DEL SIDEBAR · Tickets Alsuper ══════════
        Sistema de incidencias de equipos Muñelocos en tiendas
        Alsuper (fotos y datos en SharePoint vía Power Automate).
        Tiene su propio login. Alsuper entra directo con la liga
        del archivo, sin pasar por el portal.
+       Para TODOS: botón en el menú principal (debajo de Cronograma)
+       o con ?abrir=alsuper. Ya NO es exclusivo del área IC.
        Tickets_Alsuper.html debe estar en la MISMA carpeta del
        portal (junto a index.html).                            */
     nombre: "Tickets Alsuper",
@@ -250,7 +252,7 @@ const DASHBOARDS = [
     categoria: "Herramientas IC",
     color: "red",
     tipo: "web",
-    soloIC: true,    /* ← EXCLUSIVO EQUIPO IC: solo dentro del área IC */
+    oculto: true,    /* ← sin tarjeta: solo desde el menú principal o por URL */
     pestana: true,   /* ← se abre en pestaña nueva, a pantalla completa */
     imagen: "img/06_otto_galletas_jengibre.webp",
     embed: "Tickets_Alsuper.html",
@@ -322,6 +324,11 @@ const ACCESO_TC_LABEL  = "Tablero TC";
    Deja ACCESO_CRONO_NOMBRE en "" para ocultar el botón.        */
 const ACCESO_CRONO_NOMBRE = "Cronograma de Instalaciones";
 const ACCESO_CRONO_LABEL  = "Cronograma";
+
+/* Acceso a Tickets Alsuper: va debajo de Cronograma, visible para todos.
+   Deja ACCESO_ALSUPER_NOMBRE en "" para ocultar el botón.        */
+const ACCESO_ALSUPER_NOMBRE = "Tickets Alsuper";
+const ACCESO_ALSUPER_LABEL  = "Tickets Alsuper";
 
 /* true = las herramientas web externas (tipo "web" con https://)
    se cargan siempre frescas en el visor, sin usar la caché.     */
@@ -1345,6 +1352,18 @@ function construirSidebar(){
     btnCrono.innerHTML = ICONS.crono + `<span>${ACCESO_CRONO_LABEL}</span><span class="count">app</span>`;
     btnCrono.addEventListener('click', () => abrirVisor(cronograma));
     sideNav.appendChild(btnCrono);
+  }
+
+  /* Tickets Alsuper: debajo de Cronograma, visible para todos */
+  const alsuper = ACCESO_ALSUPER_NOMBRE
+    ? DASHBOARDS.find(d => d.nombre === ACCESO_ALSUPER_NOMBRE && (d.embed || d.url))
+    : null;
+  if (alsuper){
+    const btnAls = document.createElement('button');
+    btnAls.className = 'side-item side-item-alsuper';
+    btnAls.innerHTML = ICONS.ticket + `<span>${ACCESO_ALSUPER_LABEL}</span><span class="count">app</span>`;
+    btnAls.addEventListener('click', () => abrirVisor(alsuper));
+    sideNav.appendChild(btnAls);
   }
 }
 

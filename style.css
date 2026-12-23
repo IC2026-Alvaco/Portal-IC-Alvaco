@@ -305,6 +305,7 @@ body.visor-abierto .xmas-snow-otto{display:none !important}
 .side-item-kpi{border-color:rgba(39,174,96,.4)}
 .side-item-tc{border-color:rgba(245,166,35,.4)}
 .side-item-crono{border-color:rgba(34,184,214,.4)}
+.side-item-alsuper{border-color:rgba(239,90,90,.45)}
 
 /* panel-top: zona de FOCO (hero PS5) */
 .panel-top{position:relative;flex:0 1 auto;min-height:0;padding:2px 0 0}
