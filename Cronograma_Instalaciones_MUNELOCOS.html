@@ -1663,6 +1663,7 @@ function renderPanel(){const i=byId(openF);if(!i){closePanel();return}
 const STN=['Solicitado','Permiso enviado','Finalizado'];
 /* ---------- Archivos del permiso: PDF o imagen guardados en SharePoint por el flujo de Power Automate ---------- */
 const ARCH_MAX=10*1024*1024,ARCH_OK=['application/pdf','image/jpeg','image/png','image/webp'];let archUp=[];
+const errTxt=e=>{if(!e)return 'Error desconocido';if(typeof e==='string')return e;const x=e.error||e;return [x.code,x.message||e.message||x.details||x.hint].filter(Boolean).join(' · ')||JSON.stringify(x).slice(0,200)};
 const kb=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
 function archBox(i){const L=i.archivos||[],can=!isDir(),up=archUp.filter(u=>u.f===i.folio);
   const row=x=>{const pdf=/pdf/.test(x.tipo)||/\.pdf$/i.test(x.nombre);return `<div class="arow"><span class="aic ${pdf?'pdf':'im'}">${ic(pdf?'file':'img',18)}</span>
@@ -1691,12 +1692,12 @@ async function subirArch(i,files){if(isDir())return toast('Tu perfil es de solo 
     try{const f=await achica(f0);if(f.size>ARCH_MAX)throw new Error('Pesa más de 10 MB');
       const nombre=archNombre(i,f),tipo=f.type||(/\.pdf$/i.test(f.name)?'application/pdf':'image/jpeg');let res;
       if(FLUJO_PERMISOS){const r=await fetch(FLUJO_PERMISOS,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({accion:'subir',carpeta:archCarpeta(i),folio:String(i.folio),nombre,tipo,contenido:await b64(f),usuario:S.me,cadena:i.cadena||'',pdv:i.plaza||''})});
-        res=await r.json().catch(()=>({}));if(!r.ok||res.ok===false||!(res.url||res.id||res.ruta))throw new Error(res.error||'SharePoint no respondió ('+r.status+')');res.url=res.url||res.ruta||res.id}
+        const txt=await r.text();try{res=JSON.parse(txt)}catch(_){res={}}if(!r.ok||res.ok===false||!(res.url||res.id||res.ruta)){console.error('Flujo Guardar permiso respondió',r.status,txt);throw new Error('SharePoint ('+r.status+'): '+(res.error?errTxt(res.error):(txt.slice(0,160)||'sin respuesta')))}res.url=res.url||res.ruta||res.id}
       else res={url:URL.createObjectURL(f),id:'',ruta:'(local)'};
       if(DB.on){const q=await DB.cli.from('permiso_archivos').insert({movimiento_id:i.dbid,nombre,url:res.url,sp_id:res.id||null,ruta:res.ruta||null,tipo,bytes:f.size,usuario_id:DB.me.id});if(q.error)throw q.error}
       else (i.archivos=i.archivos||[]).push({id:k,nombre,url:res.url,sp:'',tipo,bytes:f.size,por:S.me,fecha:stamp()});
       archUp=archUp.filter(x=>x!==u);toast('Permiso guardado en SharePoint')}
-    catch(e){console.error(e);u.err='No se subió: '+(e.message||e)}
+    catch(e){console.error(e);u.err='No se subió: '+errTxt(e)}
     if(DB.on)await dbLoad().catch(()=>{});else save();renderAll();if(openF)renderPanel()}}
 async function borrarArch(i,x){try{
     if(FLUJO_PERMISOS&&x.sp){const r=await fetch(FLUJO_PERMISOS,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({accion:'eliminar',id:x.sp,usuario:S.me})});if(!r.ok)console.warn('SharePoint no eliminó el archivo',r.status)}
