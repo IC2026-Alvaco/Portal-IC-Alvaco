@@ -1129,6 +1129,25 @@ body.dfitb .fsm select,body.dfitb .fclr{height:38px}
 .dash.fit.grow .card{overflow:visible!important}
 .dash.fit.grow .kch,.dash.fit.grow .htw,.dash.fit.grow .c-reg .hbs,.dash.fit.grow .c-mix .dwrap,.dash.fit.grow .c-fase .pw{overflow:visible!important;flex:0 0 auto!important;max-height:none!important}
 .dash.fit.grow .c-kae,.dash.fit.grow .c-mix,.dash.fit.grow .c-fase{min-height:300px!important}
+.parch .alst{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.parch .arow{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.parch .arow.err{border-color:#F3C2C4;background:#FFF5F5}.parch .aic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;background:#EEF2FA;color:#3F60A8}
+.parch .aic.pdf{background:#FDECEC;color:#C0262D}.parch .aic.im{background:#F0EBFA;color:#7B61C4}
+.parch .ainf{flex:1;min-width:0;display:flex;flex-direction:column}.parch .ainf a,.parch .ainf b{font:700 13.5px var(--fh);color:var(--head);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.parch .ainf a:hover{color:#3F60A8;text-decoration:underline}.parch .ainf small{color:var(--mute);font-size:12px}
+.parch .abtn{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;font-size:12.5px;text-decoration:none;flex:none}.parch .adel{color:#C0262D;border-color:#F3C2C4}.parch .adel:hover{background:#C0262D;color:#fff}
+.parch .adrop{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;padding:18px 12px;border:2px dashed #BCC8E4;border-radius:14px;background:#F7F9FE;cursor:pointer;transition:.15s}
+.parch .adrop:hover,.parch .adrop.ov{border-color:#3F60A8;background:#EEF2FC}.parch .adrop b{font:700 14px var(--fh);color:var(--head)}.parch .adrop small{color:var(--mute);font-size:12px}
+.parch .adi{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#3F60A8,#7B61C4);color:#fff;margin-bottom:4px}
+.parch .aemp{color:var(--mute);font-size:13px;margin:2px 0 10px}.parch .aemp.warn{color:#B45309;display:flex;align-items:center;gap:6px;margin:0}
+.parch .spn{width:18px;height:18px;border:2.5px solid #C9D3EA;border-top-color:#3F60A8;border-radius:50%;animation:aspin .8s linear infinite}@keyframes aspin{to{transform:rotate(360deg)}}
+#aview{position:fixed;inset:0;z-index:300;background:rgba(15,23,42,.6);backdrop-filter:blur(3px);display:grid;place-items:center;padding:20px}
+#aview .avb{width:min(1000px,100%);height:min(88vh,100%);background:#fff;border-radius:18px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+#aview .avh{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(135deg,#2C3E6B,#3F60A8);color:#fff}#aview .avh b{font:700 14px var(--fh);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#aview .avh small{opacity:.8;font-size:12px;white-space:nowrap}#aview .avs{margin-left:auto}#aview .avs .sbtn{background:#fff;color:#2C3E6B;text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:7px 12px}#aview .x{background:rgba(255,255,255,.15);border:0;color:#fff;width:34px;height:34px;border-radius:10px;cursor:pointer;display:grid;place-items:center}
+#aview .avc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#F1F4FA;min-height:0}#aview iframe{width:100%;height:100%;border:0;background:#fff}#aview img{max-width:100%;max-height:100%;object-fit:contain}
+#aview .averr{color:#C0262D;display:flex;align-items:center;gap:6px;font-weight:600}#aview .spn{width:26px;height:26px;border:3px solid #C9D3EA;border-top-color:#3F60A8;border-radius:50%;animation:aspin .8s linear infinite}
+@media(max-width:700px){#aview{padding:0}#aview .avb{height:100%;border-radius:0}#aview .avh small{display:none}}
 .crotot{margin-left:auto;font:600 13px var(--fh);color:var(--mute)}
 .crot .crn{display:inline-flex;align-items:center;gap:5px;margin-right:12px;font:700 13.5px var(--fh);color:var(--head)}.crot .crn i{width:9px;height:9px;border-radius:50%;background:var(--c)}
 .crot .crok{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
@@ -1282,7 +1301,7 @@ const fmtT=s=>s?`${fmt(s)} · ${s.slice(11,16)}`:'—';
 const cap1=t=>t?t[0].toUpperCase()+t.slice(1):t;
 const uniq=a=>[...new Set(a.filter(Boolean))];
 
-const P={trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',layers:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/>',truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 9.38a1 1 0 0 0-.78-.38H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',hand:'<path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
+const P={file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/>',ext:'<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',layers:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/>',truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 9.38a1 1 0 0 0-.78-.38H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',hand:'<path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
 calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
 ok:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
 late:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
@@ -1386,12 +1405,16 @@ const save=()=>{if(DB.on)return;try{localStorage.setItem(KEY,JSON.stringify(S))}
 /* ======================= Conexión a Supabase ======================= */
 /* Escribe aquí la URL y la llave pública (anon) de tu proyecto, o configúralas en la pantalla de inicio. */
 const SUPA_URL='https://lhoanvhpldfdjzpqvkpw.supabase.co', SUPA_KEY='sb_publishable_3hHhKyQUIkNDLlg6LD4Mng_xAr6LhSn';
+/* Flujo de Power Automate que guarda los permisos (PDF / imagen) en SharePoint.
+   Pega aquí la "URL de HTTP POST" del disparador "Cuando se recibe una solicitud HTTP". */
+const FLUJO_PERMISOS='https://default923eb367abae40109989b7cf33fb74.a7.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/17/workflows/998e1b5b18b24545b8d55614ba9bab51/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=a3TC_Uk_z4SoLSeVVFgjCFOp6vugkWw-NiFFpk8d1UU';   // flujo "Cronograma · Guardar permiso"  (copia de Tickets Alsuper)
+const FLUJO_LEER='https://default923eb367abae40109989b7cf33fb74.a7.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/17/workflows/4ce6e6c5bfba4970b82a4347ee27a248/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Jcz-Czy_2kjlYVSbndDQFifkGaqnAR8vuBkCIMsEvjA';       // flujo "Cronograma · Leer permiso"    (copia de Tickets Alsuper · Leer archivo)
 const DB={on:false,cli:null,me:null};
 const supaCfg=()=>{let c={};try{c=JSON.parse(localStorage.getItem('cronoInst.supa')||'{}')}catch(e){}return {url:SUPA_URL||c.url||'',key:SUPA_KEY||c.key||'',off:!SUPA_URL&&c.off}};
 const tsL=t=>{if(!t)return '';const d=new Date(t);return `${ymd(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
 async function fetchAll(q){let out=[],from=0;for(;;){const {data,error}=await q().range(from,from+999);if(error)throw error;out=out.concat(data);if(data.length<1000)break;from+=1000}return out}
 async function dbLoad(){const c=DB.cli;
-  const SO=await fetchAll(()=>c.from('solicitudes').select('*')).catch(()=>[]);
+  const SO=await fetchAll(()=>c.from('solicitudes').select('*')).catch(()=>[]);const AR=await fetchAll(()=>c.from('permiso_archivos').select('*').order('creado_en')).catch(()=>[]);
   const [cr,mv,pe,ps,ci,ac,co,ca,rg,eq,us]=await Promise.all([
     fetchAll(()=>c.from('cronogramas').select('id,archivo,subido_por,subido_en').order('id')),
     fetchAll(()=>c.from('movimientos').select('*,movimiento_equipos(*)').order('id')),
@@ -1409,7 +1432,7 @@ async function dbLoad(){const c=DB.cli;
   const map={};ca.forEach(x=>{const r=RG[x.region_id],e=r&&EQ[r.equipo_id];if(!r)return;map[x.nombre_norm]={c:x.nombre,reg:r.nombre,ej:[e&&e.kam_id?nm(e.kam_id):'Vacante',e&&e.kae_id?nm(e.kae_id):'Vacante'],eq:x.equipos_asignados}});
   S.asig={map,file:{name:'Supabase',n:ca.length}};ejCache={};
   const by=(arr,k='movimiento_id')=>{const m={};arr.forEach(x=>(m[x[k]]=m[x[k]]||[]).push(x));return m};
-  const PE={};pe.forEach(x=>PE[x.movimiento_id]=x);const SOL={};SO.forEach(x=>SOL[x.movimiento_id]=x);const PS=by(ps),CI=by(ci),AC=by(ac),CO=by(co);
+  const PE={};pe.forEach(x=>PE[x.movimiento_id]=x);const SOL={};SO.forEach(x=>SOL[x.movimiento_id]=x);const PS=by(ps),CI=by(ci),AC=by(ac),CO=by(co),ARC=by(AR);
   S.inst=mv.map(m=>{const cs=(CI[m.id]||[]).map(x=>({estado:x.estado==='completada'?'ok':'no',fechaReal:x.fecha_real,proceso:x.proceso,comentario:x.comentario,por:nm(x.usuario_id),fecha:tsL(x.creado_en),vigente:x.vigente}));
     const eqs=m.movimiento_equipos||[];
     return {dbid:m.id,folio:m.folio,crono:CR[m.cronograma_id]||'Cronograma',alta:m.fecha_solicitud||'',solicitante:m.solicita||'',tipo:m.tipo_movimiento,
@@ -1418,6 +1441,7 @@ async function dbLoad(){const c=DB.cli;
       realiza:m.fecha_instalacion||m.fecha_asignacion||m.fecha_solicitud||ymd(today()),realizaFin:m.fecha_instalacion_fin||'',placas:m.placas||'',enArchivo:m.en_ultimo_archivo,
       entran:m.que_dia_entran||'',instCom:m.comentarios_instalacion||'',instPor:m.info_instalacion_por?nm(m.info_instalacion_por):'',instFecha:tsL(m.info_instalacion_en),
       sol:SOL[m.id]?{nota:SOL[m.id].nota||'',por:nm(SOL[m.id].usuario_id),fecha:tsL(SOL[m.id].creado_en)}:undefined,
+      archivos:(ARC[m.id]||[]).map(x=>({id:x.id,nombre:x.nombre,url:x.url,sp:x.sp_id||'',tipo:x.tipo||'',bytes:+x.bytes||0,por:nm(x.usuario_id),fecha:tsL(x.creado_en)})),
       permiso:PE[m.id]?{txt:PE[m.id].detalle,fecha:PE[m.id].fecha_permiso,por:nm(PE[m.id].registrado_por),reg:tsL(PE[m.id].registrado_en)}:undefined,
       permSeg:(PS[m.id]||[]).map(x=>({id:x.id,txt:x.texto,por:nm(x.usuario_id),fecha:tsL(x.creado_en)})),
       cierre:cs.find(x=>x.vigente)||null,hist:cs.filter(x=>!x.vigente),
@@ -1633,10 +1657,72 @@ function renderPanel(){const i=byId(openF);if(!i){closePanel();return}
   const dd=diff(ymd(today()),i.realiza),cuando=k==='ok'||k==='no'||k==='ruta'?`Fecha de instalación: ${fmtR(i)}`:dd<0?`Debía realizarse el ${fmtR(i)} · hace ${-dd} días`:dd===0?'Se realiza hoy':`Se realiza el ${fmtR(i)} · faltan ${dd} días`;
   $('#panel').innerHTML=`<div class="ph"><img class="bg" src="${$('.top .bg').src}" alt="" aria-hidden="true"><div class="k">Folio ${esc(i.folio)} · ${esc(i.cadena)} · ${esc(i.ciudad)}</div><h2>${esc(i.plaza)}</h2><button type="button" class="x" data-act="close" aria-label="Cerrar">${ic('x',18)}</button></div>
   <div class="pb">
-    <div class="box chk s-${k}"><div class="state"><span class="d">${ic(ST[k][1],22)}</span><div><b>${esc(k==='ok'?'Finalizado':k==='no'?ST[k][0]:'Por gestionar')}</b><span class="stp">${esc(i.tipo||'')}</span><span>${esc(cuando)}</span></div>${chk}</div>${steps}${pWarn}</div>${permBox}${resumen}
+    <div class="box chk s-${k}"><div class="state"><span class="d">${ic(ST[k][1],22)}</span><div><b>${esc(k==='ok'?'Finalizado':k==='no'?ST[k][0]:'Por gestionar')}</b><span class="stp">${esc(i.tipo||'')}</span><span>${esc(cuando)}</span></div>${chk}</div>${steps}${pWarn}</div>${permBox}${resumen}${archBox(i)}
   </div>`;
 }
 const STN=['Solicitado','Permiso enviado','Finalizado'];
+/* ---------- Archivos del permiso: PDF o imagen guardados en SharePoint por el flujo de Power Automate ---------- */
+const ARCH_MAX=10*1024*1024,ARCH_OK=['application/pdf','image/jpeg','image/png','image/webp'];let archUp=[];
+const kb=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+function archBox(i){const L=i.archivos||[],can=!isDir(),up=archUp.filter(u=>u.f===i.folio);
+  const row=x=>{const pdf=/pdf/.test(x.tipo)||/\.pdf$/i.test(x.nombre);return `<div class="arow"><span class="aic ${pdf?'pdf':'im'}">${ic(pdf?'file':'img',18)}</span>
+    <div class="ainf"><a href="${esc(x.url)}" target="_blank" rel="noopener" data-ver="${esc(x.id)}" title="Ver el permiso">${esc(x.nombre)}</a><small>${esc(x.por)} · ${esc(fmtT(x.fecha))}${x.bytes?' · '+kb(x.bytes):''}</small></div>
+    <a class="sbtn abtn" href="${esc(x.url)}" target="_blank" rel="noopener" data-ver="${esc(x.id)}">${ic('ext',14)} Ver</a>${can?`<button type="button" class="sbtn abtn adel" data-act="aDel" data-id="${esc(x.id)}" aria-label="Eliminar ${esc(x.nombre)}">${ic('trash',14)}</button>`:''}</div>`};
+  return `<div class="box parch"><h3>${ic('file',18)}Archivos del permiso<span class="cap">${L.length} ${L.length===1?'archivo':'archivos'}</span></h3>
+    ${L.length||up.length?`<div class="alst">${L.map(row).join('')}${up.map(u=>`<div class="arow up${u.err?' err':''}"><span class="aic">${u.err?ic('x',18):'<i class="spn"></i>'}</span><div class="ainf"><b>${esc(u.n)}</b><small>${u.err?esc(u.err):'Subiendo a SharePoint…'}</small></div>${u.err?`<button type="button" class="sbtn abtn" data-act="aOk" data-k="${u.k}">Cerrar</button>`:''}</div>`).join('')}</div>`:`<p class="aemp">${can?'Aún no se ha subido el permiso.':'Aún no hay archivos del permiso.'}</p>`}
+    ${can?(FLUJO_PERMISOS||!DB.on?`<label class="adrop" data-drop><input type="file" id="aIn" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/*" multiple hidden>
+      <span class="adi">${ic('upload',22)}</span><b>Arrastra aquí el PDF o la foto del permiso</b><small>o haz clic para elegirlo · PDF, JPG o PNG · hasta 10 MB · se guarda en SharePoint</small></label>`
+      :`<p class="aemp warn">${ic('late',14)} Falta conectar el flujo de SharePoint${isAdmin()?' (pega su URL en FLUJO_PERMISOS)':''}.</p>`):''}
+  </div>`}
+function b64(blob){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob)})}
+async function achica(f){/* fotos pesadas: se reducen a JPG para que suban rápido */
+  if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size<=2.5*1024*1024)return f;
+  try{const bm=await createImageBitmap(f),k=Math.min(1,2400/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));return b&&b.size<f.size?new File([b],f.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):f}catch(e){return f}}
+function archNombre(i,f){const d=new Date(),p=n=>String(n).padStart(2,'0'),base=f.name.replace(/\.[^.]+$/,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'_').slice(0,60)||'permiso',ext=(f.name.match(/\.([^.]+)$/)||[,'pdf'])[1].toLowerCase();
+  return `${i.folio}_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}_${base}.${ext}`}
+function archCarpeta(i){/* una carpeta por registro: "13189-Parque Lindavista" (sin caracteres que SharePoint no acepta) */
+  const t=`${i.folio}-${i.plaza||'Sin PDV'}`.replace(/[\\/:*?"<>|#%~&{}]+/g,' ').replace(/\s+/g,' ').trim().replace(/[. ]+$/,'');return t.slice(0,120)}
+async function subirArch(i,files){if(isDir())return toast('Tu perfil es de solo lectura');
+  for(const f0 of [...files]){const k=Math.random().toString(36).slice(2),u={k,f:i.folio,n:f0.name};
+    if(!ARCH_OK.includes(f0.type)&&!/\.(pdf|jpe?g|png|webp)$/i.test(f0.name)){toast(`${f0.name}: solo PDF, JPG o PNG`);continue}
+    archUp.push(u);renderPanel();
+    try{const f=await achica(f0);if(f.size>ARCH_MAX)throw new Error('Pesa más de 10 MB');
+      const nombre=archNombre(i,f),tipo=f.type||(/\.pdf$/i.test(f.name)?'application/pdf':'image/jpeg');let res;
+      if(FLUJO_PERMISOS){const r=await fetch(FLUJO_PERMISOS,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({accion:'subir',carpeta:archCarpeta(i),folio:String(i.folio),nombre,tipo,contenido:await b64(f),usuario:S.me,cadena:i.cadena||'',pdv:i.plaza||''})});
+        res=await r.json().catch(()=>({}));if(!r.ok||res.ok===false||!(res.url||res.id||res.ruta))throw new Error(res.error||'SharePoint no respondió ('+r.status+')');res.url=res.url||res.ruta||res.id}
+      else res={url:URL.createObjectURL(f),id:'',ruta:'(local)'};
+      if(DB.on){const q=await DB.cli.from('permiso_archivos').insert({movimiento_id:i.dbid,nombre,url:res.url,sp_id:res.id||null,ruta:res.ruta||null,tipo,bytes:f.size,usuario_id:DB.me.id});if(q.error)throw q.error}
+      else (i.archivos=i.archivos||[]).push({id:k,nombre,url:res.url,sp:'',tipo,bytes:f.size,por:S.me,fecha:stamp()});
+      archUp=archUp.filter(x=>x!==u);toast('Permiso guardado en SharePoint')}
+    catch(e){console.error(e);u.err='No se subió: '+(e.message||e)}
+    if(DB.on)await dbLoad().catch(()=>{});else save();renderAll();if(openF)renderPanel()}}
+async function borrarArch(i,x){try{
+    if(FLUJO_PERMISOS&&x.sp){const r=await fetch(FLUJO_PERMISOS,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({accion:'eliminar',id:x.sp,usuario:S.me})});if(!r.ok)console.warn('SharePoint no eliminó el archivo',r.status)}
+    if(DB.on){const q=await DB.cli.from('permiso_archivos').delete().eq('id',x.id).select('id');if(q.error)throw q.error;if(!q.data||!q.data.length)throw new Error('No tienes permiso para eliminar este archivo');await dbLoad()}
+    else{i.archivos=(i.archivos||[]).filter(y=>y!==x);save()}
+    renderAll();renderPanel();toast('Archivo eliminado')}catch(e){console.error(e);toast('No se eliminó: '+(e.message||e))}}
+/* Ver el permiso dentro de la app (flujo Leer permiso), como las fotos de Tickets Alsuper */
+function verCerrar(){const v=$('#aview');if(v){if(v.dataset.u)URL.revokeObjectURL(v.dataset.u);v.remove()}}
+async function verArch(x){verCerrar();const v=document.createElement('div');v.id='aview';v.innerHTML=`<div class="avb"><div class="avh"><b>${esc(x.nombre)}</b><small>${esc(x.por)} · ${esc(fmtT(x.fecha))}</small><span class="avs"></span><button type="button" class="x" data-av="x" aria-label="Cerrar">${ic('x',18)}</button></div><div class="avc"><i class="spn"></i><p>Trayendo el archivo de SharePoint…</p></div></div>`;document.body.appendChild(v);
+  try{const r=await fetch(FLUJO_LEER,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({accion:'leer',id:x.sp,ruta:x.url,carpeta:(byId(openF)?archCarpeta(byId(openF)):''),nombre:x.nombre})});if(!r.ok)throw new Error('SharePoint no respondió ('+r.status+')');
+    /* el flujo puede regresar el archivo directo (como Tickets Alsuper) o un JSON con el contenido en base64 */
+    const raw=await r.blob(),ct=(r.headers.get('content-type')||raw.type||'').split(';')[0].toLowerCase();let blob,tipo;
+    if(/json|text\/plain/.test(ct)||!ct){let j={};try{j=JSON.parse(await raw.text())}catch(_){}
+      const c=j.contenido||j.$content||j.content;if(!c)throw new Error(j.error||'El flujo no regresó el archivo');
+      tipo=(j.tipo||j['$content-type']||x.tipo||'application/pdf').split(';')[0];const bin=atob(c),u8=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u8[k]=bin.charCodeAt(k);blob=new Blob([u8],{type:tipo})}
+    else{tipo=/octet-stream/.test(ct)?(x.tipo||(/\.pdf$/i.test(x.nombre)?'application/pdf':'image/jpeg')):ct;blob=new Blob([raw],{type:tipo})}
+    const u=URL.createObjectURL(blob);if(!document.body.contains(v))return URL.revokeObjectURL(u);v.dataset.u=u;
+    v.querySelector('.avs').innerHTML=`<a class="sbtn abtn" href="${u}" download="${esc(x.nombre)}">${ic('download',14)} Descargar</a>`;
+    v.querySelector('.avc').innerHTML=/pdf/.test(tipo)?`<iframe src="${u}" title="${esc(x.nombre)}"></iframe>`:`<img src="${u}" alt="${esc(x.nombre)}">`}
+  catch(e){console.error(e);v.querySelector('.avc').innerHTML=`<p class="averr">${ic('late',16)} No se pudo abrir: ${esc(e.message||e)}</p>${/^https?:/.test(x.url)?`<a class="sbtn" href="${esc(x.url)}" target="_blank" rel="noopener">${ic('ext',14)} Abrir en SharePoint</a>`:''}`}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-av=x]')||e.target.id==='aview')return verCerrar();const a=e.target.closest('[data-ver]');if(!a||!FLUJO_LEER)return;const i=byId(openF),x=i&&(i.archivos||[]).find(y=>String(y.id)===a.dataset.ver);if(!x||!x.sp)return;e.preventDefault();verArch(x)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#aview'))verCerrar()});
+$('#panel').addEventListener('change',e=>{if(e.target.id==='aIn'&&e.target.files.length){const i=byId(openF);if(i)subirArch(i,e.target.files);e.target.value=''}});
+$('#panel').addEventListener('dragover',e=>{const d=e.target.closest('[data-drop]');if(!d)return;e.preventDefault();d.classList.add('ov')});
+$('#panel').addEventListener('dragleave',e=>{const d=e.target.closest('[data-drop]');if(d)d.classList.remove('ov')});
+$('#panel').addEventListener('drop',e=>{const d=e.target.closest('[data-drop]');if(!d)return;e.preventDefault();d.classList.remove('ov');const i=byId(openF);if(i&&e.dataTransfer.files.length)subirArch(i,e.dataTransfer.files)});
 function doStep(i,n,t){const today_=ymd(today());
   if(n===2)return setCierre(i,{estado:'ok',fechaReal:today_,proceso:'',comentario:t,por:S.me,fecha:stamp()}),toast('Marcado como finalizado');
   if(DB.on)return dbDo(async()=>chk(n===0?await DB.cli.from('solicitudes').insert({movimiento_id:i.dbid,nota:t||null,usuario_id:DB.me.id}):await DB.cli.from('permisos').insert({movimiento_id:i.dbid,fecha_permiso:today_,detalle:t,registrado_por:DB.me.id})),'Marcado: '+STN[n]);
@@ -1660,6 +1746,11 @@ function setCierre(i,c){if(DB.on){mode='';return dbDo(async()=>{if(!c){const r=a
   if(i.cierre)(i.hist=i.hist||[]).push(i.cierre);i.cierre=c;save();mode='';renderAll();renderPanel()}
 $('#panel').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const i=byId(openF),a=b.dataset.act;
   if(a==='close')return closePanel();
+  if(a==='aOk'){archUp=archUp.filter(u=>u.k!==b.dataset.k);return renderPanel()}
+  if(a==='aDel'){const x=(i.archivos||[]).find(y=>String(y.id)===b.dataset.id);if(!x)return;
+    confirmSave('Eliminar archivo del permiso',[['Archivo',x.nombre],['Subido por',`${x.por} · ${fmtT(x.fecha)}`]],()=>borrarArch(i,x),'o');
+    const box=$('#cfm .cfm');box.querySelector('#cfmT').textContent='¿Seguro que deseas eliminar este archivo?';box.querySelector('.cfm-i').innerHTML=ic('trash',22);
+    box.querySelector('.cfm-b p').innerHTML='Se quita del movimiento y de la carpeta de SharePoint.';box.querySelector('[data-cf=no]').textContent='No, dejarlo';const si=box.querySelector('[data-cf=si]');si.textContent='Sí, eliminar';si.classList.add('cfdel');cfmNo='No se eliminó. El archivo se queda.';return}
   if(a==='tick'){const v=b.dataset.v,cur=['ok','no'].includes(i.cierre?.estado)?i.cierre.estado:'';
     if(cur===v){setCierre(i,null);return toast('Se quitó la marca')}
     setCierre(i,{estado:v,fechaReal:v==='ok'?ymd(today()):'',proceso:v==='no'?'No concretada':'',comentario:'',por:S.me,fecha:stamp()});return toast(v==='ok'?'Marcado como completada':'Marcado como no concretada')}
@@ -1751,7 +1842,7 @@ function confirmSave(titulo,filas,onYes,tono){const box=$('#cfm .cfm');
   <div class="cfm-b"><p>Revisa que los datos estén correctos. Se guardarán con tu nombre y la fecha y hora de hoy.</p>
   <dl>${filas.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v||'—')}</dd>`).join('')}<dt>Registra</dt><dd>${esc(S.me)}</dd><dt>Fecha y hora</dt><dd>${esc(fmtT(stamp()))}</dd></dl></div>
   <div class="cfm-f"><button type="button" class="sbtn" data-cf="no">No, regresar a editar</button><button type="button" class="sbtn pri" data-cf="si">Sí, guardar mi información</button></div>`;
-  cfmFn=onYes;cfmNo='';$('#cfm').hidden=false;box.querySelector('[data-cf=si]').focus()}
+  cfmFn=onYes;cfmNo='';box.querySelector('[data-cf=si]').classList.remove('cfdel');$('#cfm').hidden=false;box.querySelector('[data-cf=si]').focus()}
 $('#cfm').addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(!b){if(e.target.id==='cfm'){$('#cfm').hidden=true}return}
   $('#cfm').hidden=true;if(b.dataset.cf==='si'&&cfmFn){const f=cfmFn;cfmFn=null;f()}else toast(cfmNo||'No se guardó. Puedes seguir editando.')});
 /* ---------- Avisos de vencidos ---------- */
