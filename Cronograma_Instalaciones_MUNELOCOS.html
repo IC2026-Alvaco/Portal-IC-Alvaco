@@ -1409,6 +1409,7 @@ const SUPA_URL='https://lhoanvhpldfdjzpqvkpw.supabase.co', SUPA_KEY='sb_publisha
    Pega aquí la "URL de HTTP POST" del disparador "Cuando se recibe una solicitud HTTP". */
 const FLUJO_PERMISOS='https://default923eb367abae40109989b7cf33fb74.a7.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/17/workflows/998e1b5b18b24545b8d55614ba9bab51/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=a3TC_Uk_z4SoLSeVVFgjCFOp6vugkWw-NiFFpk8d1UU';   // flujo "Cronograma · Guardar permiso"  (copia de Tickets Alsuper)
 const FLUJO_LEER='https://default923eb367abae40109989b7cf33fb74.a7.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/17/workflows/4ce6e6c5bfba4970b82a4347ee27a248/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Jcz-Czy_2kjlYVSbndDQFifkGaqnAR8vuBkCIMsEvjA';       // flujo "Cronograma · Leer permiso"    (copia de Tickets Alsuper · Leer archivo)
+const FLUJO_ELIMINAR='https://default923eb367abae40109989b7cf33fb74.a7.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/26/workflows/eccae4b4bbff499eba567016e4c32cc2/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=G5F5-SrsqN-7AVGTx1E2YLLBQTpP8np3JG98UexGgh0';   // flujo "Cronograma · Eliminar permiso" (copia de Leer permiso con la acción Eliminar archivo)
 const DB={on:false,cli:null,me:null};
 const supaCfg=()=>{let c={};try{c=JSON.parse(localStorage.getItem('cronoInst.supa')||'{}')}catch(e){}return {url:SUPA_URL||c.url||'',key:SUPA_KEY||c.key||'',off:!SUPA_URL&&c.off}};
 const tsL=t=>{if(!t)return '';const d=new Date(t);return `${ymd(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
@@ -1700,10 +1701,13 @@ async function subirArch(i,files){if(isDir())return toast('Tu perfil es de solo 
     catch(e){console.error(e);u.err='No se subió: '+errTxt(e)}
     if(DB.on)await dbLoad().catch(()=>{});else save();renderAll();if(openF)renderPanel()}}
 async function borrarArch(i,x){try{
-    if(FLUJO_PERMISOS&&x.sp){const r=await fetch(FLUJO_PERMISOS,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({accion:'eliminar',id:x.sp,usuario:S.me})});if(!r.ok)console.warn('SharePoint no eliminó el archivo',r.status)}
+    let spMsg='';const FE=FLUJO_ELIMINAR||'';
+    if(FE&&(x.sp||x.url)){try{const r=await fetch(FE,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({accion:'eliminar',id:x.sp,ruta:x.url,nombre:x.nombre,usuario:S.me})});
+        if(!r.ok){const t=await r.text().catch(()=>'');console.warn('SharePoint no eliminó el archivo',r.status,t);spMsg=' · en SharePoint no se borró ('+r.status+'), bórralo a mano'}}catch(e){console.warn(e);spMsg=' · no se pudo contactar a SharePoint, bórralo a mano'}}
+    else if(!FE)spMsg=' · en SharePoint sigue el archivo';
     if(DB.on){const q=await DB.cli.from('permiso_archivos').delete().eq('id',x.id).select('id');if(q.error)throw q.error;if(!q.data||!q.data.length)throw new Error('No tienes permiso para eliminar este archivo');await dbLoad()}
     else{i.archivos=(i.archivos||[]).filter(y=>y!==x);save()}
-    renderAll();renderPanel();toast('Archivo eliminado')}catch(e){console.error(e);toast('No se eliminó: '+(e.message||e))}}
+    renderAll();renderPanel();toast('Archivo eliminado'+(spMsg||' de la app y de SharePoint'))}catch(e){console.error(e);toast('No se eliminó: '+(e.message||e))}}
 /* Ver el permiso dentro de la app (flujo Leer permiso), como las fotos de Tickets Alsuper */
 function verCerrar(){const v=$('#aview');if(v){if(v.dataset.u)URL.revokeObjectURL(v.dataset.u);v.remove()}}
 async function verArch(x){verCerrar();const v=document.createElement('div');v.id='aview';v.innerHTML=`<div class="avb"><div class="avh"><b>${esc(x.nombre)}</b><small>${esc(x.por)} · ${esc(fmtT(x.fecha))}</small><span class="avs"></span><button type="button" class="x" data-av="x" aria-label="Cerrar">${ic('x',18)}</button></div><div class="avc"><i class="spn"></i><p>Trayendo el archivo de SharePoint…</p></div></div>`;document.body.appendChild(v);
@@ -1751,7 +1755,7 @@ $('#panel').addEventListener('click',e=>{const b=e.target.closest('[data-act]');
   if(a==='aDel'){const x=(i.archivos||[]).find(y=>String(y.id)===b.dataset.id);if(!x)return;
     confirmSave('Eliminar archivo del permiso',[['Archivo',x.nombre],['Subido por',`${x.por} · ${fmtT(x.fecha)}`]],()=>borrarArch(i,x),'o');
     const box=$('#cfm .cfm');box.querySelector('#cfmT').textContent='¿Seguro que deseas eliminar este archivo?';box.querySelector('.cfm-i').innerHTML=ic('trash',22);
-    box.querySelector('.cfm-b p').innerHTML='Se quita del movimiento y de la carpeta de SharePoint.';box.querySelector('[data-cf=no]').textContent='No, dejarlo';const si=box.querySelector('[data-cf=si]');si.textContent='Sí, eliminar';si.classList.add('cfdel');cfmNo='No se eliminó. El archivo se queda.';return}
+    box.querySelector('.cfm-b p').innerHTML=FLUJO_ELIMINAR?'Se quita del movimiento y de la carpeta de SharePoint.':'Se quita del movimiento. En SharePoint el archivo se queda.';box.querySelector('[data-cf=no]').textContent='No, dejarlo';const si=box.querySelector('[data-cf=si]');si.textContent='Sí, eliminar';si.classList.add('cfdel');cfmNo='No se eliminó. El archivo se queda.';return}
   if(a==='tick'){const v=b.dataset.v,cur=['ok','no'].includes(i.cierre?.estado)?i.cierre.estado:'';
     if(cur===v){setCierre(i,null);return toast('Se quitó la marca')}
     setCierre(i,{estado:v,fechaReal:v==='ok'?ymd(today()):'',proceso:v==='no'?'No concretada':'',comentario:'',por:S.me,fecha:stamp()});return toast(v==='ok'?'Marcado como completada':'Marcado como no concretada')}
