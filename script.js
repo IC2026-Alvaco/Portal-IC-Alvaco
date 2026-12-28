@@ -211,6 +211,40 @@ const DASHBOARDS = [
     url:   "Cronograma_Instalaciones_MUNELOCOS.html"
   },
   {
+    /* ══════════ ACCESO DEL SIDEBAR · Talento Alvaco ══════════
+       Plataforma de Talento ALVACO (RH). Para TODOS: botón en el
+       menú principal (debajo de Tickets Alsuper) o con ?abrir=talento.
+       Es un sitio externo, así que SIEMPRE abre en pestaña nueva.   */
+    nombre: "Talento Alvaco",
+    descripcion: "Plataforma de Talento ALVACO (Recursos Humanos).",
+    categoria: "Herramientas IC",
+    color: "purple",
+    tipo: "web",
+    pestana: true,   /* ← se abre en pestaña nueva (sitio externo) */
+    imagen: "img/talento-alvaco.webp?v=3",        /* Otto navideño (miniatura de la card) */
+    fondo:  "img/talento-alvaco-fondo.webp?v=4",  /* banner completo (original), fondo PS5 */
+    embed: "https://talento.alvaco.com.mx/#!/login",
+    url:   "https://talento.alvaco.com.mx/#!/login"
+  },
+  {
+    /* ══════════ ACCESO DEL SIDEBAR · Oracle Nexus ══════════
+       Oracle Cloud (Nexus) — inicio de sesión. Para TODOS: botón en
+       el menú principal (debajo de Talento) o con ?abrir=oracle.
+       Sitio externo → SIEMPRE abre en pestaña nueva.
+       PENDIENTE: colocar el logotipo (icono/miniatura) y la imagen
+       grande como 'fondo' cuando el usuario las envíe.             */
+    nombre: "Oracle Nexus",
+    descripcion: "Oracle Cloud · inicio de sesión (Nexus).",
+    categoria: "Herramientas IC",
+    color: "red",
+    tipo: "web",
+    pestana: true,   /* ← se abre en pestaña nueva (sitio externo) */
+    imagen: "img/oracle-nexus.webp?v=1",          /* logotipo (miniatura de la card) */
+    fondo:  "img/oracle-nexus-fondo.webp?v=1",    /* equipo OTTO Oracle Nexus (fondo PS5) */
+    embed: "https://idcs-7b78888b7a5f43d0beaa1e088879c96a.identity.oraclecloud.com/ui/v1/signin",
+    url:   "https://idcs-7b78888b7a5f43d0beaa1e088879c96a.identity.oraclecloud.com/ui/v1/signin"
+  },
+  {
     /* ══════════ EXCLUSIVO IC · Power BI ══════════ */
     nombre: "Ingresos Mensuales Pelucheras",
     descripcion: "Ingreso promedio mensual de pelucheras — formato grande.",
@@ -329,6 +363,19 @@ const ACCESO_CRONO_LABEL  = "Cronograma";
    Deja ACCESO_ALSUPER_NOMBRE en "" para ocultar el botón.        */
 const ACCESO_ALSUPER_NOMBRE = "Tickets Alsuper";
 const ACCESO_ALSUPER_LABEL  = "Tickets Alsuper";
+
+/* Acceso a Talento Alvaco (sitio externo de RH): va debajo de Tickets Alsuper.
+   Deja ACCESO_TALENTO_NOMBRE en "" para ocultar el botón.        */
+const ACCESO_TALENTO_NOMBRE = "Talento Alvaco";
+const ACCESO_TALENTO_LABEL  = "Talento Alvaco";
+
+/* Acceso a Oracle Nexus (Oracle Cloud, sitio externo): va debajo de Talento.
+   Deja ACCESO_ORACLE_NOMBRE en "" para ocultar el botón.        */
+const ACCESO_ORACLE_NOMBRE = "Oracle Nexus";
+const ACCESO_ORACLE_LABEL  = "Oracle Nexus";
+/* Si ya tienes el logotipo en img/, ponlo aquí y saldrá como icono del botón.
+   Déjalo en "" para usar el icono de nube temporal. Ej: "img/oracle-nexus.webp" */
+const ACCESO_ORACLE_LOGO   = "";   /* botón con icono estándar (nube), igual que los demás */
 
 /* true = las herramientas web externas (tipo "web" con https://)
    se cargan siempre frescas en el visor, sin usar la caché.     */
@@ -455,7 +502,9 @@ const ICONS = {
   lockMini:'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
   tc:    '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 14h3M8 17h6"/><circle cx="16.5" cy="15" r="1.6"/></svg>',
   crono: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8.5 15.5l2 2 4-4"/></svg>',
-  kpi:   '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><polyline points="7 14 11 10 14 13 20 7"/><polyline points="16 7 20 7 20 11"/></svg>'
+  kpi:   '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><polyline points="7 14 11 10 14 13 20 7"/><polyline points="16 7 20 7 20 11"/></svg>',
+  talento: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  nube:    '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97 6 6 0 0 0-11.64-1.6A4 4 0 0 0 6.5 19z"/></svg>'
 };
 
 /* Iconos del menú de perfil */
@@ -1365,6 +1414,33 @@ function construirSidebar(){
     btnAls.addEventListener('click', () => abrirVisor(alsuper));
     sideNav.appendChild(btnAls);
   }
+
+  /* Talento Alvaco (RH, sitio externo): debajo de Tickets Alsuper, para todos */
+  const talento = ACCESO_TALENTO_NOMBRE
+    ? DASHBOARDS.find(d => d.nombre === ACCESO_TALENTO_NOMBRE && (d.embed || d.url))
+    : null;
+  if (talento){
+    const btnTal = document.createElement('button');
+    btnTal.className = 'side-item side-item-talento';
+    btnTal.innerHTML = ICONS.talento + `<span>${ACCESO_TALENTO_LABEL}</span><span class="count">web</span>`;
+    btnTal.addEventListener('click', () => abrirVisor(talento));
+    sideNav.appendChild(btnTal);
+  }
+
+  /* Oracle Nexus (Oracle Cloud, sitio externo): debajo de Talento, para todos */
+  const oracle = ACCESO_ORACLE_NOMBRE
+    ? DASHBOARDS.find(d => d.nombre === ACCESO_ORACLE_NOMBRE && (d.embed || d.url))
+    : null;
+  if (oracle){
+    const btnOra = document.createElement('button');
+    btnOra.className = 'side-item side-item-oracle';
+    const icono = ACCESO_ORACLE_LOGO
+      ? `<img src="${ACCESO_ORACLE_LOGO}" alt="" class="side-logo">`
+      : ICONS.nube;
+    btnOra.innerHTML = icono + `<span>${ACCESO_ORACLE_LABEL}</span><span class="count">web</span>`;
+    btnOra.addEventListener('click', () => abrirVisor(oracle));
+    sideNav.appendChild(btnOra);
+  }
 }
 
 /* ==================== HERO: FECHA Y CHIPS ==================== */
@@ -1456,10 +1532,12 @@ function psInit(){
 function setFondo(d){
   if (!_psFront) psInit();
   if (!_psFront || !_psBack) return;
-  const url = (d && d.imagen) ? d.imagen : 'img/04_otto_maquinas_navidad.webp';
+  const url = (d && d.fondo) ? d.fondo : (d && d.imagen) ? d.imagen : 'img/04_otto_maquinas_navidad.webp';
+  const completo = !!(d && d.fondo);   /* los fondos tipo banner se ven completos, sin recorte */
   const img = _psBack.querySelector('.ps-ken');
   if (img.getAttribute('src') === url && _psBack.classList.contains('show')) return;
   img.src = url;
+  _psBack.classList.toggle('ps-contain', completo);
   _psBack.classList.remove('enter'); void _psBack.offsetWidth; _psBack.classList.add('enter');
   _psBack.classList.add('show'); _psFront.classList.remove('show');
   const t = _psFront; _psFront = _psBack; _psBack = t;
