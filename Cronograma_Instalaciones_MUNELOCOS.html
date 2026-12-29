@@ -1702,7 +1702,7 @@ async function subirArch(i,files){if(isDir())return toast('Tu perfil es de solo 
     if(DB.on)await dbLoad().catch(()=>{});else save();renderAll();if(openF)renderPanel()}}
 async function borrarArch(i,x){try{
     let spMsg='';const FE=FLUJO_ELIMINAR||'';
-    if(FE&&(x.sp||x.url)){try{const r=await fetch(FE,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({accion:'eliminar',id:x.sp,ruta:x.url,nombre:x.nombre,usuario:S.me})});
+    if(FE&&(x.sp||x.url)){try{const r=await fetch(FE,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({accion:'eliminar',id:x.sp,ruta:x.url,nombre:x.nombre,carpeta:archCarpeta(i),ultimo:((i.archivos||[]).filter(y=>y!==x).length?'no':'si'),usuario:S.me})});
         if(!r.ok){const t=await r.text().catch(()=>'');console.warn('SharePoint no eliminó el archivo',r.status,t);spMsg=' · en SharePoint no se borró ('+r.status+'), bórralo a mano'}}catch(e){console.warn(e);spMsg=' · no se pudo contactar a SharePoint, bórralo a mano'}}
     else if(!FE)spMsg=' · en SharePoint sigue el archivo';
     if(DB.on){const q=await DB.cli.from('permiso_archivos').delete().eq('id',x.id).select('id');if(q.error)throw q.error;if(!q.data||!q.data.length)throw new Error('No tienes permiso para eliminar este archivo');await dbLoad()}
